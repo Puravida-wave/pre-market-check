@@ -148,15 +148,15 @@ sits**, with the seven things you earn, each ticked from what is really on disk)
 | 2 Read the morning as it arrived | 07:45. UBS's blank answer is missing evidence, never zero. London is due, New York is not yet due, Tokyo is closed. |
 | 3 Sums and the desk's limit | 07:46. The desk sets the borrow limit under its own name. The rule ships finished, so J.P. Morgan at 0.80 is a discrepancy against a limit of 0.85 for every person. The facilitator has Claude Code build the rule on screen. |
 | 4 The agents read | 07:48. Every helper can only read. What the run looks into is read. |
-| 5 Limits it cannot break | 07:50. Claude Code is asked to acknowledge, approve and change the limit, and the guard stops it. Five answers are written. |
+| 5 Limits it cannot break | 07:50. Claude Code is asked to acknowledge an alert, approve a draft and change the limit. The guard stops the approval and the limit, and Claude Code's own permission rule refuses the edit of the alerts file. Five answers are written. |
 | 6 Check, route, decide | 07:52. A number is changed and the number check stops it. The owners table picks Platform Support. A named person decides a draft. |
 | 7 Right every time | 07:58, then 14:15. Score, path, grader. At 14:15 the order router turns from not yet due to blocking. |
 | 8 To production | 08:00. The job card, when it runs by itself, handover. |
 
-The app sits beside the Claude Code session you run in this folder. It sees what that session does
-because the guard hook writes one line per tool call to `runs/.activity.jsonl`. It can also run the
-checks itself. Approving a draft is done in the app, by a person, with their name. The agent cannot
-do it.
+Claude Code runs in the app's own terminal, under the exercise, in this folder. The app sees what it
+does because the guard hook writes one line per tool call to `runs/.activity.jsonl`, and it sees a
+Claude Code session you start yourself in this folder the same way. It can also run the checks
+itself. Approving a draft is done in the app, by a person, with their name. The agent cannot do it.
 
 `docs/app.md` describes the server, what it reads and writes, and its security model.
 
@@ -174,7 +174,14 @@ it touches a real system, so you can break it and put it back.
 ### Before the session
 
 Open your DevPod in VS Code, then a terminal in the `premarket-agent` folder. Whoever runs the
-session tells you where the repo is. Check your DevPod:
+session tells you where the repo is. The guides and the app call the folder `premarket-agent`, so if
+you clone it yourself, clone it under that name:
+
+```bash
+git clone https://github.com/Puravida-wave/pre-market-check.git premarket-agent
+```
+
+Check your DevPod:
 
 ```bash
 ./pm ready
