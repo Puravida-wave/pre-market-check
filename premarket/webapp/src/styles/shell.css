@@ -25,7 +25,9 @@
 .desk-status { margin: var(--space-2) 0 0; padding: 0 var(--space-3) var(--space-1); font-size: var(--text-sm); line-height: var(--lh-sm); color: var(--muted); }
 
 /* ---- the rail ---- */
-.rail { display: flex; flex-direction: column; gap: var(--space-5); min-height: 0; overflow-y: auto; padding: var(--space-5) var(--space-4) var(--space-4); background: var(--panel); }
+/* Each area that scrolls is where its own hidden labels are placed (position: relative). Without it a label for screen readers deep in a long
+   page is placed against the window, makes the window itself scroll, and leaves an empty band under the app. */
+.rail { position: relative; display: flex; flex-direction: column; gap: var(--space-5); min-height: 0; overflow-y: auto; padding: var(--space-5) var(--space-4) var(--space-4); background: var(--panel); }
 .rail-label { margin: 0 0 var(--space-2); padding: 0 var(--space-2); font: var(--weight-semibold) var(--text-xs)/var(--lh-xs) var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .rail-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-1); }
 .rail-link { display: flex; align-items: center; gap: var(--space-3); min-height: 40px; padding: var(--space-2) var(--space-2); border-radius: var(--radius); color: var(--dim); text-decoration: none; font-size: var(--text-base); line-height: var(--lh-base); }
@@ -44,7 +46,7 @@
 
 /* ---- the middle: the page of a task ---- */
 .main { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; min-height: 0; padding: var(--space-5); }
-.main-scroll { flex: 1; min-height: 0; min-width: 0; overflow-y: auto; padding-right: var(--space-1); }
+.main-scroll { position: relative; flex: 1; min-height: 0; min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: var(--space-1); }
 
 /* ---- Claude Code: the real shell of the DevPod in a dark panel, in the supports of a task ---- */
 .claude { border-radius: var(--radius-lg); background: var(--term-bg); color: var(--term-fg); overflow: hidden; }

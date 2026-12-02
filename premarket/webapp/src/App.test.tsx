@@ -1435,13 +1435,25 @@ describe('the prompt to copy', () => {
     cleanup()
     scroll.mockClear()
     await open('#/3/2')
-    expect(scroll).toHaveBeenCalledTimes(1)   // a new exercise starts at its top: the page, not the terminal
-    expect(scroll.mock.contexts[0]).toBe(document.querySelector('.chapter-view'))
+    expect(scroll).not.toHaveBeenCalled()   // arriving brings nothing into view: the window never moves
     fireEvent.click(within(exercise()).getByRole('button', { name: 'Open the terminal' }))
     expect(support(/^Terminal/).getAttribute('aria-expanded')).toBe('true')
-    expect(scroll).toHaveBeenCalledTimes(2)
-    expect(scroll.mock.contexts[1]).toBe(document.getElementById('support-claude'))
+    expect(scroll).toHaveBeenCalledTimes(1)
+    expect(scroll.mock.contexts[0]).toBe(document.getElementById('support-claude'))
     expect(document.activeElement).toBe(document.getElementById('support-claude'))
+  })
+
+  it('starts a new exercise at the top of its column, wherever the last one was left, and moves nothing but the column', async () => {
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    await open('#/1/1')
+    const column = document.querySelector('.main-scroll') as HTMLElement
+    expect(column.contains(document.querySelector('.chapter-view'))).toBe(true)
+    column.scrollTop = 420
+    await act(async () => { window.location.hash = '#/1/3' })
+    await waitFor(() => expect(within(exercise()).getByRole('heading', { level: 3 }).textContent).toBe('Start the full run'))
+    expect(column.scrollTop).toBe(0)
+    expect(scroll).not.toHaveBeenCalled()
   })
 
   it('puts a prompt that is not the control in the terminal support, with its label, and not in the exercise', async () => {

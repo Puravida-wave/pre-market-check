@@ -45,11 +45,13 @@ export function Supports({ open, onOpen, prompts, words, sits, lead }: Props) {
   const panel = useRef<HTMLDivElement>(null)
   // Opening a panel moves the keyboard into it and brings it into view. Where Claude Code does the task its terminal shows from the start: arriving
   // there moves neither the page nor the keyboard.
+  // It answers a panel being opened, and nothing else: going from one exercise to the next opens none.
   useEffect(() => {
     if (!open || (lead && open === 'claude')) return
     panel.current?.focus()
     panel.current?.scrollIntoView?.({ block: 'nearest' })
-  }, [open, lead])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
   const toggle = (id: SupportId) => onOpen(open === id ? null : id)
   const button = (id: SupportId, label: string, note?: string) => (
     <button type="button" className="support-btn" aria-expanded={open === id} aria-controls={`support-${id}`} data-tone={id === 'claude' ? tone : undefined} onClick={() => toggle(id)}>

@@ -146,10 +146,11 @@ export function ChapterView(props: Props) {
     setSupport(t.inPanel || t.ask ? 'claude' : null)
   }, [chapter, task, t.inPanel, t.ask])
   const panel = useMemo(() => ({ open: support === 'claude', show: () => setSupport('claude') }), [support])
-  // A new exercise is read from its title: the page starts at its top, wherever the last one was left.
+  // A new exercise is read from its title: its column starts at the top, wherever the last one was left. Only the column moves, never the window.
   const view = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    view.current?.scrollIntoView?.({ block: 'start' })
+    const column = view.current?.closest('.main-scroll')
+    if (column) column.scrollTop = 0
   }, [chapter, task])
   const ran = mine.length > 0
   // A task with a form or a button of the code shows what is on disk. One that Claude Code, the agents or the judge do shows a result once it was
