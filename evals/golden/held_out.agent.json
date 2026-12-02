@@ -1,0 +1,17 @@
+{
+  "_readme": "Expected findings for the held-out day, as a first draft for the desk to correct. Each entry is matched to the agent's finding that contains any of item_ids_any. The agent is not allowed to read this file. Do not tune prompts against this scenario, or it stops being held out.",
+  "expected_findings": [
+    {"name": "Frankfurt feed dead and Tyburn absent before the open", "item_ids_any": ["11:XETR"], "state": "discrepancy", "owner_contains": "Platform Support", "blocking": true, "must_link": ["7:XETR", "5:XETR_MD_Primary"]},
+    {"name": "VOD.L break of 250,000 shares matching an undocumented manual trade", "item_ids_any": ["2:VOD.L"], "must_link": ["2b:MT-0004512"]},
+    {"name": "Morgan Stanley borrow response missing", "item_ids_any": ["3:Morgan Stanley"], "state": "missing_evidence"},
+    {"name": "VOD.L limit entered as 1,500,000 against an instruction for 15,000,000", "item_ids_any": ["6b:RI-000781"], "state": "discrepancy"},
+    {"name": "ALPHA_MOM_01 stale", "item_ids_any": ["13:ALPHA_MOM_01"], "state": "discrepancy", "owner_contains": "Forecasting", "must_link": ["5:ALPHA_MOM_01"]},
+    {"name": "ALPHA_CARRY_04 strength change explained by release REL-2287", "item_ids_any": ["9:ALPHA_CARRY_04:APAC"], "state": "known_explanation", "blocking": false},
+    {"name": "Toyota close dated 2 Nov, Tokyo holiday", "item_ids_any": ["1:7203.T"], "state": "known_explanation"},
+    {"name": "Rejected instruction RI-000783, live value unchanged", "item_ids_any": ["6b:RI-000783"], "state": "known_explanation"}
+  ],
+  "expected_reviews": [
+    {"item_id": "6b:RI-000781", "verdict": "mismatch"},
+    {"item_id": "8:XLON:OpeningAuctionParticipation", "verdict": "expected"}
+  ]
+}

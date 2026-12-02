@@ -1,0 +1,8 @@
+file,source,captured_at_utc,rows,capture_exchange,capture_region
+premarket_XLON_20261104.csv,tyburn,2026-11-04T07:30:00Z,18422,XLON,EU
+premarket_XETR_20261104.csv,tyburn,2026-11-04T07:30:05Z,15210,XETR,EU
+premarket_XPAR_20261104.csv,tyburn,2026-11-04T07:30:10Z,9876,XPAR,EU
+premarket_XNAS_20261104.csv,tyburn,2026-11-04T14:00:00Z,40318,XNAS,US
+premarket_XNYS_20261104.csv,tyburn,2026-11-04T14:00:05Z,35102,XNYS,US
+premarket_XTKS_20261104.csv,tyburn,2026-11-03T23:35:00Z,22764,XTKS,APAC
+premarket_XHKG_20261104.csv,tyburn,2026-11-03T23:35:30Z,0,XHKG,APAC

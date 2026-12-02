@@ -1,0 +1,8 @@
+{
+  "trading_date": "2026-11-04",
+  "environment": "PROD",
+  "orderbook_check_required_for": ["APAC_EQUITY"],
+  "orderbook_check_reason": "NFEED handler upgrade REL-2291 went live on XTKS for the 2026-11-04 session. See context/handover.md and context/releases.md.",
+  "borrow_check_applies": true,
+  "tto_regions": ["EU", "US", "APAC"]
+}

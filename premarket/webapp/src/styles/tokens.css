@@ -1,0 +1,251 @@
+/* Design tokens, "calm lanes". Every colour, radius, space, font and shadow of the screen is a variable here.
+   Light is the default theme. Dark is the second one: <html data-theme="dark">, set by the toggle in the top bar.
+
+   Rules the components follow:
+   - Depth comes from shade (grey lane, white card), space and the three soft shadows. There are no borders and no
+     outlines anywhere. The only outline is the keyboard focus ring.
+   - --line, --line-soft and --edge are shades. Use them as fills (a track, a chip, a stripe) or as the colour of a
+     drawn connector, never as a border colour.
+   - Components use these semantic names only, so Dark overrides them and leaves the grey ramp alone. */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- type (system fonts only: works offline on every laptop) ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  /* Headings: a book serif, as in the workshop deck. Fonts that ship with macOS and Windows, so it works offline. */
+  --font-display: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --text-display: 32px; --lh-display: 40px;
+
+  --text-xs: 11px;   --lh-xs: 16px;    /* line heights are fixed pairs */
+  --text-sm: 12px;   --lh-sm: 16px;
+  --text-md: 13px;   --lh-md: 20px;
+  --text-base: 14px; --lh-base: 20px;  /* body text */
+  --text-lg: 15px;   --lh-lg: 22px;
+  --text-xl: 19px;   --lh-xl: 27px;
+  --text-2xl: 24px;  --lh-2xl: 30px;
+  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600;
+  --tracking-title: -0.012em;                                           /* 18px and up */
+
+  /* ---------- space and shape ---------- */
+  --space-0: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --radius-xs: 4px;     /* tags inside tight rows */
+  --radius-sm: 6px;     /* controls nested in a strip (the Run chip) */
+  --radius: 8px;        /* buttons, fields, the command strip */
+  --radius-lg: 14px;    /* cards */
+  --radius-xl: 20px;    /* the work window, dialogs */
+  --radius-full: 999px; /* dots, tags, segmented tabs */
+
+  /* ---------- neutral ramp: one cool grey family with a hair of green to sit with jade ---------- */
+  --grey-0: #ffffff;
+  --grey-50: #f7f8f7;
+  --grey-100: #f2f4f3;
+  --grey-150: #eaedeb;
+  --grey-200: #e1e5e3;
+  --grey-300: #cfd5d2;
+  --grey-400: #a7afab;
+  --grey-600: #636c68;
+  --grey-700: #4e5653;
+  --grey-800: #323836;
+  --grey-900: #1c201f;
+  --grey-950: #131615;
+
+  /* ---------- surfaces ---------- */
+  --page: #f4f5f4;                /* the workspace: a quiet light grey, so white cards read against the dark sidebar */
+  --panel: var(--grey-0);         /* cards, the top bar, the work window */
+  --tile: var(--grey-0);
+  --tile-hi: var(--grey-50);      /* hover on white */
+  --inset: var(--grey-100);       /* command strip, code inside a card, chips */
+  --line: var(--grey-200);        /* a shade, used as a fill */
+  --line-soft: var(--grey-150);
+  --edge: var(--grey-300);        /* a darker shade: scrollbars, drawn connectors */
+  --scrim: rgba(19, 22, 21, 0.32);
+  --field-bg: var(--grey-100);        /* inputs and selects on white are filled light grey */
+  --field-bg-hover: var(--grey-150);
+  --row-alt: #f4f6f5;                 /* every second table row, faint and opaque so sticky cells stay clean */
+
+  /* ---------- text ---------- */
+  --fg: var(--grey-900);          /* 16.0:1 on white */
+  --fg-strong: var(--grey-950);
+  --muted: var(--grey-700);       /* secondary, 7.6:1 on white */
+  --dim: var(--grey-600);         /* meta and minutes, 5.4:1 on white, 4.9:1 on the lane */
+
+  /* ---------- the one accent: jade ---------- */
+  --accent: #457d72;              /* fills; white on it is 4.7:1 */
+  --accent-hi: #35695c;           /* hover */
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(69, 125, 114, 0.12);  /* selected tint, pass pill */
+  --accent-text: #215c4f;         /* jade labels and pass text, 7.8:1 on white */
+  --focus: #457d72;               /* the keyboard focus ring: 2px, 2px offset */
+  --link: var(--grey-900);        /* links are ink and underlined */
+  --link-line: var(--grey-300);   /* the colour of a link's underline */
+
+  /* ---------- buttons ---------- */
+  --btn-h: 32px; --btn-h-sm: 28px;
+  --btn-primary-bg: var(--accent);  --btn-primary-bg-hover: var(--accent-hi);  --btn-primary-fg: #ffffff;   /* jade, as in the deck */
+  --btn-secondary-bg: var(--grey-150); --btn-secondary-bg-hover: var(--grey-200); --btn-secondary-fg: var(--grey-900);
+  --btn-ghost-bg-hover: rgba(28, 32, 31, 0.06);
+
+  /* ---------- step status ---------- */
+  --run: #457d72;       /* running: jade */
+  --done: #457d72;      /* done: jade tick */
+  --wait: #8f6200;      /* waiting for a person, Not yet: ochre icon or text, 5.4:1 */
+  --fail: #c4483e;
+  --idle: var(--grey-400);
+
+  /* who does a step: code, the agent, a person (the identity dots) */
+  --who-code: #4a6fa5;    /* blue, as the Code tags in the deck */
+  --who-agent: #c9962b;   /* amber, 3.4:1 as a graphic */
+  --who-person: #3f8f7d;  /* jade */
+  --who-code-bg: var(--grey-0);   /* card tints. Agent and person cards are very pale. */
+  --who-agent-bg: #fbf6ec;
+  --who-person-bg: #eef5f3;
+  --who-agent-line: #efe3c8;      /* a shade for a tag on a tinted card, used as a fill */
+
+  /* ---------- feedback ---------- */
+  --danger: #c4483e;
+  --danger-fg: #a5352d;
+  --danger-bg: rgba(196, 72, 62, 0.08);
+  --ok-bg: rgba(69, 125, 114, 0.12);
+  --warn-bg: rgba(143, 98, 0, 0.09);
+  --warn-fg: #7a5300;
+  --info-bg: rgba(63, 98, 140, 0.08);
+
+  /* ---------- the seven states: calmer hues, same families. Always a label and a shape. ---------- */
+  --st-completed: #457d72;          --st-completed-fg: #215c4f;          --st-completed-bg: rgba(69, 125, 114, 0.12);
+  --st-discrepancy: #b07a12;        --st-discrepancy-fg: #7a5300;        --st-discrepancy-bg: rgba(176, 122, 18, 0.12);
+  --st-known_explanation: #5277a6;  --st-known_explanation-fg: #2f5486;  --st-known_explanation-bg: rgba(82, 119, 166, 0.11);
+  --st-not_yet_due: #8b9490;        --st-not_yet_due-fg: #4e5653;        --st-not_yet_due-bg: rgba(139, 148, 144, 0.16);
+  --st-not_applicable: #b3bab7;     --st-not_applicable-fg: #636c68;     --st-not_applicable-bg: rgba(179, 186, 183, 0.22);
+  --st-missing_evidence: #7f6aa8;   --st-missing_evidence-fg: #5b4787;   --st-missing_evidence-bg: rgba(127, 106, 168, 0.11);
+  --st-technical_failure: #c4483e;  --st-technical_failure-fg: #a5352d;  --st-technical_failure-bg: rgba(196, 72, 62, 0.10);
+
+  /* text on a filled colour */
+  --danger-ink: #ffffff;
+
+  /* ---------- elevation: three soft levels, tinted to the grey. No ring, no outline. ---------- */
+  --shadow-lift: 0 1px 2px rgba(28, 40, 36, 0.10), 0 1px 1px rgba(28, 40, 36, 0.04);                                  /* e1: chips, Run, the selected tab */
+  --shadow-card: 0 1px 2px rgba(28, 40, 36, 0.04), 0 10px 30px rgba(28, 40, 36, 0.06);                                 /* e2: cards, the window */
+  --shadow-pop:  0 4px 8px rgba(28, 40, 36, 0.06), 0 16px 40px rgba(28, 40, 36, 0.14);                                 /* e3: menus, dialogs */
+  --shadow-bar:  0 2px 10px rgba(28, 40, 36, 0.05);                                                                    /* under the top bar */
+  --hatch: repeating-linear-gradient(135deg, rgba(78, 86, 83, 0.16) 0 2px, transparent 2px 6px);
+
+  /* a dashed box is drawn as a picture, so it needs no border */
+  --dashed-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect x='1' y='1' width='calc(100%25 - 2px)' height='calc(100%25 - 2px)' rx='8' ry='8' fill='none' stroke='%23a7afab' stroke-width='1.5' stroke-dasharray='5 4'/%3E%3C/svg%3E");
+
+  /* ---------- motion ---------- */
+  --dur-fast: 150ms; --dur: 200ms; --ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- the ink pill: the clock, the copy button, the open task, the number tiles ---------- */
+  --pill-bg: var(--grey-900);
+  --pill-bg-hover: var(--grey-800);
+  --pill-fg: #ffffff;
+  --pill-dot: #6fc2a2;
+
+  /* ---------- terminal: Claude Code sits in a dark panel in both themes ---------- */
+  --term-bg: #1d2321;
+  --term-fg: #dde2df;
+  --term-scrim: rgba(29, 35, 33, 0.9);
+  --term-font-size: 13px;
+  --term-line-height: 1.3;
+  --term-cursor: #dde2df;
+  --term-cursor-ink: #1d2321;
+  --term-selection: rgba(90, 158, 143, 0.30);
+  --term-black: #3b423f;   --term-bright-black: #8d9591;
+  --term-red: #f0867c;     --term-bright-red: #f5a49c;
+  --term-green: #6fc2a2;   --term-bright-green: #8fd3b8;
+  --term-yellow: #e0b25a;  --term-bright-yellow: #ebc77f;
+  --term-blue: #79aef0;    --term-bright-blue: #9cc3f5;
+  --term-magenta: #c19af0; --term-bright-magenta: #d3b5f5;
+  --term-cyan: #6cc4cc;    --term-bright-cyan: #8fd5db;
+  --term-white: #c9d0cc;   --term-bright-white: #f4f6f5;
+}
+
+/* ===================== Dark: the second theme ===================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page: #111413;
+  --panel: #1e2322;               /* one step above the page, so a card reads as a card */
+  --tile: #232827;
+  --tile-hi: #2a2f2e;
+  --inset: #151918;
+  --line: #2f3533;
+  --line-soft: #2d3331;
+  --edge: #3b423f;
+  --scrim: rgba(0, 0, 0, 0.56);
+  --field-bg: #262b29;
+  --field-bg-hover: #2f3533;
+  --row-alt: #252b29;
+
+  --fg: #e6eae8;
+  --fg-strong: #f4f6f5;
+  --muted: #b1b9b5;
+  --dim: #959e9a;
+
+  --accent: #457d72;
+  --accent-hi: #52897e;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(86, 152, 138, 0.22);
+  --accent-text: #7dbcae;
+  --focus: #7dbcae;
+  --link: #e6eae8;
+  --link-line: #5b6460;
+
+  --btn-primary-bg: #e6eae8; --btn-primary-bg-hover: #ffffff; --btn-primary-fg: #131615;   /* primary inverts */
+  --btn-secondary-bg: #262b29; --btn-secondary-bg-hover: #2f3533; --btn-secondary-fg: #e6eae8;
+  --btn-ghost-bg-hover: rgba(255, 255, 255, 0.06);
+
+
+  --run: #6fb0a1;
+  --done: #5a9e8f;
+  --wait: #e0b25a;
+  --fail: #e5675d;
+  --idle: #5b6460;
+
+  --who-code: #8fb0de;
+  --who-agent: #d4a650;
+  --who-person: #5a9e8f;
+  --who-code-bg: #1d2120;
+  --who-agent-bg: #24221b;
+  --who-person-bg: #1b2522;
+  --who-agent-line: #3a3424;
+
+  --danger: #e5675d; --danger-fg: #f08a81;
+  --danger-bg: rgba(229, 103, 93, 0.12);
+  --ok-bg: rgba(90, 158, 143, 0.16);
+  --warn-bg: rgba(224, 178, 90, 0.12); --warn-fg: #e6bd6c;
+  --info-bg: rgba(125, 160, 205, 0.12);
+
+  --st-completed: #5a9e8f;          --st-completed-fg: #85c3b5;          --st-completed-bg: rgba(90, 158, 143, 0.16);
+  --st-discrepancy: #d8a443;        --st-discrepancy-fg: #e6bd6c;        --st-discrepancy-bg: rgba(216, 164, 67, 0.14);
+  --st-known_explanation: #7da0cd;  --st-known_explanation-fg: #a3bfe2;  --st-known_explanation-bg: rgba(125, 160, 205, 0.14);
+  --st-not_yet_due: #87908c;        --st-not_yet_due-fg: #b1b9b5;        --st-not_yet_due-bg: rgba(135, 144, 140, 0.16);
+  --st-not_applicable: #5b6460;     --st-not_applicable-fg: #959e9a;     --st-not_applicable-bg: rgba(91, 100, 96, 0.22);
+  --st-missing_evidence: #a593cc;   --st-missing_evidence-fg: #c2b4e2;   --st-missing_evidence-bg: rgba(165, 147, 204, 0.14);
+  --st-technical_failure: #e5675d;  --st-technical_failure-fg: #f08a81;  --st-technical_failure-bg: rgba(229, 103, 93, 0.14);
+
+  --danger-ink: #1f0a08;
+
+  --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --shadow-pop:  0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-bar:  0 2px 10px rgba(0, 0, 0, 0.30);
+  --hatch: repeating-linear-gradient(135deg, rgba(177, 185, 181, 0.16) 0 2px, transparent 2px 6px);
+
+  --dashed-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect x='1' y='1' width='calc(100%25 - 2px)' height='calc(100%25 - 2px)' rx='8' ry='8' fill='none' stroke='%23566059' stroke-width='1.5' stroke-dasharray='5 4'/%3E%3C/svg%3E");
+  --pill-bg: #2f3533;
+  --pill-bg-hover: #3b423f;
+  --pill-fg: #f4f6f5;
+  --term-bg: #161918;
+  --term-scrim: rgba(22, 25, 24, 0.9);
+  --term-cursor-ink: #161918;
+}

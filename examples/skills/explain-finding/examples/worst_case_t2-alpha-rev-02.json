@@ -1,0 +1,21 @@
+{
+  "scenario": "worst_case_t2",
+  "finding_id": "F3",
+  "in_one_line": "Alpha ALPHA_REV_02 in the EU moved further than the limit since the previous run, and the release list schedules no alpha change today.",
+  "what_we_saw": [
+    {"text": "Current strength", "file": "alpha_strength_current.csv", "line": 4, "field": "strength", "value": "0.31"},
+    {"text": "Previous strength", "file": "alpha_strength_previous.csv", "line": 4, "field": "strength", "value": "0.58"},
+    {"text": "The alpha's status", "file": "alpha_status_check.csv", "line": 3, "field": "StalenessInfo.Status", "value": "Stale"},
+    {"text": "The release list", "file": "context/releases.md", "line": 14, "quote": "No alpha strength changes are scheduled for 2026-11-04."}
+  ],
+  "what_we_expected": {
+    "rule": "strength moves by at most 0.1 since the previous run",
+    "source": "config/thresholds.json alpha_strength.max_abs_change (placeholder)"
+  },
+  "what_we_think": [
+    "Hypothesis: the alpha was not refreshed before the run. It rests on alpha_status_check.csv line 3, which says Stale."
+  ],
+  "what_would_settle_it": "Forecasting support says whether ALPHA_REV_02 was refreshed this morning, and the next run shows it Fresh with a strength inside the limit.",
+  "who_gets_it": {"owner": "Forecasting support", "recheck": "in 30 minutes"},
+  "citation_problems": []
+}

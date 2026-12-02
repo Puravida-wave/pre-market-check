@@ -1,0 +1,42 @@
+{
+  "_readme": "Step 11. Who gets the escalation is a lookup in this table, not a judgement by the model. Named routes come from the procedure's escalation section. 'Execution desk' is step 1 of the Remediate Service Problem path, followed by IMS and the relevant GR team. Recheck minutes are placeholders.",
+  "routes": {
+    "borrow_broker_side": {
+      "owner": "Broker",
+      "recheck_minutes": 15
+    },
+    "connection_broker_side": {
+      "owner": "Broker",
+      "recheck_minutes": 15
+    },
+    "market_access": {
+      "owner": "ATI",
+      "recheck_minutes": 15
+    },
+    "feed_connectivity": {
+      "owner": "Platform Support",
+      "recheck_minutes": 15
+    },
+    "alpha_or_forecasting": {
+      "owner": "Forecasting support",
+      "recheck_minutes": 30
+    },
+    "t0_threshold_breach": {
+      "owner": "Senior Execution",
+      "recheck_minutes": 15
+    },
+    "risk_instruction": {
+      "owner": "Execution desk",
+      "recheck_minutes": 15,
+      "_source": "Decided by the desk owner, 30 Nov 2026."
+    },
+    "default": {
+      "owner": "Execution desk",
+      "recheck_minutes": 15
+    },
+    "borrow_under_approval": {
+      "owner": "Broker",
+      "recheck_minutes": 15
+    }
+  }
+}

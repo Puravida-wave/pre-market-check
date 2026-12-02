@@ -1,0 +1,17 @@
+{
+  "_readme": "Step 9. What depends on what. Two flagged items belong to one thread when their checks are joined by an edge here and they share that edge's ID: the same market, region, engine, alpha, stock, broker or instruction. What each ID is, and which columns of which files carry it, is in config/dictionary.json. A placeholder map for the workshop: the desk should correct it.",
+  "edges": [
+    {"upstream": "11", "downstream": "7", "join": "market", "why": "a dead or degraded feed leaves the Tyburn stale"},
+    {"upstream": "11", "downstream": "5", "join": "market", "why": "a feed problem raises its own alert"},
+    {"upstream": "11", "downstream": "1", "join": "market", "why": "no feed, no usable close for that venue"},
+    {"upstream": "11", "downstream": "4", "join": "region", "why": "feed problems show up as stale quotes in the order books"},
+    {"upstream": "11", "downstream": "12", "join": "region", "why": "stale market data weakens the forecasts"},
+    {"upstream": "10", "downstream": "5", "join": "engine", "why": "an engine problem raises its own alert"},
+    {"upstream": "9", "downstream": "13", "join": "alpha", "why": "a strength change and a stale status on the same alpha"},
+    {"upstream": "13", "downstream": "5", "join": "alpha", "why": "an alpha problem raises its own alert"},
+    {"upstream": "6b", "downstream": "6", "join": "instruction", "why": "an instruction and the change entered for it, by their ticket"},
+    {"upstream": "6b", "downstream": "2", "join": "stock", "why": "an instruction about a stock and a break in that stock's position"},
+    {"upstream": "2", "downstream": "2b", "join": "stock", "why": "a position break and a manual trade on the same stock"},
+    {"upstream": "3", "downstream": "5", "join": "broker", "why": "a borrow problem raises its own alert"}
+  ]
+}

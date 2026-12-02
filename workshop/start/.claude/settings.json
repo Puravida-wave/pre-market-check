@@ -1,0 +1,144 @@
+{
+  "autoMemoryEnabled": false,
+  "permissions": {
+    "defaultMode": "default",
+    "disableBypassPermissionsMode": "disable",
+    "allow": [
+      "Bash(python -m premarket *)",
+      "Bash(python3 -m premarket *)",
+      "Bash(python -m unittest discover -s tests*)",
+      "Bash(python3 -m unittest discover -s tests*)",
+      "Edit(/runs/**)"
+    ],
+    "ask": [
+      "Edit(/agent.json)"
+    ],
+    "deny": [
+      "Edit(/evals/**)",
+      "Edit(/workflow.json)",
+      "Edit(/workshop/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/rules/**)",
+      "Edit(/.claude/CLAUDE.md)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/CLAUDE.local.md)",
+      "Edit(/config/**)",
+      "Edit(/inputs/**)",
+      "Edit(/runs/*/approvals.json)",
+      "Edit(/runs/*/confirmations*)",
+      "Edit(/memory/**)",
+      "Edit(/feedback/**)",
+      "Edit(/.claude/agents/judge.md)",
+      "Edit(/.claude/skills/*/schema.json)",
+      "Edit(/.claude/skills/*/examples/**)",
+      "Edit(/.claude/skills/alerts-triage/SKILL.md)",
+      "Edit(/.claude/skills/position-break/SKILL.md)",
+      "Edit(/.claude/skills/borrow-followup/SKILL.md)",
+      "Edit(/.claude/skills/risk-instruction-trace/SKILL.md)",
+      "Edit(/.claude/skills/forecast-staleness/SKILL.md)",
+      "Edit(/.claude/skills/handover-reading/SKILL.md)",
+      "Edit(/.claude/skills/escalation-draft/SKILL.md)",
+      "Edit(/examples/loop/**)",
+      "Bash(python -m premarket approve *)",
+      "Bash(python3 -m premarket approve *)",
+      "Bash(python -m premarket confirm *)",
+      "Bash(python3 -m premarket confirm *)",
+      "Bash(python -m premarket set *)",
+      "Bash(python3 -m premarket set *)",
+      "Bash(python -m premarket schedule *)",
+      "Bash(python3 -m premarket schedule *)",
+      "Bash(python -m premarket export *)",
+      "Bash(python3 -m premarket export *)",
+      "Bash(python -m premarket score *)",
+      "Bash(python3 -m premarket score *)",
+      "Bash(python -m premarket judge *)",
+      "Bash(python3 -m premarket judge *)",
+      "Bash(python -m premarket path *)",
+      "Bash(python3 -m premarket path *)",
+      "Bash(python -m premarket app *)",
+      "Bash(python3 -m premarket app *)",
+      "Bash(python -m premarket lab example *)",
+      "Bash(python3 -m premarket lab example *)",
+      "Bash(python -m premarket lab workshop *)",
+      "Bash(python3 -m premarket lab workshop *)",
+      "Bash(python -m premarket lab solve *)",
+      "Bash(python3 -m premarket lab solve *)",
+      "Bash(python -m premarket lab unbuild *)",
+      "Bash(python3 -m premarket lab unbuild *)",
+      "Bash(./pm *)",
+      "Read(/evals/golden/**)",
+      "Read(**/evals/golden/**)",
+      "Read(/evals/reference/**)",
+      "Read(**/evals/reference/**)",
+      "Read(/feedback/**)",
+      "Read(**/feedback/**)",
+      "Read(/examples/loop/**)",
+      "Read(**/examples/loop/**)",
+      "Read(/docs/example-runs/**)",
+      "Read(**/docs/example-runs/**)",
+      "Read(/docs/facilitator-guide.md)",
+      "Read(**/docs/facilitator-guide.md)",
+      "Read(/scripts/build_scenarios.py)",
+      "Read(**/scripts/build_scenarios.py)",
+      "Read(/workshop/finished/**)",
+      "Read(**/workshop/finished/**)",
+      "Read(/runs/held_out/scorecard.md)",
+      "Read(**/runs/held_out/scorecard.md)",
+      "Read(/runs/held_out/scorecards.json)",
+      "Read(**/runs/held_out/scorecards.json)",
+      "Read(/runs/held_out/judge.md)",
+      "Read(**/runs/held_out/judge.md)",
+      "Read(/runs/held_out/judge.json)",
+      "Read(**/runs/held_out/judge.json)",
+      "Read(/runs/held_out/path.md)",
+      "Read(**/runs/held_out/path.md)",
+      "Read(/runs/held_out/path.json)",
+      "Read(**/runs/held_out/path.json)",
+      "Read(/runs/held_out/drafts/*.marks.json)",
+      "Read(**/runs/held_out/drafts/*.marks.json)",
+      "Agent(claude)",
+      "Agent(claude-code-guide)",
+      "Agent(statusline-setup)",
+      "Agent(general-purpose)",
+      "Agent(Explore)",
+      "Agent(Plan)",
+      "Agent(web-fetch)",
+      "Agent(fork)",
+      "Agent(judge)",
+      "Workflow",
+      "ReadMcpResourceTool",
+      "ListMcpResourcesTool",
+      "EnterWorktree",
+      "CronCreate",
+      "RemoteTrigger",
+      "WebFetch",
+      "WebSearch",
+      "mcp__*"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard.py"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop.py"
+          }
+        ]
+      }
+    ]
+  }
+}

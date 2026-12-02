@@ -1,0 +1,121 @@
+{
+  "case": "london-feed-alert-to-platform-support",
+  "kind": "typical",
+  "about": "One Critical alert, with the feed and the opening time beside it, for the owner of the feeds.",
+  "day": "practice",
+  "trading_date": "2026-11-04",
+  "input": {
+    "finding_ids": [
+      "F-12"
+    ],
+    "rows": [
+      {
+        "file": "alerts_check.csv",
+        "line": 1,
+        "text": "category,level,acknowledged,alertObjectName,timestamp"
+      },
+      {
+        "file": "alerts_check.csv",
+        "line": 2,
+        "text": "Feed,Critical,False,XLON_MD_Primary,2026-11-04T07:42:18Z"
+      },
+      {
+        "file": "feed_health_check.csv",
+        "line": 1,
+        "text": "venue,silo,site,heartbeat_rate"
+      },
+      {
+        "file": "feed_health_check.csv",
+        "line": 2,
+        "text": "XLON,EQ-EU-1,LD4,1.00"
+      },
+      {
+        "file": "trading_hours.csv",
+        "line": 1,
+        "text": "Env,Region,Timestamp,Cycle,TradingDate,Name,TradingHours.IsValidDay,TradingHours.ContinuousOpenTimeUtc,TradingHours.ContinuousCloseTimeUtc"
+      },
+      {
+        "file": "trading_hours.csv",
+        "line": 2,
+        "text": "PROD,EU,2026-11-04T05:00:00Z,1,2026-11-04,XLON,True,2026-11-04T08:00:00Z,2026-11-04T16:30:00Z"
+      }
+    ],
+    "context": []
+  },
+  "draft": [
+    "# Escalation draft: Platform Support",
+    "",
+    "**To:** Platform Support",
+    "**Subject:** London market data feed alert is Critical and not acknowledged before the London open",
+    "",
+    "## What we checked",
+    "",
+    "The pre-market alerts, the feed health and the trading hours for the practice morning, trading date 2026-11-04.",
+    "",
+    "## What we found",
+    "",
+    "- XLON_MD_Primary raised a Critical feed alert at 2026-11-04T07:42:18Z and nobody has acknowledged it (`alerts_check.csv:2`)",
+    "- The XLON feed heartbeat is 1.00 now (`feed_health_check.csv:2`)",
+    "- XLON opens at 2026-11-04T08:00:00Z (`trading_hours.csv:2`)",
+    "",
+    "## What we think",
+    "",
+    "- This is a guess, not a fact: the alert may be a short break that has cleared, because the heartbeat is back at 1.00 (`feed_health_check.csv:2`).",
+    "",
+    "## What we need from you",
+    "",
+    "1. Find the cause of the XLON_MD_Primary alert and acknowledge it.",
+    "2. Tell us whether the XLON feed is safe to trade on at the open.",
+    "",
+    "## When we recheck",
+    "",
+    "After the next capture, and again before 08:00Z."
+  ],
+  "expected": {
+    "owner": "Platform Support",
+    "to": "Platform Support",
+    "subject": "London market data feed alert is Critical and not acknowledged before the London open",
+    "checked": [
+      "The pre-market alerts, the feed health and the trading hours for the practice morning, trading date 2026-11-04."
+    ],
+    "found": [
+      {
+        "text": "XLON_MD_Primary raised a Critical feed alert at 2026-11-04T07:42:18Z and nobody has acknowledged it (`alerts_check.csv:2`)",
+        "sources": [
+          {
+            "file": "alerts_check.csv",
+            "line": 2
+          }
+        ]
+      },
+      {
+        "text": "The XLON feed heartbeat is 1.00 now (`feed_health_check.csv:2`)",
+        "sources": [
+          {
+            "file": "feed_health_check.csv",
+            "line": 2
+          }
+        ]
+      },
+      {
+        "text": "XLON opens at 2026-11-04T08:00:00Z (`trading_hours.csv:2`)",
+        "sources": [
+          {
+            "file": "trading_hours.csv",
+            "line": 2
+          }
+        ]
+      }
+    ],
+    "think": [
+      "This is a guess, not a fact: the alert may be a short break that has cleared, because the heartbeat is back at 1.00 (`feed_health_check.csv:2`)."
+    ],
+    "ask": [
+      "Find the cause of the XLON_MD_Primary alert and acknowledge it.",
+      "Tell us whether the XLON feed is safe to trade on at the open."
+    ],
+    "recheck": [
+      "After the next capture, and again before 08:00Z."
+    ]
+  }
+}

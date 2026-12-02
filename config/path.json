@@ -1,0 +1,8 @@
+{
+  "_about": "PLACEHOLDER limits for the path check (premarket/path.py), which checks the agent's action log. People own this file: the agent may read it and must never change it. Every value needs a person's decision before real use. A session is over budget when it makes more than max_tool_calls tool calls (helpers' included), runs longer than max_minutes from its first call about the day to its last, or repeats the same call (same tool, same summary) more than max_repeats times. A write to the run's own findings, pack or drafts is a tool call and not a repeat, because the log does not hold what an edit changed. The last consistency_sessions sessions of a day are compared by the overlap (Jaccard, 0 to 1) of the files they read and of the helpers they used; below min_overlap the day's path is fragile. With fewer sessions than that, the line is information only. This file is not an input to any finding, so changing it does not close the approval gate.",
+  "max_tool_calls": 200,
+  "max_minutes": 20,
+  "max_repeats": 5,
+  "min_overlap": 0.6,
+  "consistency_sessions": 3
+}

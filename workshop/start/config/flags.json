@@ -1,0 +1,4 @@
+{
+  "_about": "The switch for the agent stage (premarket/agent_stage.py). People own this file: the agent may read it and must never change it. agent_enabled true means the agent looks into what the checks flag. false means the agent stage does not start, from the app, ./pm, the schedule or the SDK: the findings of the checks still go out, marked as not looked into yet, and runs/<day>/agent_status.json says so. The stage runs only when this file is here and says \"agent_enabled\": true, spelled exactly so: a file that is missing, cannot be read, lacks the key or holds anything but true or false also keeps the agent off.",
+  "agent_enabled": true
+}

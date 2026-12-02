@@ -1,0 +1,8 @@
+alpha,region,session,strength
+ALPHA_MOM_01,EU,Continuous,0.79
+ALPHA_MOM_01,US,Continuous,0.77
+ALPHA_REV_02,EU,Continuous,0.58
+ALPHA_REV_02,APAC,Continuous,0.45
+ALPHA_VOL_03,US,Continuous,0.55
+ALPHA_VOL_03,EU,Continuous,0.49
+ALPHA_CARRY_04,APAC,Continuous,0.36

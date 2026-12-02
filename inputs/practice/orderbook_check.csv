@@ -1,0 +1,6 @@
+umbrella,counter,flagged_products,assessed_products
+EU_EQUITY,crossed_book,0,1842
+EU_EQUITY,stale_quote,3,1842
+US_EQUITY,crossed_book,1,3215
+US_EQUITY,wide_spread,12,3215
+APAC_EQUITY,stale_quote,27,968

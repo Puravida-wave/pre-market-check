@@ -1,0 +1,205 @@
+{
+  "title": "Pre-market checks agent",
+  "one_line": "Code computes. The agent investigates. A person approves.",
+  "blocks": [
+    {
+      "id": 1,
+      "name": "Code computes",
+      "steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "message": "By the end of step 6 every check has a state chosen by code and evidence a person can open. Nothing the model says can change that state."
+    },
+    {
+      "id": 2,
+      "name": "The Chief",
+      "steps": [
+        7
+      ],
+      "message": "The Chief is Claude Code set up by four things. Instructions in files are advice. Settings and hooks are the wall."
+    },
+    {
+      "id": 3,
+      "name": "Investigate",
+      "steps": [
+        8,
+        9,
+        10
+      ],
+      "message": "Specialists investigate with read-only tools and come back with cited notes. Code re-opens every cited row before a person sees anything."
+    },
+    {
+      "id": 4,
+      "name": "Exceptions",
+      "steps": [
+        11,
+        12,
+        13
+      ],
+      "message": "The agent drafts, a person decides, and the loop rechecks."
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "key": "trigger",
+      "block": 1,
+      "name": "Trigger",
+      "who": "code",
+      "plain": "The desk clock starts the run and says whether it is pre-open or post-open. Nobody asks the model what time it feels like.",
+      "command": "python3 -m premarket run <scenario>",
+      "writes": "runs/<scenario>/run.json",
+      "dies_without": "It runs only when someone remembers to open it. After a week nobody does.",
+      "production": "A scheduler entry per market, about 60 minutes before each open, and one after it."
+    },
+    {
+      "n": 2,
+      "key": "context",
+      "block": 1,
+      "name": "Context",
+      "who": "code",
+      "plain": "Which markets trade today, what phase each one is in, and which checks apply. A shut market is not applicable, and the calendar row proves it.",
+      "command": "python3 -m premarket run <scenario> --until 2",
+      "writes": "runs/<scenario>/run.json",
+      "dies_without": "It raises alarms about markets that are shut or not yet due, and people stop reading it.",
+      "production": "Exchange calendars and session times from the calendar service, not from a file."
+    },
+    {
+      "n": 3,
+      "key": "load",
+      "block": 1,
+      "name": "Load inputs",
+      "who": "code",
+      "plain": "Read the 22 files. Identifiers stay text. An empty cell is missing, never zero.",
+      "command": "python3 -m premarket run <scenario> --until 3",
+      "writes": "runs/<scenario>/run.json",
+      "dies_without": "One wrong identifier or one blank read as zero, and its numbers cannot be trusted.",
+      "production": "The 22 live extracts in place of CSV files, each with a named owner and an arrival time."
+    },
+    {
+      "n": 4,
+      "key": "checks",
+      "block": 1,
+      "name": "Run checks",
+      "who": "code",
+      "plain": "18 checks in plain code, one file each. Every threshold comes from one config file. No model call happens inside a check.",
+      "command": "python3 -m premarket run <scenario> --until 4",
+      "writes": "runs/<scenario>/evidence.json",
+      "dies_without": "The model does the arithmetic, gets it nearly right, and nobody can say when it is wrong.",
+      "production": "Desk-approved thresholds with their sources, and the checks reviewed against the desk's notebook."
+    },
+    {
+      "n": 5,
+      "key": "classify",
+      "block": 1,
+      "name": "Classify",
+      "who": "code",
+      "plain": "Every item ends in one of seven states, because green can hide three things: fine, not checked yet, and could not check.",
+      "command": "python3 -m premarket run <scenario> --until 5",
+      "writes": "runs/<scenario>/evidence.json",
+      "dies_without": "Everything is green or red. Not checked yet and could not check hide inside green.",
+      "production": "The desk's agreement on what each of the seven states means for each check."
+    },
+    {
+      "n": 6,
+      "key": "findings",
+      "block": 1,
+      "name": "Findings",
+      "who": "code",
+      "plain": "Every finding points at a file, a line and a value. A finding without a citation is a rumour on the desk.",
+      "command": "python3 -m premarket run <scenario>",
+      "writes": "runs/<scenario>/evidence.md",
+      "dies_without": "Nobody can verify what it says, so they redo the work by hand.",
+      "production": "A place to keep each run's evidence that the desk can open and audit."
+    },
+    {
+      "n": 7,
+      "key": "chief",
+      "block": 2,
+      "name": "The Chief",
+      "who": "agent",
+      "plain": "Claude Code set up by four things: the rules (CLAUDE.md), a skill, the permissions, and the record of the last run.",
+      "command": "/premarket-run <scenario>",
+      "writes": "",
+      "dies_without": "It is a prompt in someone's chat window. It behaves differently for every person who tries it.",
+      "production": "Claude Code access for the desk in the production environment, with the same rules and permissions."
+    },
+    {
+      "n": 8,
+      "key": "investigate",
+      "block": 3,
+      "name": "Investigate",
+      "who": "agent",
+      "plain": "The Chief hands each flagged item to a specialist who can read the files and has no pen. Each comes back with a one-page note.",
+      "command": "/premarket-run <scenario>",
+      "writes": "",
+      "dies_without": "It reports numbers and leaves the looking-into to you, which was the slow part.",
+      "production": "Read access for the specialists to the handover notes, release list and tickets."
+    },
+    {
+      "n": 9,
+      "key": "correlate",
+      "block": 3,
+      "name": "Correlate",
+      "who": "agent",
+      "plain": "Five phones ringing can be one outage. Flags that share a cause become one thread, and one thread gets one escalation.",
+      "command": "/premarket-run <scenario>",
+      "writes": "runs/<scenario>/findings.json",
+      "dies_without": "Five alerts for one outage. The desk mutes it.",
+      "production": "The desk's own dependency map in place of the placeholder one."
+    },
+    {
+      "n": 10,
+      "key": "cite",
+      "block": 3,
+      "name": "Cite check",
+      "who": "code",
+      "plain": "A script re-opens every cited row. Facts must match the file. Hypotheses are labelled as hypotheses.",
+      "command": "python3 -m premarket cite <scenario>",
+      "writes": "runs/<scenario>/citation_check.json",
+      "dies_without": "It invents one citation, someone notices, and trust is gone for good.",
+      "production": "Nothing new. The cite check runs as it is."
+    },
+    {
+      "n": 11,
+      "key": "drafts",
+      "block": 4,
+      "name": "Draft escalations",
+      "who": "agent",
+      "plain": "A table picks who gets it. The agent fills in the note: what we checked, what we found, what we think, what we need.",
+      "command": "/premarket-run <scenario>",
+      "writes": "runs/<scenario>/drafts/",
+      "dies_without": "The right finding goes to the wrong person, or to nobody.",
+      "production": "The real escalation routes and contacts in the routing table."
+    },
+    {
+      "n": 12,
+      "key": "approval",
+      "block": 4,
+      "name": "Wait for approval",
+      "who": "person",
+      "plain": "The agent can prepare the note and has no send button. A person reads the exact text and decides.",
+      "command": "python3 -m premarket approve <scenario> <draft> --by <name>",
+      "writes": "runs/<scenario>/approvals.json",
+      "dies_without": "Nobody will let it near anything outward, so it never leaves the sandbox.",
+      "production": "The desk's approval step in the tool they already use, with the record kept."
+    },
+    {
+      "n": 13,
+      "key": "recheck",
+      "block": 4,
+      "name": "Recheck",
+      "who": "code",
+      "plain": "New evidence arrives. Run again and report only what changed. Nobody wants the whole report twice.",
+      "command": "python3 -m premarket recheck <scenario>",
+      "writes": "runs/<scenario>/changes.md",
+      "dies_without": "Its answer is stale by the time the market opens, so it gets ignored.",
+      "production": "A rerun whenever a late file or a new alert arrives, and the previous run kept."
+    }
+  ]
+}

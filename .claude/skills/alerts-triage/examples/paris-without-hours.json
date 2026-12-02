@@ -1,0 +1,105 @@
+{
+  "case": "paris-without-hours",
+  "kind": "missing_evidence",
+  "about": "XPAR has a dead feed and no row in the trading hours: its timing cannot be judged, so this is missing evidence, never a pass.",
+  "day": "practice",
+  "trading_date": "2026-11-04",
+  "input": {
+    "items": [
+      {
+        "item_id": "0:XPAR",
+        "state": "missing_evidence",
+        "observed": "no session row for XPAR on 2026-11-04, timing cannot be judged",
+        "expected": "a trading_hours row for every exchange the run uses"
+      },
+      {
+        "item_id": "11:XPAR",
+        "state": "missing_evidence",
+        "observed": "heartbeat 0.00 but no session row for XPAR",
+        "expected": "heartbeat rate of at least 0.9 once connectivity is due"
+      }
+    ],
+    "rows": [
+      {
+        "file": "feed_health_check.csv",
+        "line": 1,
+        "text": "venue,silo,site,heartbeat_rate"
+      },
+      {
+        "file": "feed_health_check.csv",
+        "line": 6,
+        "text": "XPAR,EQ-EU-2,LD4,0.00"
+      },
+      {
+        "file": "iota_engines.csv",
+        "line": 1,
+        "text": "engine_id,engine,is_live,exchange_ids"
+      },
+      {
+        "file": "iota_engines.csv",
+        "line": 2,
+        "text": "ENG-001,iota-eu-primary,True,XLON;XETR;XPAR"
+      },
+      {
+        "file": "iota_engines.csv",
+        "line": 3,
+        "text": "ENG-002,iota-eu-backup,False,XLON;XETR;XPAR"
+      }
+    ],
+    "context": []
+  },
+  "expected": {
+    "skill": "alerts-triage",
+    "title": "XPAR has no trading hours row and its feed heartbeat is 0.00",
+    "check": "0, 11",
+    "market_session": "unknown (no session row)",
+    "scope": "exchange XPAR",
+    "observed": "No trading_hours row for XPAR on 2026-11-04. Feed heartbeat 0.00.",
+    "expected": "a trading_hours row for every exchange the run uses; heartbeat >= 0.9",
+    "state": "missing_evidence",
+    "blocking": true,
+    "item_ids": [
+      "0:XPAR",
+      "11:XPAR"
+    ],
+    "citations": [
+      {
+        "file": "feed_health_check.csv",
+        "line": 6,
+        "field": "heartbeat_rate",
+        "value": "0.00"
+      },
+      {
+        "file": "feed_health_check.csv",
+        "line": 6,
+        "field": "venue",
+        "value": "XPAR"
+      },
+      {
+        "file": "iota_engines.csv",
+        "line": 2,
+        "field": "exchange_ids",
+        "value": "XLON;XETR;XPAR"
+      },
+      {
+        "file": "iota_engines.csv",
+        "line": 3,
+        "field": "exchange_ids",
+        "value": "XLON;XETR;XPAR"
+      }
+    ],
+    "facts": [
+      "No row of trading_hours.csv names XPAR for 2026-11-04",
+      "XPAR feed heartbeat is 0.00 (feed_health_check.csv:6)",
+      "ENG-001 serves XPAR and is live (iota_engines.csv:2)"
+    ],
+    "hypotheses": [
+      "XPAR may be closed today, or its feed may have failed. The files do not say which."
+    ],
+    "explanation": "",
+    "next_action": "Platform Support to confirm whether XPAR is closed on 2026-11-04 or whether this is a feed/data-publication failure",
+    "recheck": "15 minutes",
+    "resolution_evidence": "Either a confirmed holiday for XPAR, or restored trading_hours row and heartbeat >= 0.9",
+    "suggested_route": "feed_connectivity"
+  }
+}

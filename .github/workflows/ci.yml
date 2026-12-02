@@ -1,0 +1,202 @@
+# Continuous integration for the pre-market agent: five jobs, no secrets, no Claude calls.
+#
+#   python   the whole test suite on the oldest and a current Python
+#   webapp   the app's typecheck, tests and build, and a check that the committed bundle is the one the source builds
+#   lint     ruff, with the small rule set in ruff.toml
+#   evals    the engine on the practice day and every day that has an engine answer key (scripts/ci_evals_gate.py)
+#   ci       one result for the four above: make THIS the required check in branch protection
+#
+# Nothing here calls Claude or any other model: the engine and `score` are code only, `judge` and the agent are
+# not run, and no job is given a secret. Every third-party action is pinned to a full major tag.
+name: CI
+
+on:
+  push:            # every branch. To run on main only, add:  branches: [main]  (a PR branch then runs once, not twice)
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer run of the same branch replaces the older one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUFF_VERSION: "0.17.6"            # the version ruff.toml was calibrated with. Change it together with ruff.toml.
+  PYTHONDONTWRITEBYTECODE: "1"      # leave the checkout as the tests found it
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  python:
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    # About 6 minutes on a laptop; the suite starts child processes, a local server and a shell on a PTY. Slow runners get room.
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.11"]       # 3.9 is the floor the engine promises (premarket/ready.py); 3.11 is the DevPod
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+
+      # What a few tests look at on the machine. Printed so a failure that is about the runner is easy to tell from one
+      # about the code.
+      - name: What this runner offers
+        run: |
+          python3 --version
+          echo "user id: $(id -u)   shell: ${SHELL:-none}   cpus: $(nproc)"
+          ls -l /dev/ptmx
+          python3 -c "import zoneinfo; zoneinfo.ZoneInfo('Europe/London'); print('time zone data: ok')"
+
+      # Every test counts: none is set apart. A test that cannot pass on a machine skips ITSELF, with a reason (the next step lists
+      # them):
+      #   - running as root               tests/test_ready.py, test_server_activity.py, test_server_readiness.py. A hosted runner is not root.
+      #   - no time zone data             tests/test_schedule.py. The runner has /usr/share/zoneinfo.
+      #   - no two free ports in a row    tests/test_server_security.py.
+      #   - Windows                       every os.name == "nt" skip. This job is Linux.
+      # The terminal tests need a PTY: /dev/ptmx, shown above, is there on a hosted runner. In a container job (`container:`) it
+      # can be missing: do not move this job into one.
+      - name: Run the tests
+        run: python3 -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/unittest.log"
+
+      - name: List the tests that skipped themselves
+        if: always()
+        run: |
+          {
+            echo "### Skipped tests (Python ${{ matrix.python }})"
+            echo
+            if [ -f "$RUNNER_TEMP/unittest.log" ] && grep -q " \.\.\. skipped " "$RUNNER_TEMP/unittest.log"; then
+              echo '```'
+              grep " \.\.\. skipped " "$RUNNER_TEMP/unittest.log" | sed 's/^.* \.\.\. skipped //' | sort | uniq -c
+              echo '```'
+            else
+              echo "None."
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: The tests left the checkout as they found it
+        run: |
+          git status --porcelain
+          test -z "$(git status --porcelain)" || { echo "::error::a test wrote into the checkout (files above)"; exit 1; }
+
+  webapp:
+    name: Web app (typecheck, tests, build, bundle current)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: premarket/webapp
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: premarket/webapp/package-lock.json
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build          # tsc --noEmit, then vite build into dist/, replacing it
+
+      # The machines that run the app have no Node: the server serves the dist/ that is committed. So the bundle in git
+      # must be the one the source builds. `git diff --exit-code` alone would miss a file the build ADDED (new hashes
+      # change the file names) and one it REMOVED once staged, so this asks `git status`, which lists all three kinds
+      # of difference (changed, added, removed), and then shows `git diff` for the changed ones.
+      - name: The committed bundle is the one the source builds
+        working-directory: .
+        run: |
+          stale="$(git status --porcelain --untracked-files=all -- premarket/webapp/dist)"
+          if [ -n "$stale" ]; then
+            echo "$stale"
+            git diff --exit-code --stat premarket/webapp/dist || true
+            echo "::error title=Stale bundle::premarket/webapp/dist is not what the source builds (files above). Run: cd premarket/webapp && npm ci && npm run build, then commit dist/, new files included."
+            exit 1
+          fi
+          echo "dist/ is exactly what the source builds."
+
+      - name: Keep the rebuilt bundle, to compare with the committed one
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rebuilt-dist
+          path: premarket/webapp/dist
+          if-no-files-found: ignore
+
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install ruff
+        run: python3 -m pip install "ruff==${RUFF_VERSION}"
+
+      - name: ruff check
+        run: ruff check --output-format=github .
+
+  evals:
+    name: Evals gate (engine against the answer keys, no AI call)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      # `run` and `score` are code only. `score` always exits 0, so the script reads the scorecard and fails the job when
+      # an engine check or item state differs from evals/golden/<day>.engine.json. It also scores the saved run of the practice
+      # morning (docs/example-runs/practice) against evals/reference/practice.agent.json, from the two files. The agent and
+      # `judge` are never started.
+      - name: Run the engine on every day and score it
+        run: python3 scripts/ci_evals_gate.py --runs-dir "$RUNNER_TEMP/evals"
+
+      - name: Keep the scorecards
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: scorecards
+          path: ${{ runner.temp }}/evals
+          if-no-files-found: ignore
+
+  ci:
+    name: CI result
+    if: always()
+    needs: [python, webapp, lint, evals]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "job results: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = "success" ] || { echo "::error::a CI job did not pass"; exit 1; }
+          done

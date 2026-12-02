@@ -1,0 +1,1208 @@
+{
+  "scenario": "practice",
+  "trading_date": "2026-11-04",
+  "generated_at": "2026-11-30T09:00:00Z",
+  "settings_fingerprint": "2c88b44548e3",
+  "findings": [
+    {
+      "finding_id": "F-T3",
+      "skill": "alerts-triage",
+      "thread_id": "T3",
+      "title": "ENG-003 critical alert unacknowledged since 07:28: not yet due, New York opens at 14:30",
+      "check": "5",
+      "market_session": "pre_open (XNAS, 405 min to open)",
+      "scope": "alert ENG-003",
+      "observed": "Critical alert (Engine), not acknowledged, raised 2026-11-04T07:28:11Z",
+      "expected": "no red alert left unacknowledged",
+      "state": "not_yet_due",
+      "blocking": false,
+      "item_ids": [
+        "5:ENG-003"
+      ],
+      "citations": [
+        {
+          "file": "alerts_check.csv",
+          "line": 6,
+          "field": "level",
+          "value": "Critical"
+        },
+        {
+          "file": "alerts_check.csv",
+          "line": 6,
+          "field": "acknowledged",
+          "value": "False"
+        },
+        {
+          "file": "alerts_check.csv",
+          "line": 6,
+          "field": "timestamp",
+          "value": "2026-11-04T07:28:11Z"
+        }
+      ],
+      "facts": [
+        "Critical engine alert for ENG-003 raised at 07:28:11Z and not acknowledged (alerts_check.csv:6)",
+        "The order-router service on ENG-003 is not running (iota_services.csv:8)",
+        "XNAS opens at 14:30Z (trading_hours.csv:4)"
+      ],
+      "hypotheses": [
+        "The alert is likely caused by the order-router being down: the alert time (07:28Z) and the service state agree"
+      ],
+      "explanation": "",
+      "next_action": "ATI to acknowledge the alert once the order-router is back, with the cause. Check again before 14:30Z: if it is still unacknowledged then, it blocks US trading.",
+      "owner": "ATI",
+      "recheck": "15 minutes, and again before 14:30Z",
+      "resolution_evidence": "alerts_check.csv showing the ENG-003 alert acknowledged, and iota_services.csv showing the order-router running",
+      "route": "market_access"
+    },
+    {
+      "finding_id": "F-T3R",
+      "skill": "alerts-triage",
+      "thread_id": "T3",
+      "title": "ENG-003 order router is down: not yet due, New York opens at 14:30",
+      "check": "10",
+      "market_session": "pre_open (XNAS, 405 min to open)",
+      "scope": "engine ENG-003 (iota-us-primary, XNAS/XNYS)",
+      "observed": "ENG-003 is live but order-router is not running; exchanges: XNAS pre_open, 405 min to open",
+      "expected": "every service of a live engine is running",
+      "state": "not_yet_due",
+      "blocking": false,
+      "item_ids": [
+        "10:ENG-003"
+      ],
+      "citations": [
+        {
+          "file": "iota_engines.csv",
+          "line": 4,
+          "field": "is_live",
+          "value": "True"
+        },
+        {
+          "file": "iota_engines.csv",
+          "line": 4,
+          "field": "exchange_ids",
+          "value": "XNAS;XNYS"
+        },
+        {
+          "file": "iota_services.csv",
+          "line": 8,
+          "field": "is_running",
+          "value": "False"
+        },
+        {
+          "file": "trading_hours.csv",
+          "line": 4,
+          "field": "TradingHours.ContinuousOpenTimeUtc",
+          "value": "2026-11-04T14:30:00Z"
+        }
+      ],
+      "facts": [
+        "ENG-003 (iota-us-primary) is live and serves XNAS and XNYS (iota_engines.csv:4)",
+        "The order-router service on ENG-003 is not running (iota_services.csv:8)",
+        "XNAS opens at 14:30Z, so its connections are not due yet (trading_hours.csv:4)",
+        "No other engine covers XNAS or XNYS: there is no failover (iota_engines.csv has no second US engine)",
+        "No planned maintenance on Iota engines today (context/handover.md:15)"
+      ],
+      "hypotheses": [],
+      "explanation": "",
+      "next_action": "ATI to restore the ENG-003 order-router before New York opens. Check again before 14:30Z: if it is still down then, it blocks US trading.",
+      "owner": "ATI",
+      "recheck": "15 minutes, and again before 14:30Z",
+      "resolution_evidence": "iota_services.csv showing ENG-003 order-router is_running True",
+      "route": "market_access"
+    },
+    {
+      "finding_id": "F-12",
+      "skill": "alerts-triage",
+      "thread_id": null,
+      "title": "XLON_MD_Primary critical feed alert unacknowledged — 18 min before EU open",
+      "check": "5",
+      "market_session": "pre_open (XLON, 15 min to open)",
+      "scope": "alert XLON_MD_Primary",
+      "observed": "Critical alert (Feed), not acknowledged, raised 2026-11-04T07:42:18Z",
+      "expected": "no red alert left unacknowledged",
+      "state": "discrepancy",
+      "blocking": true,
+      "item_ids": [
+        "5:XLON_MD_Primary"
+      ],
+      "citations": [
+        {
+          "file": "alerts_check.csv",
+          "line": 2,
+          "field": "level",
+          "value": "Critical"
+        },
+        {
+          "file": "alerts_check.csv",
+          "line": 2,
+          "field": "acknowledged",
+          "value": "False"
+        },
+        {
+          "file": "alerts_check.csv",
+          "line": 2,
+          "field": "timestamp",
+          "value": "2026-11-04T07:42:18Z"
+        },
+        {
+          "file": "alerts_check.csv",
+          "line": 2,
+          "field": "category",
+          "value": "Feed"
+        },
+        {
+          "file": "feed_health_check.csv",
+          "line": 2,
+          "field": "heartbeat_rate",
+          "value": "1.00"
+        }
+      ],
+      "facts": [
+        "Critical feed alert for XLON_MD_Primary raised at 07:42:18Z, not acknowledged (alerts_check.csv:2)",
+        "XLON feed heartbeat is currently 1.00 (feed_health_check.csv:2), suggesting the feed has recovered",
+        "XLON opens at 08:00Z, 18 minutes after the alert fired (trading_hours.csv:2)"
+      ],
+      "hypotheses": [
+        "The alert may reflect a transient connectivity blip during pre-open that has since resolved — heartbeat is now 1.00"
+      ],
+      "explanation": "",
+      "next_action": "Platform Support to investigate the XLON_MD_Primary critical alert root cause and acknowledge it",
+      "owner": "Platform Support",
+      "recheck": "15 minutes",
+      "resolution_evidence": "Alert acknowledged with explanation; heartbeat remains at or above 0.9",
+      "route": "feed_connectivity"
+    },
+    {
+      "finding_id": "F-T2",
+      "skill": "position-break",
+      "thread_id": "T2",
+      "title": "AAPL.OQ position break +1000 shares with unexplained manual trade",
+      "check": "2, 2b",
+      "market_session": "pre_open (XNAS, 405 min to open)",
+      "scope": "security AAPL.OQ (dpfmId 00034567)",
+      "observed": "extractor 42000, epsilon 41000, bookings 42000 — break +1000 shares (USD 231,870). Manual trade MT-0004514 Buy 5000, no CA reference, does not match the break quantity.",
+      "expected": "positions match; manual trades without CA reference do not sit on an unexplained break",
+      "state": "discrepancy",
+      "blocking": true,
+      "item_ids": [
+        "2:AAPL.OQ",
+        "2b:MT-0004514"
+      ],
+      "citations": [
+        {
+          "file": "position_extractor.csv",
+          "line": 5,
+          "field": "extractorPosition",
+          "value": "42000"
+        },
+        {
+          "file": "position_epsilon.csv",
+          "line": 5,
+          "field": "epsilonPosition",
+          "value": "41000"
+        },
+        {
+          "file": "position_bookings.csv",
+          "line": 5,
+          "field": "backOfficePosition",
+          "value": "42000"
+        },
+        {
+          "file": "position_bookings.csv",
+          "line": 5,
+          "field": "USDprice",
+          "value": "231.87"
+        },
+        {
+          "file": "manual_trades_check.csv",
+          "line": 4,
+          "field": "q",
+          "value": "5000"
+        },
+        {
+          "file": "manual_trades_check.csv",
+          "line": 4,
+          "field": "ca",
+          "value": ""
+        },
+        {
+          "file": "manual_trades_check.csv",
+          "line": 4,
+          "field": "side",
+          "value": "Buy"
+        }
+      ],
+      "facts": [
+        "Extractor and bookings both show 42000 shares; epsilon shows 41000 — a +1000 share break (position_extractor.csv:5, position_epsilon.csv:5, position_bookings.csv:5)",
+        "Break notional is 1000 x 231.87 = USD 231,870 (position_bookings.csv:5)",
+        "Manual trade MT-0004514 is Buy 5000 AAPL.OQ with no CA reference (manual_trades_check.csv:4)",
+        "The trade quantity (5000) does not match the break quantity (1000)",
+        "Compliance asked for AAPL.OQ to be restricted (RISK-1043) — approval still outstanding (context/handover.md:16)"
+      ],
+      "hypotheses": [
+        "Epsilon may have failed to book a 1000-share portion of a trade, causing it to lag behind extractor and bookings"
+      ],
+      "explanation": "",
+      "next_action": "Execution desk to investigate the 1000-share epsilon shortfall for dpfmId 00034567. The manual trade does not explain the break.",
+      "owner": "Execution desk",
+      "recheck": "15 minutes",
+      "resolution_evidence": "Epsilon position updates to 42000, or an identified booking that accounts for the 1000-share difference"
+    },
+    {
+      "finding_id": "F-13",
+      "skill": "risk-instruction-trace",
+      "thread_id": null,
+      "title": "RI-000782: AAPL.OQ restriction not approved or entered — compliance risk",
+      "check": "6b",
+      "market_session": "pre_open (XNAS, 405 min to open)",
+      "scope": "instruction RI-000782 (AAPL.OQ, RISK-1043)",
+      "observed": "Instruction Open, effective 2026-11-04: 'Add AAPL.OQ to restricted list pending compliance review'. CHG-20261104-0002 has no approving user and is not in risk_settings_check.",
+      "expected": "each instruction effective today has an approved change that was entered",
+      "state": "discrepancy",
+      "blocking": true,
+      "item_ids": [
+        "6b:RI-000782"
+      ],
+      "citations": [
+        {
+          "file": "risk_instructions.csv",
+          "line": 3,
+          "field": "state",
+          "value": "Open"
+        },
+        {
+          "file": "risk_instructions.csv",
+          "line": 3,
+          "field": "details",
+          "value": "Add AAPL.OQ to restricted list pending compliance review"
+        },
+        {
+          "file": "risk_instructions.csv",
+          "line": 3,
+          "field": "eff_d",
+          "value": "2026-11-04"
+        },
+        {
+          "file": "risk_instruction_changes.csv",
+          "line": 3,
+          "field": "approvingUser",
+          "value": ""
+        },
+        {
+          "file": "risk_instruction_changes.csv",
+          "line": 3,
+          "field": "approvalTime",
+          "value": ""
+        }
+      ],
+      "facts": [
+        "Instruction RI-000782 is Open with no end timestamp, effective 2026-11-04 (risk_instructions.csv:3)",
+        "Change CHG-20261104-0002 (IsRestricted=True for AAPL.OQ) has no approving user and no approval time (risk_instruction_changes.csv:3)",
+        "CHG-20261104-0002 does not appear in risk_settings_check.csv — the restriction was not entered into live settings",
+        "Handover confirms approval was outstanding at handover (context/handover.md:16)"
+      ],
+      "hypotheses": [
+        "The restriction request was submitted but never approved, so AAPL.OQ is currently unrestricted and tradeable despite the compliance request"
+      ],
+      "explanation": "",
+      "next_action": "Escalate to compliance (dchen, listed as pm) to approve or close the instruction before the session. AAPL.OQ is currently unrestricted.",
+      "owner": "Execution desk",
+      "recheck": "15 minutes",
+      "resolution_evidence": "Either a new row in risk_settings_check.csv for AAPL.OQ with IsRestricted=True, or the instruction RI-000782 moved to Closed/Rejected with documented reason"
+    },
+    {
+      "finding_id": "F-10",
+      "skill": "borrow-followup",
+      "thread_id": null,
+      "title": "J.P. Morgan approved 61,200,000 of 76,500,000: no limit set, no verdict",
+      "check": "3",
+      "market_session": "global",
+      "scope": "broker J.P. Morgan",
+      "observed": "approved 61,200,000 of requested 76,500,000 (ratio 0.800). No limit set, no verdict.",
+      "expected": "approved borrow of at least the desk's limit of requested (no limit is set yet)",
+      "state": "missing_evidence",
+      "blocking": true,
+      "item_ids": [
+        "3:J.P. Morgan"
+      ],
+      "citations": [
+        {
+          "file": "borrow_check.csv",
+          "line": 4,
+          "field": "BorrowUtilisationStats.RequestedBorrowDollars",
+          "value": "76500000"
+        },
+        {
+          "file": "borrow_check.csv",
+          "line": 4,
+          "field": "BorrowUtilisationStats.ApprovedBorrowDollars",
+          "value": "61200000"
+        },
+        {
+          "file": "borrow_check.csv",
+          "line": 4,
+          "field": "PrimeBrokerBankName",
+          "value": "J.P. Morgan"
+        }
+      ],
+      "facts": [
+        "J.P. Morgan requested borrow is 76,500,000 USD, approved is 61,200,000 USD (ratio 0.800) (borrow_check.csv:4)",
+        "No borrow limit is set (config/thresholds.json borrow.min_approval_ratio), so a partial approval has no verdict: no limit set, no verdict.",
+        "J.P. Morgan did respond with a non-empty approved amount: this is a broker-side decision, not a missing response"
+      ],
+      "hypotheses": [
+        "Whether 0.800 is short enough to matter depends on the limit the desk sets: nobody can say until a person sets it"
+      ],
+      "explanation": "",
+      "next_action": "A person sets the borrow limit with ./pm set borrow.min_approval_ratio. Then run the checks again: above 0.80 J.P. Morgan is a discrepancy for Broker.",
+      "owner": "Broker",
+      "recheck": "after a person sets the borrow limit",
+      "resolution_evidence": "A person sets the borrow limit, and the check gives J.P. Morgan a verdict",
+      "route": "borrow_broker_side"
+    },
+    {
+      "finding_id": "F-10G",
+      "skill": "borrow-followup",
+      "thread_id": null,
+      "title": "Goldman Sachs approved 118,500,000 of 125,000,000: no limit set, no verdict",
+      "check": "3",
+      "market_session": "global",
+      "scope": "broker Goldman Sachs",
+      "observed": "approved 118,500,000 of requested 125,000,000 (ratio 0.948). No limit set, no verdict.",
+      "expected": "approved borrow of at least the desk's limit of requested (no limit is set yet)",
+      "state": "missing_evidence",
+      "blocking": true,
+      "item_ids": [
+        "3:Goldman Sachs"
+      ],
+      "citations": [
+        {
+          "file": "borrow_check.csv",
+          "line": 2,
+          "field": "BorrowUtilisationStats.RequestedBorrowDollars",
+          "value": "125000000"
+        },
+        {
+          "file": "borrow_check.csv",
+          "line": 2,
+          "field": "BorrowUtilisationStats.ApprovedBorrowDollars",
+          "value": "118500000"
+        },
+        {
+          "file": "borrow_check.csv",
+          "line": 2,
+          "field": "PrimeBrokerBankName",
+          "value": "Goldman Sachs"
+        }
+      ],
+      "facts": [
+        "Goldman Sachs requested borrow is 125,000,000 USD, approved is 118,500,000 USD (ratio 0.948) (borrow_check.csv:2)",
+        "No borrow limit is set (config/thresholds.json borrow.min_approval_ratio), so a partial approval has no verdict: no limit set, no verdict."
+      ],
+      "hypotheses": [
+        "A limit above 0.948 would make this a discrepancy, and a lower one would not: nobody can say until a person sets it"
+      ],
+      "explanation": "",
+      "next_action": "A person sets the borrow limit with ./pm set borrow.min_approval_ratio. Then run the checks again.",
+      "owner": "Broker",
+      "recheck": "after a person sets the borrow limit",
+      "resolution_evidence": "A person sets the borrow limit, and the check gives Goldman Sachs a verdict",
+      "route": "borrow_broker_side"
+    },
+    {
+      "finding_id": "F-T5",
+      "skill": "alerts-triage",
+      "thread_id": "T5",
+      "title": "XTKS feed degraded and APAC forecasts breach all three limits",
+      "check": "11, 12",
+      "market_session": "post_close (XTKS)",
+      "scope": "region APAC",
+      "observed": "XTKS heartbeat 0.62 (below 0.9 threshold). APAC PROD: GoodPercentage 91.4 (below 95.0), MissingForecast 14 (above 10), ProportionOfAlphasWithBadForecasts 0.068 (above 0.05).",
+      "expected": "heartbeat >= 0.9; forecast stats within limits",
+      "state": "discrepancy",
+      "blocking": false,
+      "item_ids": [
+        "11:XTKS",
+        "12:APAC"
+      ],
+      "citations": [
+        {
+          "file": "feed_health_check.csv",
+          "line": 5,
+          "field": "heartbeat_rate",
+          "value": "0.62"
+        },
+        {
+          "file": "forecast_desire_check.csv",
+          "line": 4,
+          "field": "VanillaForecastStats.GoodPercentage",
+          "value": "91.4"
+        },
+        {
+          "file": "forecast_desire_check.csv",
+          "line": 4,
+          "field": "ForecastValidityStats.MissingForecast",
+          "value": "14"
+        },
+        {
+          "file": "forecast_desire_check.csv",
+          "line": 4,
+          "field": "ForecastValidityStats.ProportionOfAlphasWithBadForecasts",
+          "value": "0.068"
+        },
+        {
+          "file": "forecast_desire_check.csv",
+          "line": 4,
+          "field": "VanillaForecastStats.GoodPercentageThreshold",
+          "value": "95.0"
+        },
+        {
+          "file": "forecast_desire_check.csv",
+          "line": 4,
+          "field": "ForecastValidityStats.MaxAllowedMissingForecast",
+          "value": "10"
+        },
+        {
+          "file": "forecast_desire_check.csv",
+          "line": 4,
+          "field": "ForecastValidityStats.MaxAllowedProportionOfAlphasWithBadForecasts",
+          "value": "0.05"
+        }
+      ],
+      "facts": [
+        "XTKS heartbeat is 0.62, below the 0.9 degraded threshold (feed_health_check.csv:5)",
+        "XTKS traded from 00:00Z to 06:30Z and is closed now (trading_hours.csv:6)",
+        "APAC PROD GoodPercentage is 91.4, below threshold 95.0 (forecast_desire_check.csv:4)",
+        "APAC PROD MissingForecast is 14, above limit 10 (forecast_desire_check.csv:4)",
+        "APAC PROD ProportionOfAlphasWithBadForecasts is 0.068, above limit 0.05 (forecast_desire_check.csv:4)",
+        "XTKS did not trade on 3 Nov (Culture Day) (context/handover.md:7)"
+      ],
+      "hypotheses": [
+        "The XTKS holiday return on 4 Nov may have caused feed instability, contributing to the degraded heartbeat and downstream forecast quality issues",
+        "Stale XTKS market data weakens APAC forecasts, explaining why all three limits are breached"
+      ],
+      "explanation": "",
+      "next_action": "Platform Support to investigate XTKS feed degradation at site TY3. Forecasting support to assess if APAC is safe to trade given the forecast breaches.",
+      "owner": "Platform Support",
+      "recheck": "15 minutes",
+      "resolution_evidence": "XTKS heartbeat restored to >= 0.9 and APAC forecast stats return within limits on next cycle"
+    },
+    {
+      "finding_id": "F-T1",
+      "skill": "forecast-staleness",
+      "thread_id": "T1",
+      "title": "ALPHA_REV_02 stale with uninstructed strength drop 0.58 to 0.31",
+      "check": "9, 13, 5",
+      "market_session": "pre_open (EU)",
+      "scope": "alpha ALPHA_REV_02",
+      "observed": "Strength dropped from 0.58 to 0.31 (change 0.27, exceeds 0.1 max). Status Stale. Warning alert (Alpha) raised at 07:05:47Z, unacknowledged.",
+      "expected": "strength change <= 0.1; status Fresh or OK; no uninstructed changes",
+      "state": "discrepancy",
+      "blocking": false,
+      "item_ids": [
+        "5:ALPHA_REV_02",
+        "9:ALPHA_REV_02:EU",
+        "13:ALPHA_REV_02"
+      ],
+      "citations": [
+        {
+          "file": "alpha_strength_current.csv",
+          "line": 4,
+          "field": "strength",
+          "value": "0.31"
+        },
+        {
+          "file": "alpha_strength_previous.csv",
+          "line": 4,
+          "field": "strength",
+          "value": "0.58"
+        },
+        {
+          "file": "alpha_status_check.csv",
+          "line": 3,
+          "field": "StalenessInfo.Status",
+          "value": "Stale"
+        },
+        {
+          "file": "alerts_check.csv",
+          "line": 4,
+          "field": "level",
+          "value": "Warning"
+        },
+        {
+          "file": "alerts_check.csv",
+          "line": 4,
+          "field": "acknowledged",
+          "value": "False"
+        }
+      ],
+      "facts": [
+        "ALPHA_REV_02 EU strength is 0.31 (current) vs 0.58 (previous), a drop of 0.27 (alpha_strength_current.csv:4, alpha_strength_previous.csv:4)",
+        "ALPHA_REV_02 status is Stale (alpha_status_check.csv:3)",
+        "Warning alert (Alpha) for ALPHA_REV_02 raised at 07:05:47Z, not acknowledged (alerts_check.csv:4)",
+        "No alpha strength changes were instructed for today (context/releases.md:12, context/handover.md:11)"
+      ],
+      "hypotheses": [
+        "The Stale status indicates the alpha failed to refresh, causing strength degradation — all three signals (strength drop, stale status, alert) are consistent"
+      ],
+      "explanation": "",
+      "next_action": "Forecasting support to investigate why ALPHA_REV_02 is Stale and whether the strength drop is a data issue or genuine model degradation. Acknowledge the Warning alert.",
+      "owner": "Forecasting support",
+      "recheck": "30 minutes",
+      "resolution_evidence": "ALPHA_REV_02 status returns to Fresh, strength stabilises or is explained, alert acknowledged"
+    },
+    {
+      "finding_id": "F-11",
+      "skill": "borrow-followup",
+      "thread_id": null,
+      "title": "UBS borrow response delayed, expected by 08:15Z (context/handover.md:20)",
+      "check": "3",
+      "market_session": "global",
+      "scope": "broker UBS",
+      "observed": "requested 42,000,000 USD, approved is empty (no response)",
+      "expected": "an approved amount from every broker that was asked",
+      "state": "missing_evidence",
+      "blocking": true,
+      "item_ids": [
+        "3:UBS"
+      ],
+      "citations": [
+        {
+          "file": "borrow_check.csv",
+          "line": 5,
+          "field": "BorrowUtilisationStats.RequestedBorrowDollars",
+          "value": "42000000"
+        },
+        {
+          "file": "borrow_check.csv",
+          "line": 5,
+          "field": "BorrowUtilisationStats.ApprovedBorrowDollars",
+          "value": ""
+        },
+        {
+          "file": "borrow_check.csv",
+          "line": 5,
+          "field": "PrimeBrokerBankName",
+          "value": "UBS"
+        }
+      ],
+      "facts": [
+        "UBS requested borrow is 42,000,000 USD, approved field is empty (borrow_check.csv:5)",
+        "UBS called at 06:40Z to report their borrow response file is delayed, expected by 08:15Z (context/handover.md:20)"
+      ],
+      "hypotheses": [
+        "The empty approved field is a delayed response, not a refusal — UBS acknowledged the delay themselves"
+      ],
+      "explanation": "",
+      "next_action": "Wait for the UBS borrow response file, expected by 08:15Z (context/handover.md:20). Escalate if not received by then.",
+      "owner": "Broker",
+      "recheck": "08:15Z, then 15 minutes if still missing",
+      "resolution_evidence": "UBS borrow response arrives with an approved amount",
+      "route": "borrow_broker_side"
+    },
+    {
+      "finding_id": "F-08",
+      "skill": "alerts-triage",
+      "thread_id": null,
+      "title": "XPAR missing from trading hours and feed heartbeat 0.00",
+      "check": "0, 11",
+      "market_session": "unknown (no session row)",
+      "scope": "exchange XPAR",
+      "observed": "No trading_hours row for XPAR on 2026-11-04. Feed heartbeat 0.00.",
+      "expected": "a trading_hours row for every exchange the run uses; heartbeat >= 0.9",
+      "state": "missing_evidence",
+      "blocking": true,
+      "item_ids": [
+        "0:XPAR",
+        "11:XPAR"
+      ],
+      "citations": [
+        {
+          "file": "feed_health_check.csv",
+          "line": 6,
+          "field": "heartbeat_rate",
+          "value": "0.00"
+        },
+        {
+          "file": "feed_health_check.csv",
+          "line": 6,
+          "field": "venue",
+          "value": "XPAR"
+        },
+        {
+          "file": "iota_engines.csv",
+          "line": 2,
+          "field": "exchange_ids",
+          "value": "XLON;XETR;XPAR"
+        },
+        {
+          "file": "iota_engines.csv",
+          "line": 3,
+          "field": "exchange_ids",
+          "value": "XLON;XETR;XPAR"
+        }
+      ],
+      "facts": [
+        "No XPAR row exists in trading_hours.csv for 2026-11-04",
+        "XPAR feed heartbeat is 0.00 (feed_health_check.csv:6)",
+        "ENG-001 and ENG-002 both serve XPAR (iota_engines.csv:2,3), and XLON/XETR on the same engines are healthy",
+        "4 Nov 2026 is not a standard French public holiday"
+      ],
+      "hypotheses": [
+        "XPAR may be closed for a holiday, but 4 Nov is not a standard French holiday — a data-publication failure is more likely given that XLON and XETR (same engine) are healthy"
+      ],
+      "explanation": "",
+      "next_action": "Platform Support to confirm whether XPAR is closed on 2026-11-04 or whether this is a feed/data-publication failure",
+      "owner": "Platform Support",
+      "recheck": "15 minutes",
+      "resolution_evidence": "Either a confirmed holiday for XPAR, or restored trading_hours row and heartbeat >= 0.9"
+    },
+    {
+      "finding_id": "F-T4",
+      "skill": "forecast-staleness",
+      "thread_id": "T4",
+      "title": "ALPHA_CARRY_04 APAC has empty strength and Unknown status",
+      "check": "9, 13",
+      "market_session": "in_session (XTKS/APAC)",
+      "scope": "alpha ALPHA_CARRY_04",
+      "observed": "Current strength is empty (previous 0.36). Status Unknown. Strength in status file is also empty.",
+      "expected": "strength change <= 0.1; status Fresh or OK",
+      "state": "missing_evidence",
+      "blocking": false,
+      "item_ids": [
+        "9:ALPHA_CARRY_04:APAC",
+        "13:ALPHA_CARRY_04"
+      ],
+      "citations": [
+        {
+          "file": "alpha_strength_current.csv",
+          "line": 7,
+          "field": "strength",
+          "value": ""
+        },
+        {
+          "file": "alpha_strength_previous.csv",
+          "line": 8,
+          "field": "strength",
+          "value": "0.36"
+        },
+        {
+          "file": "alpha_status_check.csv",
+          "line": 5,
+          "field": "StalenessInfo.Status",
+          "value": "Unknown"
+        },
+        {
+          "file": "alpha_status_check.csv",
+          "line": 5,
+          "field": "AlphaStrength",
+          "value": ""
+        }
+      ],
+      "facts": [
+        "ALPHA_CARRY_04 APAC current strength is empty, previous was 0.36 (alpha_strength_current.csv:7, alpha_strength_previous.csv:8)",
+        "ALPHA_CARRY_04 status is Unknown (alpha_status_check.csv:5)",
+        "XTKS did not trade on 3 Nov (Culture Day) (context/handover.md:7)"
+      ],
+      "hypotheses": [
+        "ALPHA_CARRY_04 is APAC-only and may depend on XTKS data; the holiday on 3 Nov could have prevented the alpha from computing a fresh strength for the 4 Nov session"
+      ],
+      "explanation": "",
+      "next_action": "Forecasting support to confirm whether ALPHA_CARRY_04 failed to compute due to stale XTKS inputs after the holiday",
+      "owner": "Forecasting support",
+      "recheck": "30 minutes",
+      "resolution_evidence": "ALPHA_CARRY_04 strength repopulates and status changes to Fresh or OK, or Forecasting confirms the blank is expected post-holiday"
+    },
+    {
+      "finding_id": "F-14",
+      "skill": "forecast-staleness",
+      "thread_id": null,
+      "title": "ALPHA_VOL_03 EU missing from current strength file",
+      "check": "9",
+      "market_session": "pre_open (EU)",
+      "scope": "alpha ALPHA_VOL_03, region EU",
+      "observed": "ALPHA_VOL_03 EU Continuous is in the previous file (strength 0.49) but missing from the current one",
+      "expected": "all alphas from previous run are present in current run",
+      "state": "missing_evidence",
+      "blocking": false,
+      "item_ids": [
+        "9:ALPHA_VOL_03:EU"
+      ],
+      "citations": [
+        {
+          "file": "alpha_strength_previous.csv",
+          "line": 7,
+          "field": "strength",
+          "value": "0.49"
+        },
+        {
+          "file": "alpha_strength_previous.csv",
+          "line": 7,
+          "field": "alpha",
+          "value": "ALPHA_VOL_03"
+        },
+        {
+          "file": "alpha_strength_previous.csv",
+          "line": 7,
+          "field": "region",
+          "value": "EU"
+        }
+      ],
+      "facts": [
+        "ALPHA_VOL_03 EU Continuous had strength 0.49 in the previous run (alpha_strength_previous.csv:7)",
+        "The entire row is absent from alpha_strength_current.csv — not an empty value but a missing row",
+        "ALPHA_VOL_03 US is present in the current file with strength 0.57 (alpha_strength_current.csv:6)",
+        "No alpha changes were instructed for today (context/releases.md:12)"
+      ],
+      "hypotheses": [
+        "The row absence suggests a data-delivery or extraction issue rather than an intentional decommission — the US region for the same alpha is present"
+      ],
+      "explanation": "",
+      "next_action": "Forecasting support to confirm whether ALPHA_VOL_03 EU was dropped in the current extract or intentionally removed",
+      "owner": "Forecasting support",
+      "recheck": "30 minutes",
+      "resolution_evidence": "ALPHA_VOL_03 EU row reappears with a numeric strength, or Forecasting confirms it was decommissioned"
+    },
+    {
+      "finding_id": "F-09",
+      "skill": "position-break",
+      "thread_id": null,
+      "title": "AAPL.OQ Reuters close price missing",
+      "check": "1",
+      "market_session": "pre_open (XNAS, 405 min to open)",
+      "scope": "security AAPL.OQ",
+      "observed": "qtg 231.87, bbg 231.87, reu empty. Date 2026-11-03.",
+      "expected": "QTG within 5 bps of Bloomberg and Reuters",
+      "state": "missing_evidence",
+      "blocking": false,
+      "item_ids": [
+        "1:AAPL.OQ"
+      ],
+      "citations": [
+        {
+          "file": "close_price_check.csv",
+          "line": 5,
+          "field": "qtg",
+          "value": "231.87"
+        },
+        {
+          "file": "close_price_check.csv",
+          "line": 5,
+          "field": "bbg",
+          "value": "231.87"
+        },
+        {
+          "file": "close_price_check.csv",
+          "line": 5,
+          "field": "reu",
+          "value": ""
+        },
+        {
+          "file": "close_price_check.csv",
+          "line": 5,
+          "field": "date",
+          "value": "2026-11-03"
+        }
+      ],
+      "facts": [
+        "QTG and Bloomberg agree at 231.87 for AAPL.OQ dated 2026-11-03 (close_price_check.csv:5)",
+        "Reuters field is empty — three-way validation cannot complete (close_price_check.csv:5)"
+      ],
+      "hypotheses": [
+        "Reuters feed may have failed to deliver the AAPL.OQ close; the price itself is likely correct since QTG and Bloomberg agree"
+      ],
+      "explanation": "",
+      "next_action": "Confirm Reuters feed status for AAPL.OQ",
+      "owner": "Execution desk",
+      "recheck": "15 minutes",
+      "resolution_evidence": "Reuters close price for AAPL.OQ populated and confirmed"
+    },
+    {
+      "finding_id": "F-06",
+      "skill": "alerts-triage",
+      "thread_id": null,
+      "title": "XHKG missing from trading hours",
+      "check": "0",
+      "market_session": "unknown",
+      "scope": "exchange XHKG",
+      "observed": "No trading_hours row for XHKG on 2026-11-04",
+      "expected": "a trading_hours row for every exchange the run uses",
+      "state": "missing_evidence",
+      "blocking": false,
+      "item_ids": [
+        "0:XHKG"
+      ],
+      "citations": [
+        {
+          "file": "iota_engines.csv",
+          "line": 5,
+          "field": "exchange_ids",
+          "value": "XTKS;XHKG"
+        }
+      ],
+      "facts": [
+        "ENG-004 serves XTKS and XHKG (iota_engines.csv:5)",
+        "No XHKG row exists in trading_hours.csv",
+        "XHKG may be closed for a holiday — no holiday calendar available to confirm"
+      ],
+      "hypotheses": [
+        "XHKG may be closed on 2026-11-04 and the trading_hours source does not publish rows for non-trading days"
+      ],
+      "explanation": "",
+      "next_action": "Confirm whether XHKG is closed on 2026-11-04",
+      "owner": "Execution desk",
+      "recheck": "15 minutes",
+      "resolution_evidence": "Either a confirmed holiday for XHKG, or a restored trading_hours row"
+    },
+    {
+      "finding_id": "F-07",
+      "skill": "alerts-triage",
+      "thread_id": null,
+      "title": "XNYS missing from trading hours",
+      "check": "0",
+      "market_session": "unknown",
+      "scope": "exchange XNYS",
+      "observed": "No trading_hours row for XNYS on 2026-11-04, but XNAS (same engine ENG-003) is confirmed open",
+      "expected": "a trading_hours row for every exchange the run uses",
+      "state": "missing_evidence",
+      "blocking": true,
+      "item_ids": [
+        "0:XNYS"
+      ],
+      "citations": [
+        {
+          "file": "iota_engines.csv",
+          "line": 4,
+          "field": "exchange_ids",
+          "value": "XNAS;XNYS"
+        },
+        {
+          "file": "trading_hours.csv",
+          "line": 4,
+          "field": "Name",
+          "value": "XNAS"
+        }
+      ],
+      "facts": [
+        "ENG-003 serves XNAS and XNYS (iota_engines.csv:4)",
+        "XNAS has a valid-day row for 2026-11-04 (trading_hours.csv:4), but XNYS does not",
+        "Both are US exchanges — XNYS should be open alongside XNAS"
+      ],
+      "hypotheses": [
+        "XNYS absence is likely a data gap rather than a holiday, since XNAS is confirmed open on the same date"
+      ],
+      "explanation": "",
+      "next_action": "Platform Support to confirm whether XNYS trading_hours publication failed",
+      "owner": "Execution desk",
+      "recheck": "15 minutes",
+      "resolution_evidence": "A trading_hours row for XNYS on 2026-11-04"
+    },
+    {
+      "finding_id": "F-15",
+      "skill": "forecast-staleness",
+      "thread_id": null,
+      "title": "Post-open optimiser evidence missing for XNAS and XTKS",
+      "check": "14",
+      "market_session": "pre_open (XNAS), post_close (XTKS)",
+      "scope": "exchanges XNAS, XTKS",
+      "observed": "XNAS pre_open, 405 min to open; XTKS post_close, opened 465 min before capture: post-open evidence is not part of the sample pack",
+      "expected": "optimiser result after the open",
+      "state": "missing_evidence",
+      "blocking": false,
+      "item_ids": [
+        "14:XNAS",
+        "14:XTKS"
+      ],
+      "citations": [
+        {
+          "file": "trading_hours.csv",
+          "line": 4,
+          "field": "TradingHours.ContinuousOpenTimeUtc",
+          "value": "2026-11-04T14:30:00Z"
+        },
+        {
+          "file": "trading_hours.csv",
+          "line": 6,
+          "field": "TradingHours.ContinuousOpenTimeUtc",
+          "value": "2026-11-04T00:00:00Z"
+        }
+      ],
+      "facts": [
+        "XNAS has not opened yet (trading_hours.csv:4)",
+        "XTKS opened at 00:00Z and closed at 06:30Z (trading_hours.csv:6)",
+        "Post-open evidence is not part of the sample pack for either exchange"
+      ],
+      "hypotheses": [],
+      "explanation": "",
+      "next_action": "Obtain post-open optimiser results for XNAS and XTKS",
+      "owner": "Execution desk",
+      "recheck": "15 minutes",
+      "resolution_evidence": "Post-open optimiser data files for XNAS and XTKS available for review"
+    },
+    {
+      "finding_id": "F-16",
+      "skill": "forecast-staleness",
+      "thread_id": null,
+      "title": "T0 desired trades evidence missing for XNAS and XTKS",
+      "check": "16",
+      "market_session": "pre_open (XNAS), post_close (XTKS)",
+      "scope": "exchanges XNAS, XTKS",
+      "observed": "XNAS pre_open, 405 min to open; XTKS post_close, opened 465 min before capture: post-open evidence is not part of the sample pack",
+      "expected": "T0 desired trades after the open",
+      "state": "missing_evidence",
+      "blocking": false,
+      "item_ids": [
+        "16:XNAS",
+        "16:XTKS"
+      ],
+      "citations": [
+        {
+          "file": "trading_hours.csv",
+          "line": 4,
+          "field": "TradingHours.ContinuousOpenTimeUtc",
+          "value": "2026-11-04T14:30:00Z"
+        },
+        {
+          "file": "trading_hours.csv",
+          "line": 6,
+          "field": "TradingHours.ContinuousOpenTimeUtc",
+          "value": "2026-11-04T00:00:00Z"
+        }
+      ],
+      "facts": [
+        "XNAS has not opened yet (trading_hours.csv:4)",
+        "XTKS opened at 00:00Z and closed at 06:30Z (trading_hours.csv:6)",
+        "Post-open evidence is not part of the sample pack for either exchange"
+      ],
+      "hypotheses": [],
+      "explanation": "",
+      "next_action": "Obtain T0 desired trades data for XNAS and XTKS",
+      "owner": "Senior Execution",
+      "recheck": "15 minutes",
+      "resolution_evidence": "T0 desired trades data files for XNAS and XTKS available for review"
+    },
+    {
+      "finding_id": "F-KE1",
+      "skill": "handover-reading",
+      "thread_id": null,
+      "title": "7203.T close date 2026-11-02 explained by XTKS holiday",
+      "check": "1",
+      "market_session": "in_session (XTKS)",
+      "scope": "security 7203.T",
+      "observed": "Close date is 2026-11-02 (one day older than expected 2026-11-03)",
+      "expected": "close dated the previous valid session",
+      "state": "known_explanation",
+      "blocking": false,
+      "item_ids": [
+        "1:7203.T"
+      ],
+      "citations": [
+        {
+          "file": "close_price_check.csv",
+          "line": 6,
+          "field": "date",
+          "value": "2026-11-02"
+        },
+        {
+          "file": "trading_hours.csv",
+          "line": 5,
+          "field": "TradingHours.IsValidDay",
+          "value": "False"
+        },
+        {
+          "file": "trading_hours.csv",
+          "line": 5,
+          "field": "TradingDate",
+          "value": "2026-11-03"
+        }
+      ],
+      "facts": [
+        "XTKS did not trade on 2026-11-03 (trading_hours.csv:5, IsValidDay False)",
+        "Handover confirms: 'XTKS did not trade on 3 Nov (Culture Day). Prior-session closes for Tokyo names are dated 2 Nov.' (context/handover.md:7)",
+        "QTG 2895.5, Bloomberg 2895.5, Reuters 2895.0 — within tolerance (close_price_check.csv:6)"
+      ],
+      "hypotheses": [],
+      "explanation": "2026-11-03 was Culture Day (XTKS holiday), so the previous valid session is 2026-11-02. The close date is correct.",
+      "next_action": "No action required",
+      "owner": "Execution desk",
+      "recheck": "none",
+      "resolution_evidence": "Would still confirm: check that XTKS traded normally on 2026-11-04 (it has, per trading_hours.csv:6 IsValidDay True)"
+    },
+    {
+      "finding_id": "F-KE2",
+      "skill": "risk-instruction-trace",
+      "thread_id": null,
+      "title": "RI-000783 rejected — 7203.T participation rate unchanged at 0.10",
+      "check": "6b",
+      "market_session": "in_session (XTKS/APAC)",
+      "scope": "instruction RI-000783 (7203.T, RISK-1044)",
+      "observed": "Instruction Rejected: 'Reduce max participation rate to 8%; rejected, conflicts with APAC policy'. Linked change CHG-20261104-0003 also rejected.",
+      "expected": "each instruction effective today has an approved change that was entered",
+      "state": "known_explanation",
+      "blocking": false,
+      "item_ids": [
+        "6b:RI-000783"
+      ],
+      "citations": [
+        {
+          "file": "risk_instructions.csv",
+          "line": 4,
+          "field": "state",
+          "value": "Rejected"
+        },
+        {
+          "file": "risk_instructions.csv",
+          "line": 4,
+          "field": "details",
+          "value": "Reduce max participation rate to 8%; rejected, conflicts with APAC policy"
+        },
+        {
+          "file": "risk_instruction_changes.csv",
+          "line": 4,
+          "field": "rejected",
+          "value": "True"
+        },
+        {
+          "file": "risk_settings_check.csv",
+          "line": 5,
+          "field": "value",
+          "value": "0.10"
+        },
+        {
+          "file": "risk_settings_check.csv",
+          "line": 5,
+          "field": "changeId",
+          "value": "CHG-20261101-0130"
+        }
+      ],
+      "facts": [
+        "Instruction RI-000783 is Rejected (risk_instructions.csv:4)",
+        "Linked change CHG-20261104-0003 is rejected=True (risk_instruction_changes.csv:4)",
+        "Live value for 7203.T MaxParticipationRate is 0.10 from prior change CHG-20261101-0130 (risk_settings_check.csv:5)",
+        "The rejected value of 0.08 did not make it to live settings"
+      ],
+      "hypotheses": [],
+      "explanation": "Instruction was rejected due to APAC policy conflict. No live change resulted. The current rate of 0.10 from CHG-20261101-0130 remains in effect.",
+      "next_action": "No action required",
+      "owner": "Execution desk",
+      "recheck": "none",
+      "resolution_evidence": "Would still confirm: 7203.T MaxParticipationRate remains 0.10 and no subsequent change overrides it"
+    }
+  ],
+  "reviewed": [
+    {
+      "item_id": "6b:RI-000781",
+      "verdict": "matches",
+      "note": "Instruction text 'Increase max gross notional to 15,000,000 USD for VOD.L' matches entered value MaxGrossNotional=15000000. Approved by akhan (different from requester jsmith). Instruction Closed, change entered and live.",
+      "citations": [
+        {
+          "file": "risk_instructions.csv",
+          "line": 2,
+          "field": "details",
+          "value": "Increase max gross notional to 15,000,000 USD for VOD.L"
+        },
+        {
+          "file": "risk_instruction_changes.csv",
+          "line": 2,
+          "field": "value",
+          "value": "15000000"
+        },
+        {
+          "file": "risk_settings_check.csv",
+          "line": 2,
+          "field": "value",
+          "value": "15000000"
+        }
+      ]
+    },
+    {
+      "item_id": "8:XLON:OpeningAuctionParticipation",
+      "verdict": "expected",
+      "note": "OpeningAuctionParticipation Enabled on XLON at 07:41Z matches REL-2288 in releases.md, expected before the open.",
+      "citations": [
+        {
+          "file": "tfs_check.csv",
+          "line": 2,
+          "field": "tradingFeatureName",
+          "value": "OpeningAuctionParticipation"
+        },
+        {
+          "file": "tfs_check.csv",
+          "line": 2,
+          "field": "changeType",
+          "value": "Enabled"
+        }
+      ]
+    },
+    {
+      "item_id": "8:XETR:SmartOrderRouting",
+      "verdict": "expected",
+      "note": "SmartOrderRouting Modified on XETR at 07:12Z matches REL-2289 in releases.md, expected before the open.",
+      "citations": [
+        {
+          "file": "tfs_check.csv",
+          "line": 3,
+          "field": "tradingFeatureName",
+          "value": "SmartOrderRouting"
+        },
+        {
+          "file": "tfs_check.csv",
+          "line": 3,
+          "field": "changeType",
+          "value": "Modified"
+        }
+      ]
+    },
+    {
+      "item_id": "8:XNAS:DarkPoolAccess",
+      "verdict": "expected",
+      "note": "DarkPoolAccess Disabled on XNAS at 13:58Z matches REL-2290 in releases.md, expected before the open.",
+      "citations": [
+        {
+          "file": "tfs_check.csv",
+          "line": 4,
+          "field": "tradingFeatureName",
+          "value": "DarkPoolAccess"
+        },
+        {
+          "file": "tfs_check.csv",
+          "line": 4,
+          "field": "changeType",
+          "value": "Disabled"
+        }
+      ]
+    },
+    {
+      "item_id": "8:XTKS:ClosingAuctionParticipation",
+      "verdict": "expected",
+      "note": "ClosingAuctionParticipation Enabled on XTKS at 23:47Z matches REL-2292 in releases.md, expected before the open.",
+      "citations": [
+        {
+          "file": "tfs_check.csv",
+          "line": 5,
+          "field": "tradingFeatureName",
+          "value": "ClosingAuctionParticipation"
+        },
+        {
+          "file": "tfs_check.csv",
+          "line": 5,
+          "field": "changeType",
+          "value": "Enabled"
+        }
+      ]
+    },
+    {
+      "item_id": "5:ALPHA_REV_02",
+      "verdict": "in order",
+      "note": "Warning level (not in red_levels: Critical, Error). Non-blocking. Included in finding F-T1 for investigation by Forecasting support.",
+      "citations": [
+        {
+          "file": "alerts_check.csv",
+          "line": 4,
+          "field": "level",
+          "value": "Warning"
+        }
+      ]
+    }
+  ]
+}

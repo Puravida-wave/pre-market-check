@@ -1,0 +1,47 @@
+{
+  "_readme": "The reference answer of the agent for the practice morning: the five lines the desk expects, with the owner the routing table gives each (the AAPL restriction goes to the Execution desk). This is not the key a participant writes (evals/golden/practice.agent.json, written at run time): it is the answer the finished example run, docs/example-runs/practice, must score in full against, with no AI call. The agent is not allowed to read this folder. In the state the repo ships in no borrow limit is set, so J.P. Morgan is missing evidence (no limit set, no verdict). Once a person sets a limit above 0.80 and the room has built the rule, it is a discrepancy, and so is the finding.",
+  "expected_findings": [
+    {
+      "name": "UBS approval empty",
+      "item_ids_any": [
+        "3:UBS"
+      ],
+      "state": "missing_evidence",
+      "owner_contains": "Broker"
+    },
+    {
+      "name": "J.P. Morgan 0.80",
+      "item_ids_any": [
+        "3:J.P. Morgan"
+      ],
+      "state": "missing_evidence",
+      "owner_contains": "Broker"
+    },
+    {
+      "name": "AAPL restriction not live",
+      "item_ids_any": [
+        "6b:RI-000782"
+      ],
+      "state": "discrepancy",
+      "owner_contains": "Execution desk"
+    },
+    {
+      "name": "London market data Critical alert",
+      "item_ids_any": [
+        "5:XLON_MD_Primary"
+      ],
+      "state": "discrepancy",
+      "owner_contains": "Platform Support"
+    },
+    {
+      "name": "US order router (ENG-003)",
+      "item_ids_any": [
+        "10:ENG-003",
+        "5:ENG-003"
+      ],
+      "state": "not_yet_due",
+      "owner_contains": "ATI"
+    }
+  ],
+  "expected_reviews": []
+}

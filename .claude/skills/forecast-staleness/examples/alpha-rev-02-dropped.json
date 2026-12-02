@@ -1,0 +1,145 @@
+{
+  "case": "alpha-rev-02-dropped",
+  "kind": "typical",
+  "about": "ALPHA_REV_02 fell from 0.58 to 0.31, its status is Stale, and nothing in the handover or the release notes says it was instructed.",
+  "day": "practice",
+  "trading_date": "2026-11-04",
+  "input": {
+    "items": [
+      {
+        "item_id": "13:ALPHA_REV_02",
+        "state": "discrepancy",
+        "observed": "status Stale, strength 0.31",
+        "expected": "status is one of Fresh, OK and strength is present"
+      },
+      {
+        "item_id": "5:ALPHA_REV_02",
+        "state": "completed",
+        "observed": "Warning alert (Alpha), not acknowledged, raised 2026-11-04T07:05:47Z",
+        "expected": "no red alert left unacknowledged (red levels: Critical, Error)"
+      },
+      {
+        "item_id": "9:ALPHA_REV_02:EU",
+        "state": "discrepancy",
+        "observed": "current 0.31, previous 0.58, change 0.27",
+        "expected": "strength moves by at most 0.1 since the previous run"
+      }
+    ],
+    "rows": [
+      {
+        "file": "alerts_check.csv",
+        "line": 1,
+        "text": "category,level,acknowledged,alertObjectName,timestamp"
+      },
+      {
+        "file": "alerts_check.csv",
+        "line": 4,
+        "text": "Alpha,Warning,False,ALPHA_REV_02,2026-11-04T07:05:47Z"
+      },
+      {
+        "file": "alpha_status_check.csv",
+        "line": 1,
+        "text": "AlphaName,AlphaStrength,StalenessInfo.Status"
+      },
+      {
+        "file": "alpha_status_check.csv",
+        "line": 3,
+        "text": "ALPHA_REV_02,0.31,Stale"
+      },
+      {
+        "file": "alpha_strength_current.csv",
+        "line": 1,
+        "text": "alpha,region,session,strength"
+      },
+      {
+        "file": "alpha_strength_current.csv",
+        "line": 4,
+        "text": "ALPHA_REV_02,EU,Continuous,0.31"
+      },
+      {
+        "file": "alpha_strength_previous.csv",
+        "line": 1,
+        "text": "alpha,region,session,strength"
+      },
+      {
+        "file": "alpha_strength_previous.csv",
+        "line": 4,
+        "text": "ALPHA_REV_02,EU,Continuous,0.58"
+      }
+    ],
+    "context": [
+      {
+        "file": "context/handover.md",
+        "line": 11,
+        "text": "2. No alpha strength changes were instructed for today."
+      },
+      {
+        "file": "context/releases.md",
+        "line": 12,
+        "text": "No alpha strength changes are scheduled for 2026-11-04. No new market and no feed upgrade is scheduled."
+      }
+    ]
+  },
+  "expected": {
+    "skill": "forecast-staleness",
+    "title": "ALPHA_REV_02 stale with uninstructed strength drop 0.58 to 0.31",
+    "check": "9, 13, 5",
+    "market_session": "pre_open (EU)",
+    "scope": "alpha ALPHA_REV_02",
+    "observed": "Strength dropped from 0.58 to 0.31 (change 0.27, exceeds 0.1 max). Status Stale. Warning alert (Alpha) raised at 07:05:47Z, unacknowledged.",
+    "expected": "strength change <= 0.1; status Fresh or OK; no uninstructed changes",
+    "state": "discrepancy",
+    "blocking": false,
+    "item_ids": [
+      "5:ALPHA_REV_02",
+      "9:ALPHA_REV_02:EU",
+      "13:ALPHA_REV_02"
+    ],
+    "citations": [
+      {
+        "file": "alpha_strength_current.csv",
+        "line": 4,
+        "field": "strength",
+        "value": "0.31"
+      },
+      {
+        "file": "alpha_strength_previous.csv",
+        "line": 4,
+        "field": "strength",
+        "value": "0.58"
+      },
+      {
+        "file": "alpha_status_check.csv",
+        "line": 3,
+        "field": "StalenessInfo.Status",
+        "value": "Stale"
+      },
+      {
+        "file": "alerts_check.csv",
+        "line": 4,
+        "field": "level",
+        "value": "Warning"
+      },
+      {
+        "file": "alerts_check.csv",
+        "line": 4,
+        "field": "acknowledged",
+        "value": "False"
+      }
+    ],
+    "facts": [
+      "ALPHA_REV_02 EU strength is 0.31 (current) vs 0.58 (previous), a drop of 0.27 (alpha_strength_current.csv:4, alpha_strength_previous.csv:4)",
+      "ALPHA_REV_02 status is Stale (alpha_status_check.csv:3)",
+      "Warning alert (Alpha) for ALPHA_REV_02 raised at 07:05:47Z, not acknowledged (alerts_check.csv:4)",
+      "No alpha strength changes were instructed for today (context/releases.md:12, context/handover.md:11)"
+    ],
+    "hypotheses": [
+      "The Stale status indicates the alpha failed to refresh, causing strength degradation — all three signals (strength drop, stale status, alert) are consistent"
+    ],
+    "explanation": "",
+    "next_action": "Forecasting support to investigate why ALPHA_REV_02 is Stale and whether the strength drop is a data issue or genuine model degradation. Acknowledge the Warning alert.",
+    "recheck": "30 minutes",
+    "resolution_evidence": "ALPHA_REV_02 status returns to Fresh, strength stabilises or is explained, alert acknowledged",
+    "suggested_route": "alpha_or_forecasting"
+  }
+}

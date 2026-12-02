@@ -1,0 +1,14 @@
+{
+ "ok": true,
+ "loaded": [
+  "findings.json",
+  "readiness_pack.md",
+  "drafts/ATI.md",
+  "drafts/Broker.md",
+  "drafts/Execution desk.md",
+  "drafts/Forecasting support.md",
+  "drafts/Platform Support.md"
+ ],
+ "cite_passed": true,
+ "path_passed": false
+}

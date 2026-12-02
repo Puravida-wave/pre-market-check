@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "An explained finding",
+  "description": "What /explain-finding returns when the caller asks for data. The answer in words has the same six parts, in the same order.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["scenario", "finding_id", "in_one_line", "what_we_saw", "what_we_expected", "what_we_think",
+               "what_would_settle_it", "who_gets_it", "citation_problems"],
+  "properties": {
+    "scenario": {"type": "string", "pattern": "^\\w+$", "description": "A folder under inputs/."},
+    "finding_id": {"type": "string", "minLength": 1, "description": "As written in runs/<scenario>/findings.json."},
+    "in_one_line": {"type": "string", "minLength": 1, "maxLength": 200},
+    "what_we_saw": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/fact"}},
+    "what_we_expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "source"],
+      "properties": {
+        "rule": {"type": "string", "minLength": 1, "description": "The item's expected, in plain words."},
+        "source": {"type": "string", "minLength": 1, "description": "The item's expected_source, copied."}
+      }
+    },
+    "what_we_think": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "description": "Hypotheses, each naming the fact it rests on. Empty when there are none."
+    },
+    "what_would_settle_it": {"type": "string", "minLength": 1},
+    "who_gets_it": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "recheck"],
+      "properties": {
+        "owner": {"type": "string", "minLength": 1, "description": "The owner on the finding, copied."},
+        "recheck": {"type": "string", "minLength": 1}
+      }
+    },
+    "citation_problems": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "description": "Each citation of the finding that does not match its row, said plainly. Empty when all match."
+    }
+  },
+  "$defs": {
+    "fact": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "file", "line", "field", "value"],
+          "properties": {
+            "text": {"type": "string", "minLength": 1},
+            "file": {"type": "string", "pattern": "^[\\w.-]+\\.csv$"},
+            "line": {"type": "integer", "minimum": 2, "description": "The header is line 1."},
+            "field": {"type": "string", "minLength": 1},
+            "value": {"type": "string", "description": "The cell as the file writes it. An empty cell is \"\"."}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "file", "line", "quote"],
+          "properties": {
+            "text": {"type": "string", "minLength": 1},
+            "file": {"type": "string", "pattern": "^context/[\\w.-]+$"},
+            "line": {"type": "integer", "minimum": 1},
+            "quote": {"type": "string", "minLength": 12, "description": "Words copied from that line."}
+          }
+        }
+      ]
+    }
+  }
+}

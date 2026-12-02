@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "premarket"
+version = "0.2.0"
+description = "Pre-market checks engine for the Execution desk workshop: code computes, the agent investigates."
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+sdk = ["claude-agent-sdk>=0.2.140; python_version >= '3.10'"]
+
+[tool.setuptools]
+packages = ["premarket", "premarket.checks", "premarket.server"]

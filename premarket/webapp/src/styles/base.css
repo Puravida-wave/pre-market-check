@@ -1,0 +1,100 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--fg);
+  font: var(--weight-regular) var(--text-base) / var(--lh-base) var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, pre {
+  margin: 0;
+}
+
+h1 { font-family: var(--font-display); font-size: var(--text-display); line-height: var(--lh-display); font-weight: var(--weight-regular); color: var(--fg-strong); letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: var(--text-lg); line-height: var(--lh-lg); font-weight: var(--weight-semibold); color: var(--fg-strong); }
+h3 { font-size: var(--text-lg); line-height: var(--lh-lg); font-weight: var(--weight-semibold); color: var(--fg-strong); }
+h4 { font-size: var(--text-lg); line-height: var(--lh-lg); font-weight: var(--weight-semibold); color: var(--fg-strong); }
+
+a { color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+
+code, pre, kbd, samp, .mono {
+  font-family: var(--font-mono);
+}
+
+code {
+  font-size: 0.92em;
+  background: var(--inset);
+  border-radius: var(--radius-xs);
+  padding: 0 var(--space-1);
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button { cursor: pointer; }
+
+/* The one outline in the whole interface: the ring that shows where the keyboard is. */
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::selection { background: color-mix(in srgb, var(--focus) 30%, transparent); }
+
+.num, time {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: none;
+}
+
+.muted { color: var(--muted); }
+.dim { color: var(--dim); }
+.mono { font-family: var(--font-mono); }
+.small { font-size: var(--text-sm); line-height: var(--lh-sm); }
+.xs { font-size: var(--text-xs); }
+.nowrap { white-space: nowrap; }
+.grow { flex: 1; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: var(--space-3); }
+.stack-s { display: flex; flex-direction: column; gap: var(--space-2); }
+.row { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* scrollbars that fit both themes */
+* { scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }

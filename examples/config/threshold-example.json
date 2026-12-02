@@ -1,0 +1,7 @@
+{
+  "_readme": "A sample section for config/thresholds.json. A person adds it; the agent reads config and never changes it. One section per check, one key per limit, and a _source on every section. A limit nobody has set yet is null and its _source says so ('Not set yet. The desk sets it.'): the check must treat null as no rule yet. A placeholder number has a _source that starts with 'placeholder'. A set limit names who set it, when (UTC) and why, as below; `./pm set` writes that line itself for the limits it knows. The check reads ctx.threshold(\"my_check\", \"max_value\") and puts ctx.source(\"my_check\", \"max_value\") on every item.",
+  "my_check": {
+    "max_value": 0.5,
+    "_source": "Set by Ana Silva at 2026-11-04T07:46:10Z. Why: agreed at the desk review of 3 November, minutes in the desk folder."
+  }
+}

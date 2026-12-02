@@ -1,0 +1,36 @@
+/* The pipeline strip at the top of every chapter: the run's steps in one row, grouped Code, Claude, a person, and the canvas inline on the system page.
+   Steps are drawn at a fixed small size so all of them fit in a main column 944 pixels wide. Narrower, the row scrolls sideways. */
+.pipe { --lit: color-mix(in srgb, var(--accent) 22%, var(--panel)); background: var(--panel); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: var(--space-3) var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.pipe-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.pipe-head .eyebrow { color: var(--muted); }
+.pipe-legend { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-xs); line-height: var(--lh-xs); color: var(--muted); }
+.pipe-legend i { width: 14px; height: 14px; border-radius: 4px; background: var(--lit); }
+.pipe-scroll { overflow-x: auto; padding-bottom: var(--space-1); }
+.pipe-groups { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; gap: 12px; width: max-content; }
+.pipe-group { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 6px 6px 8px; border-radius: var(--radius); background: var(--inset); }
+.pipe-group + .pipe-group::before { content: "→" / ""; position: absolute; left: -11px; top: 42px; font-size: var(--text-sm); color: var(--dim); }
+.pipe-group[data-group="agent"] { background: var(--who-agent-bg); }
+.pipe-group[data-group="person"] { background: var(--who-person-bg); }
+.pipe-title { padding: 0 4px; font: var(--weight-semibold) 10px/14px var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.pipe-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
+.pipe-step { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 56px; padding: 6px 2px 5px; border-radius: 8px; color: var(--dim); text-decoration: none; --tone: var(--who-code); }
+.pipe-step[data-who="agent"] { --tone: var(--who-agent); }
+.pipe-step[data-who="person"] { --tone: var(--who-person); }
+.pipe-step:hover { background: var(--btn-ghost-bg-hover); color: var(--fg); }
+.pipe-step[data-built] { background: var(--lit); color: var(--accent-text); font-weight: var(--weight-semibold); }
+.pipe-dot { width: 24px; height: 24px; border-radius: var(--radius-full); display: grid; place-items: center; background: var(--tone); color: #fff; }
+.pipe-step[data-status="idle"] .pipe-dot { background: color-mix(in srgb, var(--tone) 32%, var(--panel)); }
+.pipe-step[data-status="failed"] .pipe-dot { background: var(--fail); }
+.pipe-step[data-status="out_of_date"] .pipe-dot { background: var(--wait); }
+.pipe-step:not([data-built]) .pipe-dot { opacity: 0.75; }
+.pipe-idle { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--tone); }
+.pipe-name { font-size: 10px; line-height: 12px; white-space: nowrap; }
+.pipe-state { min-height: 11px; font-size: 9.5px; line-height: 11px; font-weight: var(--weight-regular); color: var(--muted); }
+.pipe-step[data-status="waiting"] .pipe-state, .pipe-step[data-status="out_of_date"] .pipe-state { color: var(--warn-fg); }
+.pipe-step[data-status="failed"] .pipe-state { color: var(--danger-fg); }
+.pipe-guard { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 8px; background: var(--who-agent-line); color: var(--fg); font-size: 10.5px; line-height: 14px; text-decoration: none; white-space: nowrap; }
+.pipe-guard:hover { background: var(--btn-ghost-bg-hover); }
+.pipe-guard[data-built] { background: var(--lit); color: var(--accent-text); font-weight: var(--weight-semibold); }
+
+/* the canvas, drawn on the system page and not only in its own dialog */
+.canvas-inline { padding: var(--space-4); border-radius: var(--radius-lg); background: var(--panel); box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; overflow-x: auto; }

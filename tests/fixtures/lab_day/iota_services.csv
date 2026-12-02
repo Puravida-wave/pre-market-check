@@ -1,0 +1,10 @@
+engine_id,service,is_running
+ENG-001,market-data-handler,True
+ENG-001,order-router,True
+ENG-001,risk-gateway,True
+ENG-002,market-data-handler,False
+ENG-002,order-router,False
+ENG-003,market-data-handler,True
+ENG-003,order-router,True
+ENG-004,market-data-handler,True
+ENG-004,order-router,True

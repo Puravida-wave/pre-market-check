@@ -1,0 +1,21 @@
+{
+ "people": [],
+ "roles": {
+  "aomc_analyst": {
+   "label": "AOMC analyst",
+   "may": [
+    "approve_drafts"
+   ]
+  },
+  "execution_trader": {
+   "label": "Execution trader",
+   "may": [
+    "decide_hold_or_trade"
+   ]
+  },
+  "engineer": {
+   "label": "Engineer",
+   "may": []
+  }
+ }
+}

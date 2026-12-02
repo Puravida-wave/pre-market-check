@@ -1,0 +1,6 @@
+{
+ "error": {
+  "code": "role_not_allowed",
+  "message": "Only Execution trader may decide hold or trade, and Ana Ruiz is saved as AOMC analyst. Nothing was recorded."
+ }
+}

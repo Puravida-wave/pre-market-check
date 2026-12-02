@@ -1,0 +1,15 @@
+{
+  "_about": "PLACEHOLDER settings for the AI judge (premarket/judge.py). People own this file: the agent may read it and must never change it. Every value needs a person's decision before real use. Who the judge is, its pinned model and its instructions, is .claude/agents/judge.md, not this file: a grader that changes model changes its grades, so there is no fallback. backend 'claude-code' runs each call through the Claude Code the person is signed in to (`claude -p`): no API key and no extra package. backend 'command' runs the list in 'command' with the request as JSON on stdin and reads the answer as JSON from stdout: it is for tests and for a team with another runner. max_budget_usd is the most one call may spend. runs is how many independent calls grade each draft; the majority wins, and a disagreement is shown. The min_ values say when the judge counts as calibrated, criterion by criterion, against a person's labels: at least min_fail_labels drafts the person failed and min_pass_labels the person passed; the judge must fail at least min_catch_rate of the ones the person failed (catch rate), pass at least min_pass_rate of the ones the person passed (pass rate), and agree beyond chance at least min_kappa (Cohen's kappa). Agreement alone is not enough: when 10 percent of drafts are bad, a judge that passes everything agrees 90 percent of the time and catches nothing. Fail labels are rare in real runs, so they usually have to be seeded with deliberately bad drafts, one fault each. rubric and labels are paths from the repo folder.",
+  "backend": "claude-code",
+  "runs": 3,
+  "workers": 4,
+  "max_budget_usd": 1.0,
+  "min_fail_labels": 30,
+  "min_pass_labels": 30,
+  "min_catch_rate": 0.9,
+  "min_pass_rate": 0.8,
+  "min_kappa": 0.8,
+  "rubric": "evals/rubric.json",
+  "labels": "evals/golden/judge_labels.json",
+  "command": null
+}

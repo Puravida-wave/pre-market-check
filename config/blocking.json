@@ -1,0 +1,23 @@
+{
+  "_readme": "What blocks a market. The desk owns this list; the agent may read it and must never change it. markets: the markets on the board, in the order shown, with the name the desk uses. `also` lists other MICs that count as the same line (the US engine serves XNAS and XNYS, and both are New York). blocks: the checks whose open items stop a market being ready. exceptions: the checks whose open items the desk wants to see on the board, but which do not stop a market. An item belongs to a market through the IDs it is about (config/dictionary.json). The status of each market is set by code from this list and the market's phase: not ready, ready with exceptions, not due yet, closed.",
+  "markets": [
+    {"mic": "XLON", "name": "London"},
+    {"mic": "XETR", "name": "Xetra"},
+    {"mic": "XNAS", "name": "New York", "also": ["XNYS"]},
+    {"mic": "XTKS", "name": "Tokyo"}
+  ],
+  "blocks": {
+    "5": "an alert nobody has acknowledged",
+    "6b": "a risk instruction that is not live",
+    "7": "Tyburn data that is stale or missing",
+    "10": "an engine or a market's access that is down",
+    "11": "a feed that is dead or degraded"
+  },
+  "exceptions": {
+    "1": "a close price that is missing or does not agree",
+    "2": "a position that does not agree between the systems",
+    "2b": "a suggested trade that does not match a break",
+    "6": "a risk setting entered without a second approver",
+    "8": "a Tyburn change that landed after the session started"
+  }
+}

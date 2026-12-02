@@ -1,0 +1,109 @@
+{
+  "case": "london-feed-alert",
+  "kind": "typical",
+  "about": "A Critical alert on London's market data feed, still not acknowledged before London opens, with the feed itself back at 1.00.",
+  "day": "practice",
+  "trading_date": "2026-11-04",
+  "input": {
+    "items": [
+      {
+        "item_id": "5:XLON_MD_Primary",
+        "state": "discrepancy",
+        "observed": "Critical alert (Feed), not acknowledged, raised 2026-11-04T07:42:18Z",
+        "expected": "no red alert left unacknowledged (red levels: Critical, Error)"
+      }
+    ],
+    "rows": [
+      {
+        "file": "alerts_check.csv",
+        "line": 1,
+        "text": "category,level,acknowledged,alertObjectName,timestamp"
+      },
+      {
+        "file": "alerts_check.csv",
+        "line": 2,
+        "text": "Feed,Critical,False,XLON_MD_Primary,2026-11-04T07:42:18Z"
+      },
+      {
+        "file": "feed_health_check.csv",
+        "line": 1,
+        "text": "venue,silo,site,heartbeat_rate"
+      },
+      {
+        "file": "feed_health_check.csv",
+        "line": 2,
+        "text": "XLON,EQ-EU-1,LD4,1.00"
+      },
+      {
+        "file": "trading_hours.csv",
+        "line": 1,
+        "text": "Env,Region,Timestamp,Cycle,TradingDate,Name,TradingHours.IsValidDay,TradingHours.ContinuousOpenTimeUtc,TradingHours.ContinuousCloseTimeUtc"
+      },
+      {
+        "file": "trading_hours.csv",
+        "line": 2,
+        "text": "PROD,EU,2026-11-04T05:00:00Z,1,2026-11-04,XLON,True,2026-11-04T08:00:00Z,2026-11-04T16:30:00Z"
+      }
+    ],
+    "context": []
+  },
+  "expected": {
+    "skill": "alerts-triage",
+    "title": "XLON_MD_Primary critical feed alert is not acknowledged before the London open",
+    "check": "5",
+    "market_session": "pre_open (XLON, 15 min to open)",
+    "scope": "alert XLON_MD_Primary",
+    "observed": "Critical alert (Feed), not acknowledged, raised 2026-11-04T07:42:18Z",
+    "expected": "no red alert left unacknowledged",
+    "state": "discrepancy",
+    "blocking": true,
+    "item_ids": [
+      "5:XLON_MD_Primary"
+    ],
+    "citations": [
+      {
+        "file": "alerts_check.csv",
+        "line": 2,
+        "field": "level",
+        "value": "Critical"
+      },
+      {
+        "file": "alerts_check.csv",
+        "line": 2,
+        "field": "acknowledged",
+        "value": "False"
+      },
+      {
+        "file": "alerts_check.csv",
+        "line": 2,
+        "field": "timestamp",
+        "value": "2026-11-04T07:42:18Z"
+      },
+      {
+        "file": "alerts_check.csv",
+        "line": 2,
+        "field": "category",
+        "value": "Feed"
+      },
+      {
+        "file": "feed_health_check.csv",
+        "line": 2,
+        "field": "heartbeat_rate",
+        "value": "1.00"
+      }
+    ],
+    "facts": [
+      "Critical feed alert for XLON_MD_Primary raised at 07:42:18Z, not acknowledged (alerts_check.csv:2)",
+      "XLON feed heartbeat is currently 1.00 (feed_health_check.csv:2)",
+      "XLON opens at 08:00Z (trading_hours.csv:2)"
+    ],
+    "hypotheses": [
+      "The alert may be a short break that has cleared, because the heartbeat is back at 1.00 (feed_health_check.csv:2). This is a guess: a person must confirm it."
+    ],
+    "explanation": "",
+    "next_action": "Platform Support to find the cause of the XLON_MD_Primary alert and acknowledge it before the London open.",
+    "recheck": "15 minutes",
+    "resolution_evidence": "Alert acknowledged with explanation; heartbeat remains at or above 0.9",
+    "suggested_route": "feed_connectivity"
+  }
+}

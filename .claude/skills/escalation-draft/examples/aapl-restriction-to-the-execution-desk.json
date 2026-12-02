@@ -1,0 +1,164 @@
+{
+  "case": "aapl-restriction-to-the-execution-desk",
+  "kind": "typical",
+  "about": "An instruction that never went live, for the desk that has to decide: every fact has its row, and the one guess is labelled.",
+  "day": "practice",
+  "trading_date": "2026-11-04",
+  "input": {
+    "finding_ids": [
+      "F-13"
+    ],
+    "rows": [
+      {
+        "file": "risk_instruction_changes.csv",
+        "line": 1,
+        "text": "changeId,universeId,fieldId,objectId,objectName,settingDate,value,requestTime,jiraTicket,requestingUser,approvingUser,operation,rejected,approvalTime,universe,regionCode,field,sd"
+      },
+      {
+        "file": "risk_instruction_changes.csv",
+        "line": 3,
+        "text": "CHG-20261104-0002,U-US-EQ,F-RESTRICT,00034567,AAPL.OQ,2026-11-04,True,2026-11-03T20:11:48Z,RISK-1043,mlee,,Insert,False,,US Equity,US,IsRestricted,2026-11-04"
+      },
+      {
+        "file": "risk_instructions.csv",
+        "line": 1,
+        "text": "iid,started,state,ended,typ,subject,details,effective,ref,action,shifts,initiator,pm,actionee,url,eff_d"
+      },
+      {
+        "file": "risk_instructions.csv",
+        "line": 3,
+        "text": "RI-000782,2026-11-03T20:05:00Z,Open,,Restriction,Restrict AAPL.OQ,Add AAPL.OQ to restricted list pending compliance review,2026-11-04T00:00:00Z,00452,Insert,0,mlee,dchen,,https://jira.example.com/browse/RISK-1043,2026-11-04"
+      },
+      {
+        "file": "risk_settings_check.csv",
+        "line": 1,
+        "text": "changeId,universeId,fieldId,objectId,objectName,settingDate,value,requestTime,jiraTicket,requestingUser,approvingUser,operation,rejected,approvalTime,universe,regionCode,field,sd"
+      },
+      {
+        "file": "risk_settings_check.csv",
+        "line": 2,
+        "text": "CHG-20261104-0001,U-EU-EQ,F-MAXGROSS,00012345,VOD.L,2026-11-04,15000000,2026-11-03T16:42:10Z,RISK-1042,jsmith,akhan,Update,False,2026-11-03T17:05:33Z,EU Equity,EU,MaxGrossNotional,2026-11-04"
+      },
+      {
+        "file": "risk_settings_check.csv",
+        "line": 3,
+        "text": "CHG-20261028-0117,U-EU-EQ,F-MAXGROSS,00023401,SAP.DE,2026-10-29,8000000,2026-10-28T15:20:44Z,RISK-1019,rpatel,akhan,Update,False,2026-10-28T15:48:02Z,EU Equity,EU,MaxGrossNotional,2026-10-29"
+      },
+      {
+        "file": "risk_settings_check.csv",
+        "line": 4,
+        "text": "CHG-20261030-0122,U-EU-EQ,F-ALLOWEDVENUES,00012346,BARC.L,2026-10-31,XLON;BATE,2026-10-30T11:03:19Z,RISK-1027,jsmith,dchen,Insert,False,2026-10-30T12:15:40Z,EU Equity,EU,AllowedVenues,2026-10-31"
+      },
+      {
+        "file": "risk_settings_check.csv",
+        "line": 5,
+        "text": "CHG-20261101-0130,U-APAC-EQ,F-MAXPART,00045678,7203.T,2026-11-02,0.10,2026-11-01T22:40:00Z,RISK-1035,tnakamura,kyamada,Update,False,2026-11-01T23:10:27Z,APAC Equity,APAC,MaxParticipationRate,2026-11-02"
+      }
+    ],
+    "context": [
+      {
+        "file": "context/handover.md",
+        "line": 16,
+        "text": "4. Compliance asked for AAPL.OQ to be restricted from today (RISK-1043). Approval was still outstanding at handover."
+      }
+    ]
+  },
+  "draft": [
+    "# Escalation draft: Execution desk",
+    "",
+    "**To:** Execution desk",
+    "**Subject:** The AAPL.OQ restriction was asked for and never went live",
+    "",
+    "## What we checked",
+    "",
+    "The pre-market risk instructions, their changes and the live risk settings for the practice morning, trading date 2026-11-04.",
+    "",
+    "## What we found",
+    "",
+    "- Instruction RI-000782 asks for AAPL.OQ to be restricted, and it is still Open with no end time (`risk_instructions.csv:3`)",
+    "- Its change CHG-20261104-0002 has no approving user and no approval time (`risk_instruction_changes.csv:3`)",
+    "- The live settings file has rows for VOD.L, SAP.DE, BARC.L and 7203.T and none for AAPL.OQ (`risk_settings_check.csv:2`, `risk_settings_check.csv:3`, `risk_settings_check.csv:4`, `risk_settings_check.csv:5`)",
+    "- Compliance asked for AAPL.OQ to be restricted from today, and approval was still outstanding at handover (`context/handover.md:16`)",
+    "",
+    "## What we think",
+    "",
+    "- This is a guess, not a fact: the restriction was asked for and never approved, so AAPL.OQ may be tradeable now (`risk_instruction_changes.csv:3`).",
+    "",
+    "## What we need from you",
+    "",
+    "1. Approve or close instruction RI-000782 before New York opens.",
+    "2. Tell us whether AAPL.OQ is restricted today.",
+    "",
+    "## When we recheck",
+    "",
+    "After the next capture, and again before New York opens."
+  ],
+  "expected": {
+    "owner": "Execution desk",
+    "to": "Execution desk",
+    "subject": "The AAPL.OQ restriction was asked for and never went live",
+    "checked": [
+      "The pre-market risk instructions, their changes and the live risk settings for the practice morning, trading date 2026-11-04."
+    ],
+    "found": [
+      {
+        "text": "Instruction RI-000782 asks for AAPL.OQ to be restricted, and it is still Open with no end time (`risk_instructions.csv:3`)",
+        "sources": [
+          {
+            "file": "risk_instructions.csv",
+            "line": 3
+          }
+        ]
+      },
+      {
+        "text": "Its change CHG-20261104-0002 has no approving user and no approval time (`risk_instruction_changes.csv:3`)",
+        "sources": [
+          {
+            "file": "risk_instruction_changes.csv",
+            "line": 3
+          }
+        ]
+      },
+      {
+        "text": "The live settings file has rows for VOD.L, SAP.DE, BARC.L and 7203.T and none for AAPL.OQ (`risk_settings_check.csv:2`, `risk_settings_check.csv:3`, `risk_settings_check.csv:4`, `risk_settings_check.csv:5`)",
+        "sources": [
+          {
+            "file": "risk_settings_check.csv",
+            "line": 2
+          },
+          {
+            "file": "risk_settings_check.csv",
+            "line": 3
+          },
+          {
+            "file": "risk_settings_check.csv",
+            "line": 4
+          },
+          {
+            "file": "risk_settings_check.csv",
+            "line": 5
+          }
+        ]
+      },
+      {
+        "text": "Compliance asked for AAPL.OQ to be restricted from today, and approval was still outstanding at handover (`context/handover.md:16`)",
+        "sources": [
+          {
+            "file": "context/handover.md",
+            "line": 16
+          }
+        ]
+      }
+    ],
+    "think": [
+      "This is a guess, not a fact: the restriction was asked for and never approved, so AAPL.OQ may be tradeable now (`risk_instruction_changes.csv:3`)."
+    ],
+    "ask": [
+      "Approve or close instruction RI-000782 before New York opens.",
+      "Tell us whether AAPL.OQ is restricted today."
+    ],
+    "recheck": [
+      "After the next capture, and again before New York opens."
+    ]
+  }
+}

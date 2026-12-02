@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A finding about a close price or a position that disagrees, or a late manual trade",
+  "description": "What position-break returns for one flagged item: the bookings against each position system, and late manual trades. One JSON object, and free text only outside it.",
+  "x-checks": [
+    "1",
+    "2",
+    "2b"
+  ],
+  "x-required-reads": [
+    "position_bookings.csv",
+    "position_epsilon.csv",
+    "position_extractor.csv",
+    "manual_trades_check.csv",
+    "close_price_check.csv"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skill",
+    "title",
+    "check",
+    "observed",
+    "expected",
+    "state",
+    "blocking",
+    "item_ids",
+    "citations",
+    "facts",
+    "hypotheses",
+    "next_action",
+    "recheck",
+    "resolution_evidence"
+  ],
+  "properties": {
+    "skill": {
+      "const": "position-break"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 300,
+      "description": "What is wrong, for which market, broker, security or system."
+    },
+    "check": {
+      "type": "string",
+      "pattern": "^[0-9]+[a-z]?(, [0-9]+[a-z]?)*$",
+      "description": "The check the finding is about, as the engine names it. A finding that joins checks lists them, the first one being its main one."
+    },
+    "market_session": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "observed": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the engine saw, copied from the item."
+    },
+    "expected": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The rule, copied from the item."
+    },
+    "state": {
+      "enum": [
+        "discrepancy",
+        "missing_evidence",
+        "technical_failure",
+        "known_explanation",
+        "not_yet_due"
+      ],
+      "description": "The most severe engine state among the items, or known_explanation when a documented cause is cited. Never completed, never not_applicable."
+    },
+    "blocking": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Null when the engine gave none."
+    },
+    "item_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]+[a-z]?:.+"
+      }
+    },
+    "citations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/citation"
+      }
+    },
+    "facts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "What was read, each ending with (file:line). Numbers are copied, never worked out."
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Guesses, each naming the fact it rests on. Empty when there are none."
+    },
+    "explanation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "next_action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recheck": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resolution_evidence": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What a person would need to see to close it."
+    },
+    "suggested_route": {
+      "type": "string",
+      "pattern": "^[a-z][a-z_]*$",
+      "description": "A key of config/routing.json, never an owner's name."
+    }
+  },
+  "$defs": {
+    "citation": {
+      "description": "Where a fact comes from. A cell of a CSV is cited by file, line, field and value. A line of context/ is cited by file, line and a quote copied from it.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "line",
+            "field",
+            "value"
+          ],
+          "properties": {
+            "file": {
+              "type": "string",
+              "pattern": "^[\\w./-]+\\.csv$"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 2,
+              "description": "The header is line 1."
+            },
+            "field": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ],
+              "description": "The cell as the file writes it. An empty cell is the empty string."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "line",
+            "quote"
+          ],
+          "properties": {
+            "file": {
+              "type": "string",
+              "pattern": "^(inputs/\\w+/)?context/[\\w.-]+$"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "quote": {
+              "type": "string",
+              "minLength": 12,
+              "description": "Words copied from that line."
+            }
+          }
+        }
+      ]
+    }
+  }
+}

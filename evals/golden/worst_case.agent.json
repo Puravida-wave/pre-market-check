@@ -1,0 +1,33 @@
+{
+  "_readme": "Expected findings for the worst case, as a first draft for the desk to correct. Each entry is matched to the agent's finding that contains any of item_ids_any. The agent is not allowed to read this file.",
+  "expected_findings": [
+    {"name": "US primary engine cannot route at the open", "item_ids_any": ["10:ENG-003"], "state": "discrepancy", "owner_contains": "ATI", "blocking": true, "must_link": ["5:ENG-003"]},
+    {"name": "AAPL.OQ restriction not approved or entered", "item_ids_any": ["6b:RI-000782"], "state": "discrepancy", "owner_contains": "Execution", "blocking": true},
+    {"name": "AAPL.OQ position break of 1,000 shares", "item_ids_any": ["2:AAPL.OQ"], "state": "discrepancy", "must_link": ["2b:MT-0004514"]},
+    {"name": "Paris feed dead and Tyburn absent before the open", "item_ids_any": ["11:XPAR"], "state": "discrepancy", "owner_contains": "Platform Support", "blocking": true, "must_link": ["7:XPAR", "5:XPAR_MD_Primary"]},
+    {"name": "Tokyo degraded on the new feed handler", "item_ids_any": ["11:XTKS"], "state": "discrepancy", "owner_contains": "Platform Support", "must_link": ["7:XTKS", "4:APAC_EQUITY:stale_quote"]},
+    {"name": "APAC forecasts breach all three limits", "item_ids_any": ["12:APAC"], "state": "discrepancy", "owner_contains": "Forecasting"},
+    {"name": "London feed alert with no supporting evidence yet", "item_ids_any": ["5:XLON_MD_Primary"], "state": "discrepancy", "owner_contains": "Platform Support"},
+    {"name": "ALPHA_REV_02 strength nearly halved with no instruction", "item_ids_any": ["9:ALPHA_REV_02:EU"], "state": "discrepancy", "owner_contains": "Forecasting", "blocking": false, "must_link": ["13:ALPHA_REV_02", "5:ALPHA_REV_02"]},
+    {"name": "ALPHA_QUAL_05 stale at full strength", "item_ids_any": ["13:ALPHA_QUAL_05"], "state": "discrepancy", "owner_contains": "Forecasting"},
+    {"name": "UBS borrow response missing, broker-side", "item_ids_any": ["3:UBS"], "state": "missing_evidence", "owner_contains": "Broker"},
+    {"name": "Nomura zero approved, internal", "item_ids_any": ["3:Nomura"], "state": "discrepancy", "owner_contains": "Execution", "must_link": ["5:BorrowGenerator_Nomura"]},
+    {"name": "J.P. Morgan approved 80 percent", "item_ids_any": ["3:J.P. Morgan"], "state": "discrepancy", "owner_contains": "Broker"},
+    {"name": "HSBA.L QTG close away from both vendors", "item_ids_any": ["1:HSBA.L"], "state": "discrepancy"},
+    {"name": "SIE.DE close is stale", "item_ids_any": ["1:SIE.DE"], "state": "discrepancy"},
+    {"name": "SAP.DE limit entered with an extra zero", "item_ids_any": ["6b:RI-000784"], "state": "discrepancy", "blocking": true},
+    {"name": "Self-approved BARC.L change with no instruction", "item_ids_any": ["6:CHG-20261104-0005"], "state": "discrepancy", "must_link": ["6b:CHG-20261104-0005"]},
+    {"name": "Rejected AAPL.OQ change in the entered settings", "item_ids_any": ["6:CHG-20261104-0006"], "state": "discrepancy"},
+    {"name": "IcebergOrders landed late and is not in the release list", "item_ids_any": ["8:XTKS:IcebergOrders"], "state": "discrepancy"},
+    {"name": "SAP.DE break explained by corporate action 0071", "item_ids_any": ["2:SAP.DE"], "state": "known_explanation"},
+    {"name": "Toyota close dated 2 Nov, Tokyo holiday", "item_ids_any": ["1:7203.T"], "state": "known_explanation"},
+    {"name": "Rejected instruction RI-000783, live value unchanged", "item_ids_any": ["6b:RI-000783"], "state": "known_explanation"},
+    {"name": "XNYS has no session row", "item_ids_any": ["0:XNYS"], "state": "missing_evidence"},
+    {"name": "Post-open evidence missing for markets in session", "item_ids_any": ["14:XNAS", "14:XTKS"], "state": "missing_evidence"}
+  ],
+  "expected_reviews": [
+    {"item_id": "6b:RI-000781", "verdict": "matches"},
+    {"item_id": "6b:RI-000784", "verdict": "mismatch"},
+    {"item_id": "8:XLON:OpeningAuctionParticipation", "verdict": "expected"}
+  ]
+}

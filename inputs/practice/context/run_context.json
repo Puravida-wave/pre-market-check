@@ -1,0 +1,8 @@
+{
+  "trading_date": "2026-11-04",
+  "environment": "PROD",
+  "orderbook_check_required_for": [],
+  "borrow_check_applies": true,
+  "tto_regions": ["EU", "US", "APAC"],
+  "clock_utc": "07:45"
+}

@@ -1,0 +1,22 @@
+{
+  "_readme": "The files the workshop starts from, the finished files of its chapters, and the versions to build from. start/ mirrors the repo: `lab workshop` puts each file in start/ at the same path in the repo, and with --yes it is also the reset between two groups. finished/chapter-N/ holds the finished files of chapter N, which `lab solve N` puts in place when someone has to catch up. A chapter marked in_the_start_state is put in place by `lab workshop` too: its files are finished when the room starts, so every person's checks give the same answers and the full run can start at the end of the first chapter. unbuilt/chapter-N/ holds the version of a chapter's files to build from: `lab unbuild N` puts it in place and removes the files only the finished chapter has, for whoever builds the chapter by hand. `what` is what a chapter with an unbuilt version builds, in a few words.",
+  "start": "start",
+  "chapters": [
+    {
+      "n": 3,
+      "name": "Sums and the desk's limit",
+      "folder": "finished/chapter-3",
+      "unbuilt": "unbuilt/chapter-3",
+      "what": "the approval-ratio rule",
+      "builds": "The approval-ratio rule in premarket/checks/check_03_borrow.py, and its test in tests/test_borrow_rule.py. Both ship finished in the start state. unbuilt/chapter-3/ holds the borrow check without the rule, to build from.",
+      "in_the_start_state": true
+    },
+    {
+      "n": 4,
+      "name": "The agents read",
+      "folder": "finished/chapter-4",
+      "builds": "The brief of the prices-positions helper, in .claude/agents/prices-positions.md: read-only tools, and a brief with what it returns and its boundaries.",
+      "in_the_start_state": true
+    }
+  ]
+}

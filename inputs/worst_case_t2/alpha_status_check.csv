@@ -1,0 +1,6 @@
+AlphaName,AlphaStrength,StalenessInfo.Status
+ALPHA_MOM_01,0.82,Fresh
+ALPHA_REV_02,0.31,Stale
+ALPHA_VOL_03,0.57,Fresh
+ALPHA_CARRY_04,,Unknown
+ALPHA_QUAL_05,1.0,Stale

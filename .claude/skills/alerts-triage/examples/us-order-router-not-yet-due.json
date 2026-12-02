@@ -1,0 +1,109 @@
+{
+  "case": "us-order-router-not-yet-due",
+  "kind": "typical",
+  "about": "An engine alert that is real but not due: the US order router is down and New York opens at 14:30.",
+  "day": "practice",
+  "trading_date": "2026-11-04",
+  "input": {
+    "items": [
+      {
+        "item_id": "10:ENG-003",
+        "state": "not_yet_due",
+        "observed": "live, not running: order-router; exchanges: XNAS pre_open, 405 min to open; XNYS unknown",
+        "expected": "every service of a live engine is running"
+      }
+    ],
+    "rows": [
+      {
+        "file": "iota_engines.csv",
+        "line": 1,
+        "text": "engine_id,engine,is_live,exchange_ids"
+      },
+      {
+        "file": "iota_engines.csv",
+        "line": 4,
+        "text": "ENG-003,iota-us-primary,True,XNAS;XNYS"
+      },
+      {
+        "file": "iota_services.csv",
+        "line": 1,
+        "text": "engine_id,service,is_running"
+      },
+      {
+        "file": "iota_services.csv",
+        "line": 8,
+        "text": "ENG-003,order-router,False"
+      },
+      {
+        "file": "trading_hours.csv",
+        "line": 1,
+        "text": "Env,Region,Timestamp,Cycle,TradingDate,Name,TradingHours.IsValidDay,TradingHours.ContinuousOpenTimeUtc,TradingHours.ContinuousCloseTimeUtc"
+      },
+      {
+        "file": "trading_hours.csv",
+        "line": 4,
+        "text": "PROD,US,2026-11-04T05:00:00Z,1,2026-11-04,XNAS,True,2026-11-04T14:30:00Z,2026-11-04T21:00:00Z"
+      }
+    ],
+    "context": [
+      {
+        "file": "context/handover.md",
+        "line": 15,
+        "text": "3. No planned maintenance on Iota engines today."
+      }
+    ]
+  },
+  "expected": {
+    "skill": "alerts-triage",
+    "title": "ENG-003 order router is down: not yet due, New York opens at 14:30",
+    "check": "10",
+    "market_session": "pre_open (XNAS, 405 min to open)",
+    "scope": "engine ENG-003 (iota-us-primary, XNAS/XNYS)",
+    "observed": "ENG-003 is live but order-router is not running; exchanges: XNAS pre_open, 405 min to open",
+    "expected": "every service of a live engine is running",
+    "state": "not_yet_due",
+    "blocking": false,
+    "item_ids": [
+      "10:ENG-003"
+    ],
+    "citations": [
+      {
+        "file": "iota_engines.csv",
+        "line": 4,
+        "field": "is_live",
+        "value": "True"
+      },
+      {
+        "file": "iota_engines.csv",
+        "line": 4,
+        "field": "exchange_ids",
+        "value": "XNAS;XNYS"
+      },
+      {
+        "file": "iota_services.csv",
+        "line": 8,
+        "field": "is_running",
+        "value": "False"
+      },
+      {
+        "file": "trading_hours.csv",
+        "line": 4,
+        "field": "TradingHours.ContinuousOpenTimeUtc",
+        "value": "2026-11-04T14:30:00Z"
+      }
+    ],
+    "facts": [
+      "ENG-003 (iota-us-primary) is live and serves XNAS and XNYS (iota_engines.csv:4)",
+      "The order-router service on ENG-003 is not running (iota_services.csv:8)",
+      "XNAS opens at 14:30Z, so its connections are not due yet (trading_hours.csv:4)",
+      "No other engine covers XNAS or XNYS: there is no failover (iota_engines.csv has no second US engine)",
+      "No planned maintenance on Iota engines today (context/handover.md:15)"
+    ],
+    "hypotheses": [],
+    "explanation": "",
+    "next_action": "ATI to restore the ENG-003 order-router before New York opens. Check again before 14:30Z: if it is still down then, it blocks US trading.",
+    "recheck": "15 minutes, and again before 14:30Z",
+    "resolution_evidence": "iota_services.csv showing ENG-003 order-router is_running True",
+    "suggested_route": "market_access"
+  }
+}

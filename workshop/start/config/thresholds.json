@@ -1,0 +1,52 @@
+{
+  "_readme": "PLACEHOLDER numbers for the workshop. Several SOP steps say 'guidelines' without a figure. Every value marked placeholder needs a desk-approved number and its source before any real use. The agent may read this file and must never change it.",
+  "close_price": {
+    "tolerance_bps": 5,
+    "missing_sentinels": [-1, 0, 999999],
+    "_source": "placeholder. SOP step 1 says discrepancies must be within applicable guidelines. Sentinel values to be confirmed against premarket.ipynb."
+  },
+  "positions": {
+    "break_tolerance_shares": 0,
+    "_source": "placeholder. SOP step 2 says differences must match or have an identified explanation."
+  },
+  "borrow": {
+    "min_approval_ratio": null,
+    "_source": "Not set yet. The desk sets it."
+  },
+  "alerts": {
+    "red_levels": ["Critical", "Error"],
+    "_source": "placeholder. The sample uses Critical, Warning and Info. The notebook filters on Error. Confirm the Admiral severity labels."
+  },
+  "tyburn": {
+    "max_age_seconds": 600,
+    "_source": "from the check implementation in premarket.ipynb, not from the SOP."
+  },
+  "connectivity": {
+    "expected_lead_minutes": 60,
+    "degraded_below": 0.9,
+    "_source": "placeholder. SOP step 11 says to compare absent connections with historical timing."
+  },
+  "alpha_strength": {
+    "max_abs_change": 0.1,
+    "_source": "placeholder. SOP step 9 is about instructed changes. Step 9 issues are non-blocking for trading."
+  },
+  "alpha_status": {
+    "ok_statuses": ["Fresh", "OK"],
+    "unreadable_statuses": ["", "Unknown"],
+    "full_strength": 1.0,
+    "_source": "placeholder. The sample uses Fresh, Stale and Unknown. Confirm the status labels."
+  },
+  "forecast": {
+    "env": "PROD",
+    "_source": "the three limits come from the data file itself."
+  },
+  "ric_suffix_to_exchange": {
+    "L": "XLON",
+    "DE": "XETR",
+    "PA": "XPAR",
+    "OQ": "XNAS",
+    "N": "XNYS",
+    "T": "XTKS",
+    "HK": "XHKG"
+  }
+}

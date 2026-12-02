@@ -1,0 +1,6 @@
+{
+ "error": {
+  "code": "only_your_own_role",
+  "message": "A role is saved by the person it is about: Tom Baker cannot save a role for Ana Ruiz. Nothing was changed."
+ }
+}

@@ -1,0 +1,81 @@
+{
+  "case": "jp-morgan-below-the-limit",
+  "kind": "typical",
+  "about": "The same row once a person has set the limit to 0.85 and the approval-ratio rule is built: 0.800 is below it, so it is a discrepancy for the broker.",
+  "day": "practice",
+  "trading_date": "2026-11-04",
+  "input": {
+    "items": [
+      {
+        "item_id": "3:J.P. Morgan",
+        "state": "discrepancy",
+        "observed": "approved 61200000 of requested 76500000 (ratio 0.800)",
+        "expected": "approved borrow of at least 0.85 of requested"
+      }
+    ],
+    "rows": [
+      {
+        "file": "borrow_check.csv",
+        "line": 1,
+        "text": "PrimeBrokerBankName,BorrowUtilisationStats.RequestedBorrowDollars,BorrowUtilisationStats.ApprovedBorrowDollars"
+      },
+      {
+        "file": "borrow_check.csv",
+        "line": 4,
+        "text": "J.P. Morgan,76500000,61200000"
+      }
+    ],
+    "context": [],
+    "settings": {
+      "borrow.min_approval_ratio": 0.85,
+      "note": "Set by a person with ./pm set, with the approval-ratio rule built."
+    }
+  },
+  "expected": {
+    "skill": "borrow-followup",
+    "title": "J.P. Morgan borrow shortfall: approved 61,200,000 of 76,500,000",
+    "check": "3",
+    "market_session": "global",
+    "scope": "broker J.P. Morgan",
+    "observed": "approved 61,200,000 of requested 76,500,000 (ratio 0.800)",
+    "expected": "approved borrow of at least 0.85 of requested",
+    "state": "discrepancy",
+    "blocking": true,
+    "item_ids": [
+      "3:J.P. Morgan"
+    ],
+    "citations": [
+      {
+        "file": "borrow_check.csv",
+        "line": 4,
+        "field": "BorrowUtilisationStats.RequestedBorrowDollars",
+        "value": "76500000"
+      },
+      {
+        "file": "borrow_check.csv",
+        "line": 4,
+        "field": "BorrowUtilisationStats.ApprovedBorrowDollars",
+        "value": "61200000"
+      },
+      {
+        "file": "borrow_check.csv",
+        "line": 4,
+        "field": "PrimeBrokerBankName",
+        "value": "J.P. Morgan"
+      }
+    ],
+    "facts": [
+      "J.P. Morgan requested borrow is 76,500,000 USD, approved is 61,200,000 USD (ratio 0.800) (borrow_check.csv:4)",
+      "The approved amount is under the desk's limit of 0.85 (config/thresholds.json borrow.min_approval_ratio)",
+      "J.P. Morgan did respond with a non-empty approved amount: this is a broker-side decision, not a missing response"
+    ],
+    "hypotheses": [
+      "J.P. Morgan may have reduced the approved amount itself. This is a guess: no note in the files explains the shortfall."
+    ],
+    "explanation": "",
+    "next_action": "Broker to say why the approved borrow is below the request, and whether the rest can be approved.",
+    "recheck": "15 minutes",
+    "resolution_evidence": "J.P. Morgan confirms the approved amount, or raises it to meet the desk's limit",
+    "suggested_route": "borrow_broker_side"
+  }
+}

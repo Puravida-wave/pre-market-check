@@ -1,0 +1,4 @@
+changeId,universeId,fieldId,objectId,objectName,settingDate,value,requestTime,jiraTicket,requestingUser,approvingUser,operation,rejected,approvalTime,universe,regionCode,field,sd
+CHG-20261104-0001,U-EU-EQ,F-MAXGROSS,00012345,VOD.L,2026-11-04,15000000,2026-11-03T16:42:10Z,RISK-1042,jsmith,akhan,Update,False,2026-11-03T17:05:33Z,EU Equity,EU,MaxGrossNotional,2026-11-04
+CHG-20261104-0002,U-US-EQ,F-RESTRICT,00034567,AAPL.OQ,2026-11-04,True,2026-11-03T20:11:48Z,RISK-1043,mlee,,Insert,False,,US Equity,US,IsRestricted,2026-11-04
+CHG-20261104-0003,U-APAC-EQ,F-MAXPART,00045678,7203.T,2026-11-04,0.08,2026-11-03T23:02:15Z,RISK-1044,tnakamura,akhan,Update,True,2026-11-03T23:30:00Z,APAC Equity,APAC,MaxParticipationRate,2026-11-04

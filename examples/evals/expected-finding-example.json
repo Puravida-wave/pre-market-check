@@ -1,0 +1,18 @@
+{
+  "_readme": "A sample answer key for evals/golden/<day>.agent.json. A person writes it from the evidence sheet before the agent finishes, and never changes it after seeing the agent's answer. The agent cannot read evals/golden/. item_ids_any: a finding that covers any one of these items counts. owner_contains: part of the owner, any case. must_link: items that must sit in the same finding. Optional: \"blocking\": true or false. expected_reviews: an item the agent must review, and the word its verdict must contain (matches, expected, in order or mismatch).",
+  "expected_findings": [
+    {
+      "name": "What a good run must find, in plain words",
+      "item_ids_any": ["<check id>:<key>"],
+      "state": "discrepancy",
+      "owner_contains": "<the owner who should get it>",
+      "must_link": ["<check id>:<key of another item with the same cause>"]
+    }
+  ],
+  "expected_reviews": [
+    {
+      "item_id": "<check id>:<key of an item marked needs_agent_review>",
+      "verdict": "matches"
+    }
+  ]
+}

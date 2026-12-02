@@ -1,0 +1,6 @@
+{
+ "error": {
+  "code": "draft_changed",
+  "message": "The draft changed after you opened it. Read it again before you decide. Nothing was recorded."
+ }
+}

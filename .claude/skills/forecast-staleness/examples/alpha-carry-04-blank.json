@@ -1,0 +1,116 @@
+{
+  "case": "alpha-carry-04-blank",
+  "kind": "missing_evidence",
+  "about": "ALPHA_CARRY_04 has no strength today and its status is Unknown: missing evidence, with the Tokyo holiday as a labelled guess.",
+  "day": "practice",
+  "trading_date": "2026-11-04",
+  "input": {
+    "items": [
+      {
+        "item_id": "13:ALPHA_CARRY_04",
+        "state": "missing_evidence",
+        "observed": "status Unknown, strength (empty)",
+        "expected": "status is one of Fresh, OK and strength is present"
+      },
+      {
+        "item_id": "9:ALPHA_CARRY_04:APAC",
+        "state": "missing_evidence",
+        "observed": "current strength is empty (previous 0.36)",
+        "expected": "strength moves by at most 0.1 since the previous run"
+      }
+    ],
+    "rows": [
+      {
+        "file": "alpha_status_check.csv",
+        "line": 1,
+        "text": "AlphaName,AlphaStrength,StalenessInfo.Status"
+      },
+      {
+        "file": "alpha_status_check.csv",
+        "line": 5,
+        "text": "ALPHA_CARRY_04,,Unknown"
+      },
+      {
+        "file": "alpha_strength_current.csv",
+        "line": 1,
+        "text": "alpha,region,session,strength"
+      },
+      {
+        "file": "alpha_strength_current.csv",
+        "line": 7,
+        "text": "ALPHA_CARRY_04,APAC,Continuous,"
+      },
+      {
+        "file": "alpha_strength_previous.csv",
+        "line": 1,
+        "text": "alpha,region,session,strength"
+      },
+      {
+        "file": "alpha_strength_previous.csv",
+        "line": 8,
+        "text": "ALPHA_CARRY_04,APAC,Continuous,0.36"
+      }
+    ],
+    "context": [
+      {
+        "file": "context/handover.md",
+        "line": 7,
+        "text": "1. XTKS did not trade on 3 Nov (Culture Day). Prior-session closes for Tokyo names are dated 2 Nov."
+      }
+    ]
+  },
+  "expected": {
+    "skill": "forecast-staleness",
+    "title": "ALPHA_CARRY_04 APAC has empty strength and Unknown status",
+    "check": "9, 13",
+    "market_session": "in_session (XTKS/APAC)",
+    "scope": "alpha ALPHA_CARRY_04",
+    "observed": "Current strength is empty (previous 0.36). Status Unknown. Strength in status file is also empty.",
+    "expected": "strength change <= 0.1; status Fresh or OK",
+    "state": "missing_evidence",
+    "blocking": false,
+    "item_ids": [
+      "9:ALPHA_CARRY_04:APAC",
+      "13:ALPHA_CARRY_04"
+    ],
+    "citations": [
+      {
+        "file": "alpha_strength_current.csv",
+        "line": 7,
+        "field": "strength",
+        "value": ""
+      },
+      {
+        "file": "alpha_strength_previous.csv",
+        "line": 8,
+        "field": "strength",
+        "value": "0.36"
+      },
+      {
+        "file": "alpha_status_check.csv",
+        "line": 5,
+        "field": "StalenessInfo.Status",
+        "value": "Unknown"
+      },
+      {
+        "file": "alpha_status_check.csv",
+        "line": 5,
+        "field": "AlphaStrength",
+        "value": ""
+      }
+    ],
+    "facts": [
+      "ALPHA_CARRY_04 APAC current strength is empty, previous was 0.36 (alpha_strength_current.csv:7, alpha_strength_previous.csv:8)",
+      "ALPHA_CARRY_04 status is Unknown (alpha_status_check.csv:5)",
+      "XTKS did not trade on 3 Nov (Culture Day) (context/handover.md:7)"
+    ],
+    "hypotheses": [
+      "ALPHA_CARRY_04 is APAC-only and may depend on XTKS data; the holiday on 3 Nov could have prevented the alpha from computing a fresh strength for the 4 Nov session"
+    ],
+    "explanation": "",
+    "next_action": "Forecasting support to confirm whether ALPHA_CARRY_04 failed to compute due to stale XTKS inputs after the holiday",
+    "recheck": "30 minutes",
+    "resolution_evidence": "ALPHA_CARRY_04 strength repopulates and status changes to Fresh or OK, or Forecasting confirms the blank is expected post-holiday",
+    "suggested_route": "alpha_or_forecasting"
+  }
+}

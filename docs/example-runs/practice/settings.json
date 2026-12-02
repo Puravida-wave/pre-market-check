@@ -1,0 +1,38 @@
+{
+  "_about": "The settings the saved run was written under: every limit the rules read, with the borrow limit not set. Loading the saved run (the app's Use the saved run, or `python3 -m premarket lab example practice`) records these in runs/practice/evidence/settings/ under their fingerprint, so a person who sets the limit afterwards and runs the checks again is told which setting moved and which findings it made out of date. The fingerprint in findings.json is the one these settings give (a test holds it).",
+  "settings": {
+    "close_price.tolerance_bps": 5,
+    "close_price.missing_sentinels": [
+      -1,
+      0,
+      999999
+    ],
+    "positions.break_tolerance_shares": 0,
+    "borrow.min_approval_ratio": null,
+    "alerts.red_levels": [
+      "Critical",
+      "Error"
+    ],
+    "tyburn.max_age_seconds": 600,
+    "connectivity.expected_lead_minutes": 60,
+    "connectivity.degraded_below": 0.9,
+    "alpha_strength.max_abs_change": 0.1,
+    "alpha_status.ok_statuses": [
+      "Fresh",
+      "OK"
+    ],
+    "alpha_status.unreadable_statuses": [
+      "",
+      "Unknown"
+    ],
+    "alpha_status.full_strength": 1.0,
+    "forecast.env": "PROD",
+    "ric_suffix_to_exchange.L": "XLON",
+    "ric_suffix_to_exchange.DE": "XETR",
+    "ric_suffix_to_exchange.PA": "XPAR",
+    "ric_suffix_to_exchange.OQ": "XNAS",
+    "ric_suffix_to_exchange.N": "XNYS",
+    "ric_suffix_to_exchange.T": "XTKS",
+    "ric_suffix_to_exchange.HK": "XHKG"
+  }
+}

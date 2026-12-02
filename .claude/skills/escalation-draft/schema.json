@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "An escalation draft, taken apart",
+  "description": "What escalation-draft writes to runs/<day>/drafts/<owner>.md, as its parts: one message per owner, each fact with its source, the guesses kept apart. premarket/drafts.py takes the markdown apart into this shape.",
+  "x-required-reads": [
+    "findings.json"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "owner",
+    "to",
+    "subject",
+    "checked",
+    "found",
+    "think",
+    "ask",
+    "recheck"
+  ],
+  "properties": {
+    "owner": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The name of the file without .md."
+    },
+    "to": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 15,
+      "maxLength": 200,
+      "description": "A line a person can act on from a notification alone."
+    },
+    "checked": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "found": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Facts only. Each carries the file and line it was read from.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text",
+          "sources"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "file",
+                "line"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "pattern": "^[\\w./-]+\\.(csv|md|txt|json)$"
+                },
+                "line": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "think": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Guesses, each labelled as a guess. Empty when there are none."
+    },
+    "ask": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "recheck": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

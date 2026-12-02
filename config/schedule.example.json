@@ -1,0 +1,13 @@
+{
+  "_about": "When the morning runs by itself. Copy this file to config/schedule.json, then change the copy. Times are 24 hour (HH:MM) in the time zone below. Steps you can use: run, agent, cite, recheck, judge. A job runs its steps in order and stops at the first one that fails. A job never approves, confirms or sends anything: a person decides. agent_runtime says how the agent steps start the agent: cli is Claude Code on the command line, sdk is Python through the Claude Agent SDK (docs/sdk.md). Start the scheduler with: ./pm schedule start",
+  "day": "practice",
+  "timezone": "UTC",
+  "weekdays": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+  "jobs": [
+    {"name": "London", "at": "07:00", "steps": ["run", "agent", "cite"]},
+    {"name": "New York", "at": "13:30", "steps": ["recheck"]}
+  ],
+  "late_after_minutes": 20,
+  "judge_after_cite": false,
+  "agent_runtime": "cli"
+}

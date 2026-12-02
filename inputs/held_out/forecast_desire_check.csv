@@ -1,0 +1,5 @@
+Env,Region,Timestamp,Cycle,TradingDate,VanillaForecastStats.GoodPercentage,ForecastValidityStats.MissingForecast,ForecastValidityStats.ProportionOfAlphasWithBadForecasts,VanillaForecastStats.GoodPercentageThreshold,ForecastValidityStats.MaxAllowedMissingForecast,ForecastValidityStats.MaxAllowedProportionOfAlphasWithBadForecasts,ForecastRisk,ForecastTotalReturn,TodaysForecastContribution
+PROD,EU,2026-11-04T07:45:00Z,3,2026-11-04,98.7,2,0.012,95.0,10,0.05,0.0143,0.0021,0.00034
+PROD,US,2026-11-04T07:45:00Z,3,2026-11-04,96.2,7,0.031,95.0,10,0.05,0.0168,0.0017,0.00029
+PROD,APAC,2026-11-04T07:45:00Z,3,2026-11-04,97.3,4,0.022,95.0,10,0.05,0.0121,0.0011,0.00019
+UAT,EU,2026-11-04T07:45:00Z,3,2026-11-04,97.9,3,0.018,95.0,10,0.05,0.0139,0.0019,

@@ -1,0 +1,5 @@
+changeId,universeId,fieldId,objectId,objectName,settingDate,value,requestTime,jiraTicket,requestingUser,approvingUser,operation,rejected,approvalTime,universe,regionCode,field,sd
+CHG-20261104-0001,U-EU-EQ,F-MAXGROSS,00012345,VOD.L,2026-11-04,1500000,2026-11-03T16:42:10Z,RISK-1042,jsmith,akhan,Update,False,2026-11-03T17:05:33Z,EU Equity,EU,MaxGrossNotional,2026-11-04
+CHG-20261028-0117,U-EU-EQ,F-MAXGROSS,00023401,SAP.DE,2026-10-29,8000000,2026-10-28T15:20:44Z,RISK-1019,rpatel,akhan,Update,False,2026-10-28T15:48:02Z,EU Equity,EU,MaxGrossNotional,2026-10-29
+CHG-20261030-0122,U-EU-EQ,F-ALLOWEDVENUES,00012346,BARC.L,2026-10-31,XLON;BATE,2026-10-30T11:03:19Z,RISK-1027,jsmith,dchen,Insert,False,2026-10-30T12:15:40Z,EU Equity,EU,AllowedVenues,2026-10-31
+CHG-20261101-0130,U-APAC-EQ,F-MAXPART,00045678,7203.T,2026-11-02,0.10,2026-11-01T22:40:00Z,RISK-1035,tnakamura,kyamada,Update,False,2026-11-01T23:10:27Z,APAC Equity,APAC,MaxParticipationRate,2026-11-02

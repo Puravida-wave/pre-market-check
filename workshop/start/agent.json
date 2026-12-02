@@ -1,0 +1,29 @@
+{
+  "name": "premarket-checks-agent",
+  "purpose": "Gather the evidence, run the pre-market checks, look into what they flag and draft escalations for the Execution desk.",
+  "job": {
+    "replaces": "",
+    "done_by_today": "",
+    "minutes_today": 0,
+    "target_minutes_after": null,
+    "runs_when": "60 minutes before each open, and again after it",
+    "ready_by": "",
+    "if_late": "",
+    "reader": "",
+    "delivered_to": "The pre-market app, under Today; in production, the desk's own tool",
+    "decision_it_feeds": ""
+  },
+  "owner": "",
+  "deputy_owner": "",
+  "built_by": "",
+  "used_means": "A run on every trading day, and every draft decided by a person.",
+  "dormant_after_trading_days": 5,
+  "run": {
+    "model": "claude-opus-5-5",
+    "max_turns": 100,
+    "max_minutes": 30,
+    "max_budget_usd": 10
+  },
+  "next_actions": [],
+  "history": []
+}

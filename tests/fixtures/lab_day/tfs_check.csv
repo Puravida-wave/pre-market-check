@@ -1,0 +1,5 @@
+tradingFeatureName,changeType,dateTimeStampUtc,market,session_start_utc
+OpeningAuctionParticipation,Enabled,2026-11-04T07:41:22Z,XLON,2026-11-04T08:00:00Z
+SmartOrderRouting,Modified,2026-11-04T07:12:05Z,XETR,2026-11-04T08:00:00Z
+DarkPoolAccess,Disabled,2026-11-04T13:58:40Z,XNAS,2026-11-04T14:30:00Z
+ClosingAuctionParticipation,Enabled,2026-11-03T23:47:10Z,XTKS,2026-11-04T00:00:00Z

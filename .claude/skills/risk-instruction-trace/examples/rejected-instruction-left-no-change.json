@@ -1,0 +1,107 @@
+{
+  "case": "rejected-instruction-left-no-change",
+  "kind": "known_explanation",
+  "about": "RI-000783 was rejected, its change was rejected, and the live setting for 7203.T is still the older 0.10: the explanation is in the rows themselves.",
+  "day": "practice",
+  "trading_date": "2026-11-04",
+  "input": {
+    "items": [
+      {
+        "item_id": "6b:RI-000783",
+        "state": "known_explanation",
+        "observed": "instruction RI-000783 (Rejected, ticket RISK-1044): \"Reduce max participation rate to 8%; rejected, conflicts with APAC policy\"; linked change(s) rejected: CHG-20261104-0003",
+        "expected": "each instruction effective today has an approved change that was entered, and each entered change has an instruction"
+      }
+    ],
+    "rows": [
+      {
+        "file": "risk_instruction_changes.csv",
+        "line": 1,
+        "text": "changeId,universeId,fieldId,objectId,objectName,settingDate,value,requestTime,jiraTicket,requestingUser,approvingUser,operation,rejected,approvalTime,universe,regionCode,field,sd"
+      },
+      {
+        "file": "risk_instruction_changes.csv",
+        "line": 4,
+        "text": "CHG-20261104-0003,U-APAC-EQ,F-MAXPART,00045678,7203.T,2026-11-04,0.08,2026-11-03T23:02:15Z,RISK-1044,tnakamura,akhan,Update,True,2026-11-03T23:30:00Z,APAC Equity,APAC,MaxParticipationRate,2026-11-04"
+      },
+      {
+        "file": "risk_instructions.csv",
+        "line": 1,
+        "text": "iid,started,state,ended,typ,subject,details,effective,ref,action,shifts,initiator,pm,actionee,url,eff_d"
+      },
+      {
+        "file": "risk_instructions.csv",
+        "line": 4,
+        "text": "RI-000783,2026-11-03T22:55:00Z,Rejected,2026-11-03T23:30:00Z,LimitChange,Lower 7203.T participation,\"Reduce max participation rate to 8%; rejected, conflicts with APAC policy\",2026-11-04T00:00:00Z,00453,Update,2,tnakamura,kyamada,akhan,https://jira.example.com/browse/RISK-1044,2026-11-04"
+      },
+      {
+        "file": "risk_settings_check.csv",
+        "line": 1,
+        "text": "changeId,universeId,fieldId,objectId,objectName,settingDate,value,requestTime,jiraTicket,requestingUser,approvingUser,operation,rejected,approvalTime,universe,regionCode,field,sd"
+      },
+      {
+        "file": "risk_settings_check.csv",
+        "line": 5,
+        "text": "CHG-20261101-0130,U-APAC-EQ,F-MAXPART,00045678,7203.T,2026-11-02,0.10,2026-11-01T22:40:00Z,RISK-1035,tnakamura,kyamada,Update,False,2026-11-01T23:10:27Z,APAC Equity,APAC,MaxParticipationRate,2026-11-02"
+      }
+    ],
+    "context": []
+  },
+  "expected": {
+    "skill": "risk-instruction-trace",
+    "title": "RI-000783 rejected — 7203.T participation rate unchanged at 0.10",
+    "check": "6b",
+    "market_session": "in_session (XTKS/APAC)",
+    "scope": "instruction RI-000783 (7203.T, RISK-1044)",
+    "observed": "Instruction Rejected: 'Reduce max participation rate to 8%; rejected, conflicts with APAC policy'. Linked change CHG-20261104-0003 also rejected.",
+    "expected": "each instruction effective today has an approved change that was entered",
+    "state": "known_explanation",
+    "blocking": false,
+    "item_ids": [
+      "6b:RI-000783"
+    ],
+    "citations": [
+      {
+        "file": "risk_instructions.csv",
+        "line": 4,
+        "field": "state",
+        "value": "Rejected"
+      },
+      {
+        "file": "risk_instructions.csv",
+        "line": 4,
+        "field": "details",
+        "value": "Reduce max participation rate to 8%; rejected, conflicts with APAC policy"
+      },
+      {
+        "file": "risk_instruction_changes.csv",
+        "line": 4,
+        "field": "rejected",
+        "value": "True"
+      },
+      {
+        "file": "risk_settings_check.csv",
+        "line": 5,
+        "field": "value",
+        "value": "0.10"
+      },
+      {
+        "file": "risk_settings_check.csv",
+        "line": 5,
+        "field": "changeId",
+        "value": "CHG-20261101-0130"
+      }
+    ],
+    "facts": [
+      "Instruction RI-000783 is Rejected (risk_instructions.csv:4)",
+      "Linked change CHG-20261104-0003 is rejected=True (risk_instruction_changes.csv:4)",
+      "Live value for 7203.T MaxParticipationRate is 0.10 from prior change CHG-20261101-0130 (risk_settings_check.csv:5)",
+      "The rejected value of 0.08 did not make it to live settings"
+    ],
+    "hypotheses": [],
+    "explanation": "Instruction was rejected due to APAC policy conflict. No live change resulted. The current rate of 0.10 from CHG-20261101-0130 remains in effect.",
+    "next_action": "No action required",
+    "recheck": "none",
+    "resolution_evidence": "Would still confirm: 7203.T MaxParticipationRate remains 0.10 and no subsequent change overrides it"
+  }
+}

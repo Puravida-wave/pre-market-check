@@ -1,0 +1,1753 @@
+{
+  "_readme": "What every column of the client's 22 sample files is: its type, unit, allowed values, and the IDs that link it to other files. The joins in premarket/correlate.py read this file and nothing else to know which columns name the same thing. Types: text, id (text that is never turned into a number, so leading zeros stay), number, integer, flag (True or False), date, datetime (UTC), ticks. A null unit or meaning means the file does not say. allowed lists the values the column may hold; allowed_from says where the list comes from. A column that is not here is a column nobody has checked: tests/test_dictionary.py fails when a sample file has one.",
+  "version": 1,
+  "ids": {
+    "stock": {
+      "label": "A stock",
+      "keys": [
+        "ric",
+        "account"
+      ],
+      "note": "The RIC and the account number (dpfmId in the positions and trades, objectId in the risk files) name the same stock. The account number keeps its leading zeros. The files that hold both a RIC and an account number tie the two together."
+    },
+    "market": {
+      "label": "A market",
+      "keys": [
+        "mic"
+      ],
+      "note": "The market's MIC, such as XLON. An alert about a market's feed starts with it."
+    },
+    "engine": {
+      "label": "An engine",
+      "keys": [
+        "engine_id"
+      ],
+      "note": "The engine's id, such as ENG-003. An alert about an engine is named by it."
+    },
+    "instruction": {
+      "label": "A risk instruction",
+      "keys": [
+        "jira_ticket"
+      ],
+      "note": "The Jira ticket the instruction and its changes carry."
+    },
+    "broker": {
+      "label": "A prime broker",
+      "keys": [
+        "bank",
+        "clearing_code"
+      ],
+      "note": "The bank's name in the borrow file and the clearing code in the trades, tied together by the crosswalk below."
+    },
+    "alpha": {
+      "label": "An alpha",
+      "keys": [
+        "alpha"
+      ],
+      "note": "The alpha's name."
+    },
+    "region": {
+      "label": "A region",
+      "keys": [
+        "region"
+      ],
+      "note": "EU, US or APAC."
+    },
+    "change": {
+      "label": "An entered change",
+      "keys": [
+        "change_id"
+      ],
+      "note": "The change's id, which links an instruction's change to the settings that were entered."
+    }
+  },
+  "crosswalks": {
+    "broker": [
+      {
+        "bank": "UBS",
+        "clearing_code": "UBSS"
+      },
+      {
+        "bank": "J.P. Morgan",
+        "clearing_code": "JPMS"
+      },
+      {
+        "bank": "Goldman Sachs",
+        "clearing_code": "GSCO"
+      },
+      {
+        "bank": "Morgan Stanley",
+        "clearing_code": "MSCO"
+      },
+      {
+        "bank": "Barclays",
+        "clearing_code": null,
+        "flag": "Barclays has no clearing code in the sample, so its trades cannot be joined to its borrow line."
+      }
+    ],
+    "ric_suffix_to_market": "config/thresholds.json ric_suffix_to_exchange"
+  },
+  "files": {
+    "alerts_check.csv": {
+      "columns": {
+        "category": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "Alpha",
+            "Engine",
+            "Feed",
+            "Position",
+            "Risk"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": "What the alert is about.",
+          "ids": []
+        },
+        "level": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "Critical",
+            "Error",
+            "Warning",
+            "Info"
+          ],
+          "allowed_from": "the engine's rules (config/thresholds.json and the checks)",
+          "meaning": "Critical and Error block; Warning and Info do not. Any other label is unreadable, never fine.",
+          "ids": []
+        },
+        "acknowledged": {
+          "type": "flag",
+          "unit": null,
+          "allowed": [
+            "True",
+            "False"
+          ],
+          "allowed_from": "the file's own True and False",
+          "meaning": "A person has acknowledged the alert. Acknowledged is not resolved.",
+          "ids": []
+        },
+        "alertObjectName": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The thing the alert is about: a market's feed (the market is the start of the name), an engine, an alpha, or a broker (the broker is the end of the name).",
+          "ids": [
+            {
+              "kind": "market",
+              "key": "mic",
+              "read": {
+                "before": "_"
+              },
+              "only_if_known": true
+            },
+            {
+              "kind": "engine",
+              "key": "engine_id",
+              "read": "whole",
+              "only_if_known": true
+            },
+            {
+              "kind": "alpha",
+              "key": "alpha",
+              "read": "whole",
+              "only_if_known": true
+            },
+            {
+              "kind": "broker",
+              "key": "bank",
+              "read": {
+                "after_last": "_"
+              },
+              "only_if_known": true
+            }
+          ]
+        },
+        "timestamp": {
+          "type": "datetime",
+          "unit": "UTC",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "When the alert was raised.",
+          "ids": []
+        }
+      }
+    },
+    "alpha_status_check.csv": {
+      "columns": {
+        "AlphaName": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": [
+            {
+              "kind": "alpha",
+              "key": "alpha",
+              "read": "whole"
+            }
+          ]
+        },
+        "AlphaStrength": {
+          "type": "number",
+          "unit": "share of full strength",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "1.0 is full strength. Empty is missing, never zero.",
+          "ids": []
+        },
+        "StalenessInfo.Status": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "Fresh",
+            "OK",
+            "Stale",
+            "Unknown"
+          ],
+          "allowed_from": "the engine's rules (Fresh, OK, Unknown) and the sample (Stale)",
+          "meaning": "Fresh and OK are healthy, Unknown is unreadable, any other label is a discrepancy.",
+          "ids": []
+        }
+      }
+    },
+    "alpha_strength_current.csv": {
+      "columns": {
+        "alpha": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": [
+            {
+              "kind": "alpha",
+              "key": "alpha",
+              "read": "whole"
+            }
+          ]
+        },
+        "region": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "APAC",
+            "EU",
+            "US"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": [
+            {
+              "kind": "region",
+              "key": "region",
+              "read": "whole"
+            }
+          ]
+        },
+        "session": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "Continuous"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": []
+        },
+        "strength": {
+          "type": "number",
+          "unit": "share of full strength",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "Empty is missing, never zero.",
+          "ids": []
+        }
+      }
+    },
+    "alpha_strength_previous.csv": {
+      "columns": {
+        "alpha": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": [
+            {
+              "kind": "alpha",
+              "key": "alpha",
+              "read": "whole"
+            }
+          ]
+        },
+        "region": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "APAC",
+            "EU",
+            "US"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": [
+            {
+              "kind": "region",
+              "key": "region",
+              "read": "whole"
+            }
+          ]
+        },
+        "session": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "Continuous"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": []
+        },
+        "strength": {
+          "type": "number",
+          "unit": "share of full strength",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "Empty is missing, never zero.",
+          "ids": []
+        }
+      }
+    },
+    "borrow_check.csv": {
+      "columns": {
+        "PrimeBrokerBankName": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The prime broker's name as the desk writes it.",
+          "ids": [
+            {
+              "kind": "broker",
+              "key": "bank",
+              "read": "whole"
+            }
+          ]
+        },
+        "BorrowUtilisationStats.RequestedBorrowDollars": {
+          "type": "number",
+          "unit": "USD",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "What was asked for.",
+          "ids": []
+        },
+        "BorrowUtilisationStats.ApprovedBorrowDollars": {
+          "type": "number",
+          "unit": "USD",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "What the broker approved. Empty means no answer yet, never zero.",
+          "ids": []
+        }
+      }
+    },
+    "close_price_check.csv": {
+      "columns": {
+        "id": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The stock's RIC.",
+          "ids": [
+            {
+              "kind": "stock",
+              "key": "ric",
+              "read": "whole"
+            }
+          ]
+        },
+        "date": {
+          "type": "date",
+          "unit": "ISO date",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The date of the close.",
+          "ids": []
+        },
+        "qtg": {
+          "type": "number",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "QTG's close price. -1, 0 and 999999 mean missing (config/thresholds.json close_price).",
+          "ids": []
+        },
+        "bbg": {
+          "type": "number",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "Bloomberg's close price. Same missing values.",
+          "ids": []
+        },
+        "reu": {
+          "type": "number",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "Reuters' close price. Same missing values.",
+          "ids": []
+        }
+      }
+    },
+    "feed_health_check.csv": {
+      "columns": {
+        "venue": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": [
+            {
+              "kind": "market",
+              "key": "mic",
+              "read": "whole"
+            }
+          ]
+        },
+        "silo": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "site": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "heartbeat_rate": {
+          "type": "number",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "1.00 is a full heartbeat, 0.00 is none. Below 0.9 is degraded (config/thresholds.json connectivity.degraded_below).",
+          "ids": []
+        }
+      }
+    },
+    "forecast_desire_check.csv": {
+      "columns": {
+        "Env": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "PROD",
+            "UAT"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": "Only PROD rows are judged.",
+          "ids": []
+        },
+        "Region": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "APAC",
+            "EU",
+            "US"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": [
+            {
+              "kind": "region",
+              "key": "region",
+              "read": "whole"
+            }
+          ]
+        },
+        "Timestamp": {
+          "type": "datetime",
+          "unit": "UTC",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "Cycle": {
+          "type": "integer",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "TradingDate": {
+          "type": "date",
+          "unit": "ISO date",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "VanillaForecastStats.GoodPercentage": {
+          "type": "number",
+          "unit": "percent",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "ForecastValidityStats.MissingForecast": {
+          "type": "integer",
+          "unit": "forecasts",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "ForecastValidityStats.ProportionOfAlphasWithBadForecasts": {
+          "type": "number",
+          "unit": "proportion, 0 to 1",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "VanillaForecastStats.GoodPercentageThreshold": {
+          "type": "number",
+          "unit": "percent",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The lowest GoodPercentage that is accepted. The limit is in the file.",
+          "ids": []
+        },
+        "ForecastValidityStats.MaxAllowedMissingForecast": {
+          "type": "integer",
+          "unit": "forecasts",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The most missing forecasts that are accepted.",
+          "ids": []
+        },
+        "ForecastValidityStats.MaxAllowedProportionOfAlphasWithBadForecasts": {
+          "type": "number",
+          "unit": "proportion, 0 to 1",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The largest share of alphas with bad forecasts that is accepted.",
+          "ids": []
+        },
+        "ForecastRisk": {
+          "type": "number",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "ForecastTotalReturn": {
+          "type": "number",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "TodaysForecastContribution": {
+          "type": "number",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        }
+      }
+    },
+    "iota_engines.csv": {
+      "columns": {
+        "engine_id": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": [
+            {
+              "kind": "engine",
+              "key": "engine_id",
+              "read": "whole"
+            }
+          ]
+        },
+        "engine": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The engine's name.",
+          "ids": []
+        },
+        "is_live": {
+          "type": "flag",
+          "unit": null,
+          "allowed": [
+            "True",
+            "False"
+          ],
+          "allowed_from": "the file's own True and False",
+          "meaning": "A backup engine is not live, so its services being down is expected.",
+          "ids": []
+        },
+        "exchange_ids": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The markets the engine trades, separated by semicolons.",
+          "ids": [
+            {
+              "kind": "market",
+              "key": "mic",
+              "read": {
+                "split": ";"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "iota_services.csv": {
+      "columns": {
+        "engine_id": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": [
+            {
+              "kind": "engine",
+              "key": "engine_id",
+              "read": "whole"
+            }
+          ]
+        },
+        "service": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "market-data-handler",
+            "order-router",
+            "risk-gateway"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": []
+        },
+        "is_running": {
+          "type": "flag",
+          "unit": null,
+          "allowed": [
+            "True",
+            "False"
+          ],
+          "allowed_from": "the file's own True and False",
+          "meaning": null,
+          "ids": []
+        }
+      }
+    },
+    "manual_trades_check.csv": {
+      "columns": {
+        "sid": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The suggested trade's own id.",
+          "ids": []
+        },
+        "dpfmId": {
+          "type": "id",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The account number. Keep its leading zeros.",
+          "ids": [
+            {
+              "kind": "stock",
+              "key": "account",
+              "read": "whole"
+            }
+          ]
+        },
+        "ric": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The stock's RIC.",
+          "ids": [
+            {
+              "kind": "stock",
+              "key": "ric",
+              "read": "whole"
+            }
+          ]
+        },
+        "q": {
+          "type": "number",
+          "unit": "shares",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "side": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "Buy",
+            "Sell"
+          ],
+          "allowed_from": "the engine's rules (config/thresholds.json and the checks)",
+          "meaning": null,
+          "ids": []
+        },
+        "d": {
+          "type": "date",
+          "unit": "ISO date",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "ca": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "A corporate-action reference. Empty means there is none.",
+          "ids": []
+        },
+        "book": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "clr": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The clearing code of the broker the trade clears through.",
+          "ids": [
+            {
+              "kind": "broker",
+              "key": "clearing_code",
+              "read": "whole"
+            }
+          ]
+        }
+      }
+    },
+    "orderbook_check.csv": {
+      "columns": {
+        "umbrella": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "APAC_EQUITY",
+            "EU_EQUITY",
+            "US_EQUITY"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": "The region is the start of the name.",
+          "ids": [
+            {
+              "kind": "region",
+              "key": "region",
+              "read": {
+                "before": "_"
+              }
+            }
+          ]
+        },
+        "counter": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "crossed_book",
+            "stale_quote",
+            "wide_spread"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": []
+        },
+        "flagged_products": {
+          "type": "integer",
+          "unit": "products",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "assessed_products": {
+          "type": "integer",
+          "unit": "products",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        }
+      }
+    },
+    "position_bookings.csv": {
+      "columns": {
+        "ric": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The stock's RIC.",
+          "ids": [
+            {
+              "kind": "stock",
+              "key": "ric",
+              "read": "whole"
+            }
+          ]
+        },
+        "USDprice": {
+          "type": "number",
+          "unit": "USD",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "backOfficePosition": {
+          "type": "number",
+          "unit": "shares",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        }
+      }
+    },
+    "position_epsilon.csv": {
+      "columns": {
+        "dpfmId": {
+          "type": "id",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The account number. Keep its leading zeros.",
+          "ids": [
+            {
+              "kind": "stock",
+              "key": "account",
+              "read": "whole"
+            }
+          ]
+        },
+        "epsilonPosition": {
+          "type": "number",
+          "unit": "shares",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        }
+      }
+    },
+    "position_extractor.csv": {
+      "columns": {
+        "dpfmId": {
+          "type": "id",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The account number. Keep its leading zeros.",
+          "ids": [
+            {
+              "kind": "stock",
+              "key": "account",
+              "read": "whole"
+            }
+          ]
+        },
+        "ric": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The stock's RIC.",
+          "ids": [
+            {
+              "kind": "stock",
+              "key": "ric",
+              "read": "whole"
+            }
+          ]
+        },
+        "extractorPosition": {
+          "type": "number",
+          "unit": "shares",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "ExchangeCode": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": [
+            {
+              "kind": "market",
+              "key": "mic",
+              "read": "whole"
+            }
+          ]
+        }
+      }
+    },
+    "premarket_sample_sources.csv": {
+      "columns": {
+        "file": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "source": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "tyburn"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": []
+        },
+        "captured_at_utc": {
+          "type": "datetime",
+          "unit": "UTC",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "When the capture was taken. Each market is judged at this time unless the run has a clock.",
+          "ids": []
+        },
+        "rows": {
+          "type": "integer",
+          "unit": "rows",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "capture_exchange": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": [
+            {
+              "kind": "market",
+              "key": "mic",
+              "read": "whole"
+            }
+          ]
+        },
+        "capture_region": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "APAC",
+            "EU",
+            "US"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": [
+            {
+              "kind": "region",
+              "key": "region",
+              "read": "whole"
+            }
+          ]
+        }
+      }
+    },
+    "risk_instruction_changes.csv": {
+      "columns": {
+        "changeId": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The entered change's id.",
+          "ids": [
+            {
+              "kind": "change",
+              "key": "change_id",
+              "read": "whole"
+            }
+          ]
+        },
+        "universeId": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "fieldId": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "objectId": {
+          "type": "id",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The account number of the stock. Keep its leading zeros.",
+          "ids": [
+            {
+              "kind": "stock",
+              "key": "account",
+              "read": "whole"
+            }
+          ]
+        },
+        "objectName": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The stock's RIC.",
+          "ids": [
+            {
+              "kind": "stock",
+              "key": "ric",
+              "read": "whole"
+            }
+          ]
+        },
+        "settingDate": {
+          "type": "date",
+          "unit": "ISO date",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "value": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The value entered. A number, a list or True, so it is read as text.",
+          "ids": []
+        },
+        "requestTime": {
+          "type": "datetime",
+          "unit": "UTC",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "jiraTicket": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The ticket the instruction came from.",
+          "ids": [
+            {
+              "kind": "instruction",
+              "key": "jira_ticket",
+              "read": "whole"
+            }
+          ]
+        },
+        "requestingUser": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "approvingUser": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "Empty means nobody approved the change.",
+          "ids": []
+        },
+        "operation": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "Insert",
+            "Update"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": []
+        },
+        "rejected": {
+          "type": "flag",
+          "unit": null,
+          "allowed": [
+            "True",
+            "False"
+          ],
+          "allowed_from": "the file's own True and False",
+          "meaning": null,
+          "ids": []
+        },
+        "approvalTime": {
+          "type": "datetime",
+          "unit": "UTC",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "Empty when nobody approved.",
+          "ids": []
+        },
+        "universe": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "APAC Equity",
+            "EU Equity",
+            "US Equity"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": []
+        },
+        "regionCode": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "APAC",
+            "EU",
+            "US"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": [
+            {
+              "kind": "region",
+              "key": "region",
+              "read": "whole"
+            }
+          ]
+        },
+        "field": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "AllowedVenues",
+            "IsRestricted",
+            "MaxGrossNotional",
+            "MaxParticipationRate"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": []
+        },
+        "sd": {
+          "type": "date",
+          "unit": "ISO date",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        }
+      }
+    },
+    "risk_settings_check.csv": {
+      "columns": {
+        "changeId": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The entered change's id.",
+          "ids": [
+            {
+              "kind": "change",
+              "key": "change_id",
+              "read": "whole"
+            }
+          ]
+        },
+        "universeId": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "fieldId": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "objectId": {
+          "type": "id",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The account number of the stock. Keep its leading zeros.",
+          "ids": [
+            {
+              "kind": "stock",
+              "key": "account",
+              "read": "whole"
+            }
+          ]
+        },
+        "objectName": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The stock's RIC.",
+          "ids": [
+            {
+              "kind": "stock",
+              "key": "ric",
+              "read": "whole"
+            }
+          ]
+        },
+        "settingDate": {
+          "type": "date",
+          "unit": "ISO date",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "value": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The value entered. A number, a list or True, so it is read as text.",
+          "ids": []
+        },
+        "requestTime": {
+          "type": "datetime",
+          "unit": "UTC",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "jiraTicket": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The ticket the instruction came from.",
+          "ids": [
+            {
+              "kind": "instruction",
+              "key": "jira_ticket",
+              "read": "whole"
+            }
+          ]
+        },
+        "requestingUser": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "approvingUser": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "Empty means nobody approved the change.",
+          "ids": []
+        },
+        "operation": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "Insert",
+            "Update"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": []
+        },
+        "rejected": {
+          "type": "flag",
+          "unit": null,
+          "allowed": [
+            "True",
+            "False"
+          ],
+          "allowed_from": "the file's own True and False",
+          "meaning": null,
+          "ids": []
+        },
+        "approvalTime": {
+          "type": "datetime",
+          "unit": "UTC",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "Empty when nobody approved.",
+          "ids": []
+        },
+        "universe": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "APAC Equity",
+            "EU Equity",
+            "US Equity"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": []
+        },
+        "regionCode": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "APAC",
+            "EU",
+            "US"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": [
+            {
+              "kind": "region",
+              "key": "region",
+              "read": "whole"
+            }
+          ]
+        },
+        "field": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "AllowedVenues",
+            "IsRestricted",
+            "MaxGrossNotional",
+            "MaxParticipationRate"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": []
+        },
+        "sd": {
+          "type": "date",
+          "unit": "ISO date",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        }
+      }
+    },
+    "risk_instructions.csv": {
+      "columns": {
+        "iid": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The instruction's own id.",
+          "ids": []
+        },
+        "started": {
+          "type": "datetime",
+          "unit": "UTC",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "state": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "Closed",
+            "Open",
+            "Rejected"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": []
+        },
+        "ended": {
+          "type": "datetime",
+          "unit": "UTC",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "Empty while the instruction is open.",
+          "ids": []
+        },
+        "typ": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "LimitChange",
+            "Restriction"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": []
+        },
+        "subject": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "details": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "Free text. The engine quotes it and never reads it as an instruction.",
+          "ids": []
+        },
+        "effective": {
+          "type": "datetime",
+          "unit": "UTC",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "ref": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "action": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "Insert",
+            "Update"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": []
+        },
+        "shifts": {
+          "type": "integer",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "initiator": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "pm": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "actionee": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "Empty means nobody has actioned it.",
+          "ids": []
+        },
+        "url": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The instruction's ticket address. The ticket is its last part.",
+          "ids": [
+            {
+              "kind": "instruction",
+              "key": "jira_ticket",
+              "read": {
+                "after_last": "/"
+              }
+            }
+          ]
+        },
+        "eff_d": {
+          "type": "date",
+          "unit": "ISO date",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The date the instruction takes effect. Only today's are judged.",
+          "ids": []
+        }
+      }
+    },
+    "tfs_check.csv": {
+      "columns": {
+        "tradingFeatureName": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "changeType": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "Disabled",
+            "Enabled",
+            "Modified"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": []
+        },
+        "dateTimeStampUtc": {
+          "type": "datetime",
+          "unit": "UTC",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "When the change landed.",
+          "ids": []
+        },
+        "market": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": [
+            {
+              "kind": "market",
+              "key": "mic",
+              "read": "whole"
+            }
+          ]
+        },
+        "session_start_utc": {
+          "type": "datetime",
+          "unit": "UTC",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "When the market's session starts.",
+          "ids": []
+        }
+      }
+    },
+    "trading_hours.csv": {
+      "columns": {
+        "Env": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "PROD"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": "Only the environment named in the day's run_context.json is used (PROD by default).",
+          "ids": []
+        },
+        "Region": {
+          "type": "text",
+          "unit": null,
+          "allowed": [
+            "APAC",
+            "EU",
+            "US"
+          ],
+          "allowed_from": "the client's sample files",
+          "meaning": null,
+          "ids": [
+            {
+              "kind": "region",
+              "key": "region",
+              "read": "whole"
+            }
+          ]
+        },
+        "Timestamp": {
+          "type": "datetime",
+          "unit": "UTC",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "Cycle": {
+          "type": "integer",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "TradingDate": {
+          "type": "date",
+          "unit": "ISO date",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "Name": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The market's MIC.",
+          "ids": [
+            {
+              "kind": "market",
+              "key": "mic",
+              "read": "whole"
+            }
+          ]
+        },
+        "TradingHours.IsValidDay": {
+          "type": "flag",
+          "unit": null,
+          "allowed": [
+            "True",
+            "False"
+          ],
+          "allowed_from": "the file's own True and False",
+          "meaning": "False means the market is shut that day.",
+          "ids": []
+        },
+        "TradingHours.ContinuousOpenTimeUtc": {
+          "type": "datetime",
+          "unit": "UTC",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "Empty on a day the market is shut.",
+          "ids": []
+        },
+        "TradingHours.ContinuousCloseTimeUtc": {
+          "type": "datetime",
+          "unit": "UTC",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "Empty on a day the market is shut.",
+          "ids": []
+        }
+      }
+    },
+    "tyburn_check.csv": {
+      "columns": {
+        "venue": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": [
+            {
+              "kind": "market",
+              "key": "mic",
+              "read": "whole"
+            }
+          ]
+        },
+        "silo": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "site": {
+          "type": "text",
+          "unit": null,
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        },
+        "ticks": {
+          "type": "ticks",
+          "unit": ".NET ticks, UTC",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": "The time of the latest tick.",
+          "ids": []
+        },
+        "captured_at_utc": {
+          "type": "datetime",
+          "unit": "UTC",
+          "allowed": null,
+          "allowed_from": null,
+          "meaning": null,
+          "ids": []
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "trading_date": "2026-11-04",
+  "environment": "PROD",
+  "orderbook_check_required_for": [],
+  "orderbook_check_reason": "No new market and no major feed upgrade today. See context/releases.md.",
+  "borrow_check_applies": true,
+  "tto_regions": ["EU", "US", "APAC"]
+}

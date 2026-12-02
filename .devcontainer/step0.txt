@@ -1,0 +1,17 @@
+
+  STEP 0: get this DevPod ready (about 5 minutes, once)
+
+  1. Open the premarket-agent folder in VS Code (File > Open Folder), if it is not open yet.
+     VS Code asks whether you trust the authors of this folder: choose Yes. The Claude Code extension does not work without it.
+  2. Open a terminal in that folder (Terminal > New Terminal) and type:  claude
+  3. Type /login, press Enter, and sign in with the browser page that opens. If no browser opens, copy the address
+     Claude Code shows into your browser, sign in there, and paste the code back.
+  4. Claude Code asks whether you trust this folder. Choose Yes. Then leave it with /exit.
+  5. Check the DevPod:  ./pm ready
+     It ends with READY or NOT READY. Send that last line to whoever runs the session.
+  6. Test the app:  ./pm app
+     VS Code forwards port 8765. Open http://localhost:8765 on your own machine. If VS Code picks another port, forward
+     8765 to 8765. Keep that port private to you: the app's Claude Code panel is a real shell.
+
+  If `claude` is not found, run:  curl -fsSL https://claude.ai/install.sh | bash   and open a new terminal.
+

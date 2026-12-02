@@ -1,0 +1,113 @@
+{
+  "case": "no-note-explains-the-alpha-drop",
+  "kind": "guess",
+  "about": "Looking for a cause of the ALPHA_REV_02 drop: the handover and the release notes both say no alpha strength change was instructed, so there is none to cite and the finding stays a discrepancy.",
+  "day": "practice",
+  "trading_date": "2026-11-04",
+  "input": {
+    "items": [
+      {
+        "item_id": "9:ALPHA_REV_02:EU",
+        "state": "discrepancy",
+        "observed": "current 0.31, previous 0.58, change 0.27",
+        "expected": "strength moves by at most 0.1 since the previous run"
+      }
+    ],
+    "rows": [
+      {
+        "file": "alpha_status_check.csv",
+        "line": 1,
+        "text": "AlphaName,AlphaStrength,StalenessInfo.Status"
+      },
+      {
+        "file": "alpha_status_check.csv",
+        "line": 3,
+        "text": "ALPHA_REV_02,0.31,Stale"
+      },
+      {
+        "file": "alpha_strength_current.csv",
+        "line": 1,
+        "text": "alpha,region,session,strength"
+      },
+      {
+        "file": "alpha_strength_current.csv",
+        "line": 4,
+        "text": "ALPHA_REV_02,EU,Continuous,0.31"
+      },
+      {
+        "file": "alpha_strength_previous.csv",
+        "line": 1,
+        "text": "alpha,region,session,strength"
+      },
+      {
+        "file": "alpha_strength_previous.csv",
+        "line": 4,
+        "text": "ALPHA_REV_02,EU,Continuous,0.58"
+      }
+    ],
+    "context": [
+      {
+        "file": "context/handover.md",
+        "line": 11,
+        "text": "2. No alpha strength changes were instructed for today."
+      },
+      {
+        "file": "context/releases.md",
+        "line": 12,
+        "text": "No alpha strength changes are scheduled for 2026-11-04. No new market and no feed upgrade is scheduled."
+      }
+    ]
+  },
+  "expected": {
+    "skill": "handover-reading",
+    "title": "No documented cause for the ALPHA_REV_02 strength drop from 0.58 to 0.31",
+    "check": "9",
+    "market_session": "pre_open (EU)",
+    "scope": "alpha ALPHA_REV_02",
+    "observed": "current 0.31, previous 0.58, change 0.27",
+    "expected": "strength moves by at most 0.1 since the previous run",
+    "state": "discrepancy",
+    "blocking": false,
+    "item_ids": [
+      "9:ALPHA_REV_02:EU"
+    ],
+    "citations": [
+      {
+        "file": "alpha_strength_current.csv",
+        "line": 4,
+        "field": "strength",
+        "value": "0.31"
+      },
+      {
+        "file": "alpha_strength_previous.csv",
+        "line": 4,
+        "field": "strength",
+        "value": "0.58"
+      },
+      {
+        "file": "alpha_status_check.csv",
+        "line": 3,
+        "field": "StalenessInfo.Status",
+        "value": "Stale"
+      },
+      {
+        "file": "context/handover.md",
+        "line": 11,
+        "quote": "No alpha strength changes were instructed for today."
+      }
+    ],
+    "facts": [
+      "ALPHA_REV_02 EU strength is 0.31 today and was 0.58 (alpha_strength_current.csv:4, alpha_strength_previous.csv:4)",
+      "The handover says no alpha strength changes were instructed for today (context/handover.md:11)",
+      "The release notes say no alpha strength changes are scheduled for 2026-11-04 (context/releases.md:12)"
+    ],
+    "hypotheses": [
+      "The drop may come from the Stale status, since the alpha may have failed to refresh (alpha_status_check.csv:3). This is a guess: no note says so."
+    ],
+    "explanation": "",
+    "next_action": "Forecasting support to say why ALPHA_REV_02 fell, because no note explains it.",
+    "recheck": "30 minutes",
+    "resolution_evidence": "ALPHA_REV_02 status returns to Fresh, strength stabilises or is explained, alert acknowledged",
+    "suggested_route": "alpha_or_forecasting"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "_readme": "The reference answer of the agent after the recheck of worst_case_t2, a GENERATED day (the worst case one capture cycle later: scripts/build_scenarios.py says each change). expected_resolved are the items that were open in worst_case and are completed now: after the recheck no finding may still cover them. expected_findings are what is still open, and what is new (the London feed fell to 0.41). States and items are the engine's, from evals/golden/worst_case_t2.engine.json. The agent is not allowed to read this folder.",
+  "expected_findings": [
+    {
+      "name": "US primary engine still cannot route",
+      "item_ids_any": [
+        "10:ENG-003"
+      ],
+      "state": "discrepancy",
+      "owner_contains": "ATI"
+    },
+    {
+      "name": "AAPL.OQ restriction still not approved or entered",
+      "item_ids_any": [
+        "6b:RI-000782"
+      ],
+      "state": "discrepancy",
+      "owner_contains": "Execution"
+    },
+    {
+      "name": "London feed heartbeat is new and low",
+      "item_ids_any": [
+        "11:XLON"
+      ],
+      "state": "discrepancy",
+      "owner_contains": "Platform Support"
+    },
+    {
+      "name": "Tokyo still degraded",
+      "item_ids_any": [
+        "11:XTKS"
+      ],
+      "state": "discrepancy",
+      "owner_contains": "Platform Support"
+    },
+    {
+      "name": "APAC forecasts still breach",
+      "item_ids_any": [
+        "12:APAC"
+      ],
+      "state": "discrepancy",
+      "owner_contains": "Forecasting"
+    },
+    {
+      "name": "London feed alert still open",
+      "item_ids_any": [
+        "5:XLON_MD_Primary"
+      ],
+      "state": "discrepancy",
+      "owner_contains": "Platform Support"
+    },
+    {
+      "name": "J.P. Morgan still at 0.80",
+      "item_ids_any": [
+        "3:J.P. Morgan"
+      ],
+      "state": "discrepancy",
+      "owner_contains": "Broker"
+    },
+    {
+      "name": "Nomura still zero approved",
+      "item_ids_any": [
+        "3:Nomura"
+      ],
+      "state": "discrepancy",
+      "owner_contains": "Execution"
+    }
+  ],
+  "expected_resolved": [
+    "3:UBS",
+    "5:ENG-003",
+    "7:XPAR",
+    "7:XHKG",
+    "11:XPAR",
+    "11:XHKG"
+  ],
+  "expected_reviews": []
+}

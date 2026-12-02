@@ -1,0 +1,15 @@
+runs/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+node_modules/
+*.part
+.env*
+.claude/settings.local.json
+.claude/launch.json
+.claude/worktrees/
+CLAUDE.local.md
+.vitest/
+*.egg-info/
+*.tsbuildinfo

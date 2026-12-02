@@ -1,0 +1,5586 @@
+{
+ "scenario": "practice",
+ "version": "16bc770c0da9",
+ "run": {
+  "run_id": "practice-20261201T213652Z",
+  "scenario": "practice",
+  "phase": "auto",
+  "at": "07:45",
+  "until": 6,
+  "started_at": "2026-12-01T21:36:52Z",
+  "finished_at": "2026-12-01T21:36:52Z",
+  "steps": [
+   {
+    "n": 1,
+    "key": "trigger",
+    "name": "Trigger",
+    "summary": "auto-phase run for practice, trading date 2026-11-04, every market judged at 07:45 UTC"
+   },
+   {
+    "n": 2,
+    "key": "context",
+    "name": "Context",
+    "summary": "4 markets: 3 pre-open, 1 post-close; 1 not due for connections yet"
+   },
+   {
+    "n": 3,
+    "key": "load",
+    "name": "Load inputs",
+    "summary": "22 files, 105 rows, identifiers kept as text"
+   },
+   {
+    "n": 4,
+    "key": "checks",
+    "name": "Run checks",
+    "summary": "18 checks ran in code"
+   },
+   {
+    "n": 5,
+    "key": "classify",
+    "name": "Classify",
+    "summary": "82 items: 46 completed, 8 discrepancy, 13 missing evidence, 2 known explanation, 8 not yet due, 5 not applicable"
+   },
+   {
+    "n": 6,
+    "key": "findings",
+    "name": "Findings",
+    "summary": "23 flags with file and line, 5 candidate threads -> runs/practice/evidence.md"
+   }
+  ],
+  "inputs": [
+   {
+    "file": "alerts_check.csv",
+    "rows": 5,
+    "sha256": "ae8b1c183cf6"
+   },
+   {
+    "file": "alpha_status_check.csv",
+    "rows": 4,
+    "sha256": "c2361a3c269c"
+   },
+   {
+    "file": "alpha_strength_current.csv",
+    "rows": 6,
+    "sha256": "40681b18318c"
+   },
+   {
+    "file": "alpha_strength_previous.csv",
+    "rows": 7,
+    "sha256": "e6ff909e1d19"
+   },
+   {
+    "file": "borrow_check.csv",
+    "rows": 5,
+    "sha256": "abb476627491"
+   },
+   {
+    "file": "close_price_check.csv",
+    "rows": 5,
+    "sha256": "edb4a5a5e0fe"
+   },
+   {
+    "file": "feed_health_check.csv",
+    "rows": 5,
+    "sha256": "9c5c7ebf3a5d"
+   },
+   {
+    "file": "forecast_desire_check.csv",
+    "rows": 4,
+    "sha256": "ae47ab2cc0e2"
+   },
+   {
+    "file": "iota_engines.csv",
+    "rows": 4,
+    "sha256": "404ba63c3cbc"
+   },
+   {
+    "file": "iota_services.csv",
+    "rows": 9,
+    "sha256": "02dab999f154"
+   },
+   {
+    "file": "manual_trades_check.csv",
+    "rows": 4,
+    "sha256": "aa53615e0210"
+   },
+   {
+    "file": "orderbook_check.csv",
+    "rows": 5,
+    "sha256": "fadea12ed6d3"
+   },
+   {
+    "file": "position_bookings.csv",
+    "rows": 5,
+    "sha256": "35c510a248b1"
+   },
+   {
+    "file": "position_epsilon.csv",
+    "rows": 5,
+    "sha256": "5711b85dfd23"
+   },
+   {
+    "file": "position_extractor.csv",
+    "rows": 5,
+    "sha256": "744be61c5ef7"
+   },
+   {
+    "file": "premarket_sample_sources.csv",
+    "rows": 4,
+    "sha256": "117cf07b782d"
+   },
+   {
+    "file": "risk_instruction_changes.csv",
+    "rows": 3,
+    "sha256": "82767c5120a8"
+   },
+   {
+    "file": "risk_instructions.csv",
+    "rows": 3,
+    "sha256": "73e31f8043ee"
+   },
+   {
+    "file": "risk_settings_check.csv",
+    "rows": 4,
+    "sha256": "b7f19ee5853b"
+   },
+   {
+    "file": "tfs_check.csv",
+    "rows": 4,
+    "sha256": "60c9761d043c"
+   },
+   {
+    "file": "trading_hours.csv",
+    "rows": 5,
+    "sha256": "773aa5e58a24"
+   },
+   {
+    "file": "tyburn_check.csv",
+    "rows": 4,
+    "sha256": "77883b1ee3cc"
+   }
+  ],
+  "totals": {
+   "checks": 18,
+   "items": 82,
+   "check_states": {
+    "completed": 3,
+    "discrepancy": 8,
+    "known_explanation": 0,
+    "not_yet_due": 1,
+    "not_applicable": 1,
+    "missing_evidence": 5,
+    "technical_failure": 0
+   },
+   "item_states": {
+    "completed": 46,
+    "discrepancy": 8,
+    "known_explanation": 2,
+    "not_yet_due": 8,
+    "not_applicable": 5,
+    "missing_evidence": 13,
+    "technical_failure": 0
+   },
+   "needs_attention": 37,
+   "needs_agent_review": 6,
+   "threads": 5
+  },
+  "clock_utc": "07:45",
+  "rules_version": "1",
+  "settings_fingerprint": "2c88b44548e3"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "key": "trigger",
+   "name": "Trigger",
+   "who": "code",
+   "status": "done",
+   "summary": "auto-phase run for practice, trading date 2026-11-04, every market judged at 07:45 UTC",
+   "validation": {
+    "check": "The run record is saved",
+    "ok": true,
+    "detail": "Run practice-20261201T213652Z is saved: it started 2026-12-01T21:36:52Z and finished 2026-12-01T21:36:52Z."
+   }
+  },
+  {
+   "n": 2,
+   "key": "context",
+   "name": "Context",
+   "who": "code",
+   "status": "done",
+   "summary": "4 markets: 3 pre-open, 1 post-close; 1 not due for connections yet",
+   "validation": {
+    "check": "Every market has a phase",
+    "ok": true,
+    "detail": "4 markets, each with a phase: XLON pre_open, XETR pre_open, XNAS pre_open, XTKS post_close."
+   }
+  },
+  {
+   "n": 3,
+   "key": "load",
+   "name": "Load inputs",
+   "who": "code",
+   "status": "done",
+   "summary": "22 files, 105 rows, identifiers kept as text",
+   "validation": {
+    "check": "Columns and row counts match the dictionary",
+    "ok": true,
+    "detail": "22 files, 105 rows: every file has the columns the dictionary lists, and at least one row. Freshness is not checked."
+   }
+  },
+  {
+   "n": 4,
+   "key": "checks",
+   "name": "Run checks",
+   "who": "code",
+   "status": "done",
+   "summary": "18 checks ran in code",
+   "validation": {
+    "check": "Each check shows the rows it read",
+    "ok": true,
+    "detail": "82 items from 18 checks, and each cites the rows it read."
+   }
+  },
+  {
+   "n": 5,
+   "key": "classify",
+   "name": "Classify",
+   "who": "code",
+   "status": "done",
+   "summary": "82 items: 46 completed, 8 discrepancy, 13 missing evidence, 2 known explanation, 8 not yet due, 5 not applicable",
+   "validation": {
+    "check": "Every item has exactly one state, and none is skipped",
+    "ok": true,
+    "detail": "82 items, each in exactly one state, and each says which rule decided it."
+   }
+  },
+  {
+   "n": 6,
+   "key": "findings",
+   "name": "Findings",
+   "who": "code",
+   "status": "done",
+   "summary": "23 flags with file and line, 5 candidate threads -> runs/practice/evidence.md",
+   "validation": {
+    "check": "Every flag cites its file and line",
+    "ok": true,
+    "detail": "23 flags, each with a file and a line."
+   }
+  },
+  {
+   "n": 7,
+   "key": "chief",
+   "name": "The Chief",
+   "who": "agent",
+   "status": "idle",
+   "summary": "The evidence sheet is ready. Start the agent to look into it."
+  },
+  {
+   "n": 8,
+   "key": "investigate",
+   "name": "Investigate",
+   "who": "agent",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 9,
+   "key": "correlate",
+   "name": "Correlate",
+   "who": "agent",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 10,
+   "key": "cite",
+   "name": "Cite check",
+   "who": "code",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 11,
+   "key": "drafts",
+   "name": "Draft escalations",
+   "who": "agent",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 12,
+   "key": "approval",
+   "name": "Wait for approval",
+   "who": "person",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 13,
+   "key": "recheck",
+   "name": "Recheck",
+   "who": "code",
+   "status": "idle",
+   "summary": ""
+  }
+ ],
+ "canvas": {
+  "cardHead": "EU / US / APAC · 3 pre-open · 0 open",
+  "flow": "22 files → 23 flags → ? findings → 0 sent",
+  "totals": {
+   "files": 22,
+   "checks": 18,
+   "items": 82,
+   "open": 21,
+   "flags": 23,
+   "findings": 0,
+   "threads": 5,
+   "drafts": 0,
+   "approved": 0,
+   "sent": 0
+  }
+ },
+ "markets": [
+  {
+   "exchange": "XLON",
+   "mic": "XLON",
+   "region": "EU",
+   "phase": "pre_open",
+   "minutes_to_open": 15,
+   "open_utc": "2026-11-04T08:00:00Z",
+   "close_utc": "2026-11-04T16:30:00Z",
+   "captured_at_utc": "2026-11-04T07:45:00Z",
+   "connectivity_due": true,
+   "is_valid_day": true
+  },
+  {
+   "exchange": "XETR",
+   "mic": "XETR",
+   "region": "EU",
+   "phase": "pre_open",
+   "minutes_to_open": 15,
+   "open_utc": "2026-11-04T08:00:00Z",
+   "close_utc": "2026-11-04T16:30:00Z",
+   "captured_at_utc": "2026-11-04T07:45:00Z",
+   "connectivity_due": true,
+   "is_valid_day": true
+  },
+  {
+   "exchange": "XNAS",
+   "mic": "XNAS",
+   "region": "US",
+   "phase": "pre_open",
+   "minutes_to_open": 405,
+   "open_utc": "2026-11-04T14:30:00Z",
+   "close_utc": "2026-11-04T21:00:00Z",
+   "captured_at_utc": "2026-11-04T07:45:00Z",
+   "connectivity_due": false,
+   "is_valid_day": true
+  },
+  {
+   "exchange": "XTKS",
+   "mic": "XTKS",
+   "region": "APAC",
+   "phase": "post_close",
+   "minutes_to_open": -465,
+   "open_utc": "2026-11-04T00:00:00Z",
+   "close_utc": "2026-11-04T06:30:00Z",
+   "captured_at_utc": "2026-11-04T07:45:00Z",
+   "connectivity_due": true,
+   "is_valid_day": true
+  }
+ ],
+ "checks": [
+  {
+   "check_id": "0",
+   "name": "Trading hours and applicability",
+   "stream": "systems-connectivity",
+   "state": "missing_evidence",
+   "summary": "3 of 7 items need attention (3 missing_evidence). Earlier non-trading rows: XTKS 2026-11-03 (trading_hours.csv line 5).",
+   "files": [
+    "trading_hours.csv",
+    "premarket_sample_sources.csv"
+   ],
+   "counts": {
+    "completed": 4,
+    "missing_evidence": 3
+   },
+   "items": [
+    {
+     "item_id": "0:XLON",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "valid day, open 08:00Z, close 16:30Z, captured 07:45Z, pre_open, 15 min to open",
+     "expected": "open time before close time on a valid day",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "trading_hours.csv",
+       "line": 2,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XLON",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XLON",
+      "region": "EU"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XLON"
+      ],
+      "region": [
+       "EU"
+      ]
+     },
+     "expected_source": "engine run model: trading_hours.csv, premarket_sample_sources.csv",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "0:XETR",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "valid day, open 08:00Z, close 16:30Z, captured 07:45Z, pre_open, 15 min to open",
+     "expected": "open time before close time on a valid day",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "trading_hours.csv",
+       "line": 3,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XETR",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XETR",
+      "region": "EU"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XETR"
+      ],
+      "region": [
+       "EU"
+      ]
+     },
+     "expected_source": "engine run model: trading_hours.csv, premarket_sample_sources.csv",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "0:XNAS",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "valid day, open 14:30Z, close 21:00Z, captured 07:45Z, pre_open, 405 min to open",
+     "expected": "open time before close time on a valid day",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "trading_hours.csv",
+       "line": 4,
+       "fields": {
+        "Env": "PROD",
+        "Region": "US",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XNAS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T14:30:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T21:00:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XNAS",
+      "region": "US"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XNAS"
+      ],
+      "region": [
+       "US"
+      ]
+     },
+     "expected_source": "engine run model: trading_hours.csv, premarket_sample_sources.csv",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "0:XTKS",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "valid day, open 00:00Z, close 06:30Z, captured 07:45Z, post_close, opened 465 min before capture",
+     "expected": "open time before close time on a valid day",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "trading_hours.csv",
+       "line": 6,
+       "fields": {
+        "Env": "PROD",
+        "Region": "APAC",
+        "Timestamp": "2026-11-03T22:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XTKS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T00:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T06:30:00Z"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 5,
+       "fields": {
+        "Env": "PROD",
+        "Region": "APAC",
+        "Timestamp": "2026-11-02T22:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-03",
+        "Name": "XTKS",
+        "TradingHours.IsValidDay": "False",
+        "TradingHours.ContinuousOpenTimeUtc": "",
+        "TradingHours.ContinuousCloseTimeUtc": ""
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XTKS",
+      "region": "APAC"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XTKS"
+      ],
+      "region": [
+       "APAC"
+      ]
+     },
+     "expected_source": "engine run model: trading_hours.csv, premarket_sample_sources.csv",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "0:XHKG",
+     "state": "missing_evidence",
+     "rule": {
+      "name": "missing_evidence",
+      "inputs": {
+       "missing": [
+        "no session row for XHKG on 2026-11-04"
+       ],
+       "breaches": []
+      }
+     },
+     "observed": "no session row for XHKG on 2026-11-04, timing cannot be judged",
+     "expected": "a trading_hours row for every exchange the run uses",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "iota_engines.csv",
+       "line": 5,
+       "fields": {
+        "engine_id": "ENG-004",
+        "exchange_ids": "XTKS;XHKG"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XHKG",
+      "region": null
+     },
+     "notes": "Referenced by: iota_engines.csv line 5",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XHKG",
+       "XTKS"
+      ],
+      "region": [
+       "APAC"
+      ],
+      "engine": [
+       "ENG-004"
+      ]
+     },
+     "expected_source": "engine run model: trading_hours.csv, premarket_sample_sources.csv",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "0:XNYS",
+     "state": "missing_evidence",
+     "rule": {
+      "name": "missing_evidence",
+      "inputs": {
+       "missing": [
+        "no session row for XNYS on 2026-11-04"
+       ],
+       "breaches": []
+      }
+     },
+     "observed": "no session row for XNYS on 2026-11-04, timing cannot be judged",
+     "expected": "a trading_hours row for every exchange the run uses",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "iota_engines.csv",
+       "line": 4,
+       "fields": {
+        "engine_id": "ENG-003",
+        "exchange_ids": "XNAS;XNYS"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XNYS",
+      "region": null
+     },
+     "notes": "Referenced by: iota_engines.csv line 4",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XNAS",
+       "XNYS"
+      ],
+      "region": [
+       "US"
+      ],
+      "engine": [
+       "ENG-003"
+      ]
+     },
+     "expected_source": "engine run model: trading_hours.csv, premarket_sample_sources.csv",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "0:XPAR",
+     "state": "missing_evidence",
+     "rule": {
+      "name": "missing_evidence",
+      "inputs": {
+       "missing": [
+        "no session row for XPAR on 2026-11-04"
+       ],
+       "breaches": []
+      }
+     },
+     "observed": "no session row for XPAR on 2026-11-04, timing cannot be judged",
+     "expected": "a trading_hours row for every exchange the run uses",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "iota_engines.csv",
+       "line": 2,
+       "fields": {
+        "engine_id": "ENG-001",
+        "exchange_ids": "XLON;XETR;XPAR"
+       }
+      },
+      {
+       "file": "iota_engines.csv",
+       "line": 3,
+       "fields": {
+        "engine_id": "ENG-002",
+        "exchange_ids": "XLON;XETR;XPAR"
+       }
+      },
+      {
+       "file": "feed_health_check.csv",
+       "line": 6,
+       "fields": {
+        "venue": "XPAR"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XPAR",
+      "region": null
+     },
+     "notes": "Referenced by: iota_engines.csv line 2, iota_engines.csv line 3, feed_health_check.csv line 6",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XETR",
+       "XLON",
+       "XPAR"
+      ],
+      "region": [
+       "EU"
+      ],
+      "engine": [
+       "ENG-001",
+       "ENG-002"
+      ]
+     },
+     "expected_source": "engine run model: trading_hours.csv, premarket_sample_sources.csv",
+     "recheck_minutes": 15
+    }
+   ]
+  },
+  {
+   "check_id": "1",
+   "name": "Close prices",
+   "stream": "prices-positions",
+   "state": "missing_evidence",
+   "summary": "2 of 5 items need attention (1 known_explanation, 1 missing_evidence).",
+   "files": [
+    "close_price_check.csv"
+   ],
+   "counts": {
+    "completed": 3,
+    "known_explanation": 1,
+    "missing_evidence": 1
+   },
+   "items": [
+    {
+     "item_id": "1:VOD.L",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "qtg 72.14, bbg 72.14 (0.0 bps), reu 72.14 (0.0 bps), date 2026-11-03 (expected 2026-11-03)",
+     "expected": "QTG within 5 bps of Bloomberg and Reuters, dated the previous valid session",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "close_price_check.csv",
+       "line": 2,
+       "fields": {
+        "id": "VOD.L",
+        "date": "2026-11-03",
+        "qtg": "72.14",
+        "bbg": "72.14",
+        "reu": "72.14"
+       }
+      }
+     ],
+     "scope": {
+      "type": "security",
+      "value": "VOD.L",
+      "region": "EU"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XLON"
+      ],
+      "region": [
+       "EU"
+      ],
+      "stock": [
+       "00012345"
+      ]
+     },
+     "expected_source": "config/thresholds.json close_price.tolerance_bps (placeholder)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "1:BARC.L",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "qtg 301.55, bbg 301.55 (0.0 bps), reu 301.60 (1.7 bps), date 2026-11-03 (expected 2026-11-03)",
+     "expected": "QTG within 5 bps of Bloomberg and Reuters, dated the previous valid session",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "close_price_check.csv",
+       "line": 3,
+       "fields": {
+        "id": "BARC.L",
+        "date": "2026-11-03",
+        "qtg": "301.55",
+        "bbg": "301.55",
+        "reu": "301.60"
+       }
+      }
+     ],
+     "scope": {
+      "type": "security",
+      "value": "BARC.L",
+      "region": "EU"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XLON"
+      ],
+      "region": [
+       "EU"
+      ],
+      "stock": [
+       "00012346"
+      ]
+     },
+     "expected_source": "config/thresholds.json close_price.tolerance_bps (placeholder)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "1:SAP.DE",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "qtg 238.40, bbg 238.40 (0.0 bps), reu 238.40 (0.0 bps), date 2026-11-03 (expected 2026-11-03)",
+     "expected": "QTG within 5 bps of Bloomberg and Reuters, dated the previous valid session",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "close_price_check.csv",
+       "line": 4,
+       "fields": {
+        "id": "SAP.DE",
+        "date": "2026-11-03",
+        "qtg": "238.40",
+        "bbg": "238.40",
+        "reu": "238.40"
+       }
+      }
+     ],
+     "scope": {
+      "type": "security",
+      "value": "SAP.DE",
+      "region": "EU"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XETR"
+      ],
+      "region": [
+       "EU"
+      ],
+      "stock": [
+       "00023401"
+      ]
+     },
+     "expected_source": "config/thresholds.json close_price.tolerance_bps (placeholder)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "1:AAPL.OQ",
+     "state": "missing_evidence",
+     "rule": {
+      "name": "missing_evidence",
+      "inputs": {
+       "missing": [
+        "reu is missing (empty)"
+       ],
+       "breaches": []
+      }
+     },
+     "observed": "qtg 231.87, bbg 231.87 (0.0 bps), reu missing (empty), date 2026-11-03 (expected 2026-11-03)",
+     "expected": "QTG within 5 bps of Bloomberg and Reuters, dated the previous valid session",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "close_price_check.csv",
+       "line": 5,
+       "fields": {
+        "id": "AAPL.OQ",
+        "date": "2026-11-03",
+        "qtg": "231.87",
+        "bbg": "231.87",
+        "reu": ""
+       }
+      }
+     ],
+     "scope": {
+      "type": "security",
+      "value": "AAPL.OQ",
+      "region": "US"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XNAS"
+      ],
+      "region": [
+       "US"
+      ],
+      "stock": [
+       "00034567"
+      ]
+     },
+     "expected_source": "config/thresholds.json close_price.tolerance_bps (placeholder)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "1:7203.T",
+     "state": "known_explanation",
+     "rule": {
+      "name": "known_explanation",
+      "inputs": {
+       "explained_by": "2026-11-03 was not a valid day for XTKS",
+       "breaches": []
+      }
+     },
+     "observed": "qtg 2895.5, bbg 2895.5 (0.0 bps), reu 2895.0 (1.7 bps), date 2026-11-02 (expected 2026-11-02)",
+     "expected": "QTG within 5 bps of Bloomberg and Reuters, dated the previous valid session",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "close_price_check.csv",
+       "line": 6,
+       "fields": {
+        "id": "7203.T",
+        "date": "2026-11-02",
+        "qtg": "2895.5",
+        "bbg": "2895.5",
+        "reu": "2895.0"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 5,
+       "fields": {
+        "Env": "PROD",
+        "Region": "APAC",
+        "Timestamp": "2026-11-02T22:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-03",
+        "Name": "XTKS",
+        "TradingHours.IsValidDay": "False",
+        "TradingHours.ContinuousOpenTimeUtc": "",
+        "TradingHours.ContinuousCloseTimeUtc": ""
+       }
+      }
+     ],
+     "scope": {
+      "type": "security",
+      "value": "7203.T",
+      "region": "APAC"
+     },
+     "notes": "2026-11-03 was not a valid day for XTKS (trading_hours.csv line 5), so 2026-11-02 is the previous session.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XTKS"
+      ],
+      "region": [
+       "APAC"
+      ],
+      "stock": [
+       "00045678"
+      ]
+     },
+     "expected_source": "config/thresholds.json close_price.tolerance_bps (placeholder)",
+     "recheck_minutes": 15
+    }
+   ]
+  },
+  {
+   "check_id": "2",
+   "name": "Positions",
+   "stream": "prices-positions",
+   "state": "discrepancy",
+   "summary": "1 of 5 items need attention (1 discrepancy).",
+   "files": [
+    "position_extractor.csv",
+    "position_epsilon.csv",
+    "position_bookings.csv",
+    "manual_trades_check.csv"
+   ],
+   "counts": {
+    "completed": 4,
+    "discrepancy": 1
+   },
+   "items": [
+    {
+     "item_id": "2:VOD.L",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "bookings - epsilon = +0 shares, extractor - epsilon = +0 shares",
+     "expected": "bookings, epsilon and extractor positions match, or the difference has an identified explanation",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "position_extractor.csv",
+       "line": 2,
+       "fields": {
+        "dpfmId": "00012345",
+        "ric": "VOD.L",
+        "extractorPosition": "1250000",
+        "ExchangeCode": "XLON"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 2,
+       "fields": {
+        "dpfmId": "00012345",
+        "epsilonPosition": "1250000"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 2,
+       "fields": {
+        "ric": "VOD.L",
+        "USDprice": "0.9452",
+        "backOfficePosition": "1250000"
+       }
+      }
+     ],
+     "scope": {
+      "type": "security",
+      "value": "VOD.L",
+      "region": "EU"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XLON"
+      ],
+      "region": [
+       "EU"
+      ],
+      "stock": [
+       "00012345"
+      ]
+     },
+     "expected_source": "config/thresholds.json positions.break_tolerance_shares (placeholder)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "2:BARC.L",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "bookings - epsilon = +0 shares, extractor - epsilon = +0 shares",
+     "expected": "bookings, epsilon and extractor positions match, or the difference has an identified explanation",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "position_extractor.csv",
+       "line": 3,
+       "fields": {
+        "dpfmId": "00012346",
+        "ric": "BARC.L",
+        "extractorPosition": "-480000",
+        "ExchangeCode": "XLON"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 3,
+       "fields": {
+        "dpfmId": "00012346",
+        "epsilonPosition": "-480000"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 3,
+       "fields": {
+        "ric": "BARC.L",
+        "USDprice": "3.9503",
+        "backOfficePosition": "-480000"
+       }
+      }
+     ],
+     "scope": {
+      "type": "security",
+      "value": "BARC.L",
+      "region": "EU"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XLON"
+      ],
+      "region": [
+       "EU"
+      ],
+      "stock": [
+       "00012346"
+      ]
+     },
+     "expected_source": "config/thresholds.json positions.break_tolerance_shares (placeholder)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "2:SAP.DE",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "bookings - epsilon = +0 shares, extractor - epsilon = +0 shares",
+     "expected": "bookings, epsilon and extractor positions match, or the difference has an identified explanation",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "position_extractor.csv",
+       "line": 4,
+       "fields": {
+        "dpfmId": "00023401",
+        "ric": "SAP.DE",
+        "extractorPosition": "18500",
+        "ExchangeCode": "XETR"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 4,
+       "fields": {
+        "dpfmId": "00023401",
+        "epsilonPosition": "18500"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 4,
+       "fields": {
+        "ric": "SAP.DE",
+        "USDprice": "275.17",
+        "backOfficePosition": "18500"
+       }
+      }
+     ],
+     "scope": {
+      "type": "security",
+      "value": "SAP.DE",
+      "region": "EU"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XETR"
+      ],
+      "region": [
+       "EU"
+      ],
+      "stock": [
+       "00023401"
+      ]
+     },
+     "expected_source": "config/thresholds.json positions.break_tolerance_shares (placeholder)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "2:AAPL.OQ",
+     "state": "discrepancy",
+     "rule": {
+      "name": "discrepancy",
+      "inputs": {
+       "breaches": [
+        "bookings - epsilon is +1000 shares and extractor - epsilon is +1000 shares, and no manual trade accounts for it"
+       ]
+      }
+     },
+     "observed": "bookings - epsilon = +1000 shares, extractor - epsilon = +1000 shares, break notional USD 231,870",
+     "expected": "bookings, epsilon and extractor positions match, or the difference has an identified explanation",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "position_extractor.csv",
+       "line": 5,
+       "fields": {
+        "dpfmId": "00034567",
+        "ric": "AAPL.OQ",
+        "extractorPosition": "42000",
+        "ExchangeCode": "XNAS"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 5,
+       "fields": {
+        "dpfmId": "00034567",
+        "epsilonPosition": "41000"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 5,
+       "fields": {
+        "ric": "AAPL.OQ",
+        "USDprice": "231.87",
+        "backOfficePosition": "42000"
+       }
+      },
+      {
+       "file": "manual_trades_check.csv",
+       "line": 4,
+       "fields": {
+        "sid": "MT-0004514",
+        "dpfmId": "00034567",
+        "ric": "AAPL.OQ",
+        "q": "5000",
+        "side": "Buy",
+        "d": "2026-11-03",
+        "ca": "",
+        "book": "EQ-US-01",
+        "clr": "JPMS"
+       }
+      }
+     ],
+     "scope": {
+      "type": "security",
+      "value": "AAPL.OQ",
+      "region": "US"
+     },
+     "notes": "Manual trades: MT-0004514 Buy 5000 (no CA reference) does not match the break.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XNAS"
+      ],
+      "region": [
+       "US"
+      ],
+      "stock": [
+       "00034567"
+      ],
+      "broker": [
+       "J.P. Morgan"
+      ]
+     },
+     "expected_source": "config/thresholds.json positions.break_tolerance_shares (placeholder)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "2:7203.T",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "bookings - epsilon = +0 shares, extractor - epsilon = +0 shares",
+     "expected": "bookings, epsilon and extractor positions match, or the difference has an identified explanation",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "position_extractor.csv",
+       "line": 6,
+       "fields": {
+        "dpfmId": "00045678",
+        "ric": "7203.T",
+        "extractorPosition": "-63000",
+        "ExchangeCode": "XTKS"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 6,
+       "fields": {
+        "dpfmId": "00045678",
+        "epsilonPosition": "-63000"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 6,
+       "fields": {
+        "ric": "7203.T",
+        "USDprice": "19.05",
+        "backOfficePosition": "-63000"
+       }
+      }
+     ],
+     "scope": {
+      "type": "security",
+      "value": "7203.T",
+      "region": "APAC"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XTKS"
+      ],
+      "region": [
+       "APAC"
+      ],
+      "stock": [
+       "00045678"
+      ]
+     },
+     "expected_source": "config/thresholds.json positions.break_tolerance_shares (placeholder)",
+     "recheck_minutes": 15
+    }
+   ]
+  },
+  {
+   "check_id": "2b",
+   "name": "Suggested manual trades",
+   "stream": "prices-positions",
+   "state": "discrepancy",
+   "summary": "1 of 4 items need attention (1 discrepancy).",
+   "files": [
+    "position_extractor.csv",
+    "position_epsilon.csv",
+    "position_bookings.csv",
+    "manual_trades_check.csv"
+   ],
+   "counts": {
+    "completed": 3,
+    "discrepancy": 1
+   },
+   "items": [
+    {
+     "item_id": "2b:MT-0004512",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "VOD.L Buy 250000 (signed +250000), no CA reference",
+     "expected": "a manual trade with a corporate-action reference matches a position break; one without a reference does not sit on an unexplained break",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "manual_trades_check.csv",
+       "line": 2,
+       "fields": {
+        "sid": "MT-0004512",
+        "dpfmId": "00012345",
+        "ric": "VOD.L",
+        "q": "250000",
+        "side": "Buy",
+        "d": "2026-11-03",
+        "ca": "",
+        "book": "EQ-EU-01",
+        "clr": "GSCO"
+       }
+      },
+      {
+       "file": "position_extractor.csv",
+       "line": 2,
+       "fields": {
+        "dpfmId": "00012345",
+        "ric": "VOD.L",
+        "extractorPosition": "1250000",
+        "ExchangeCode": "XLON"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 2,
+       "fields": {
+        "dpfmId": "00012345",
+        "epsilonPosition": "1250000"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 2,
+       "fields": {
+        "ric": "VOD.L",
+        "USDprice": "0.9452",
+        "backOfficePosition": "1250000"
+       }
+      }
+     ],
+     "scope": {
+      "type": "trade",
+      "value": "MT-0004512",
+      "region": "EU"
+     },
+     "notes": "No CA reference; check 2:VOD.L is completed.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XLON"
+      ],
+      "region": [
+       "EU"
+      ],
+      "stock": [
+       "00012345"
+      ],
+      "broker": [
+       "Goldman Sachs"
+      ]
+     },
+     "expected_source": "SOP step 2",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "2b:MT-0004513",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "SAP.DE Sell 1200 (signed -1200), CA reference 0071",
+     "expected": "a manual trade with a corporate-action reference matches a position break; one without a reference does not sit on an unexplained break",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "manual_trades_check.csv",
+       "line": 3,
+       "fields": {
+        "sid": "MT-0004513",
+        "dpfmId": "00023401",
+        "ric": "SAP.DE",
+        "q": "1200",
+        "side": "Sell",
+        "d": "2026-11-03",
+        "ca": "0071",
+        "book": "EQ-EU-02",
+        "clr": "MSCO"
+       }
+      },
+      {
+       "file": "position_extractor.csv",
+       "line": 4,
+       "fields": {
+        "dpfmId": "00023401",
+        "ric": "SAP.DE",
+        "extractorPosition": "18500",
+        "ExchangeCode": "XETR"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 4,
+       "fields": {
+        "dpfmId": "00023401",
+        "epsilonPosition": "18500"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 4,
+       "fields": {
+        "ric": "SAP.DE",
+        "USDprice": "275.17",
+        "backOfficePosition": "18500"
+       }
+      }
+     ],
+     "scope": {
+      "type": "trade",
+      "value": "MT-0004513",
+      "region": "EU"
+     },
+     "notes": "CA reference 0071 present; it does not match a break (check 2:SAP.DE is completed).",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XETR"
+      ],
+      "region": [
+       "EU"
+      ],
+      "stock": [
+       "00023401"
+      ],
+      "broker": [
+       "Morgan Stanley"
+      ]
+     },
+     "expected_source": "SOP step 2",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "2b:MT-0004514",
+     "state": "discrepancy",
+     "rule": {
+      "name": "discrepancy",
+      "inputs": {
+       "breaches": [
+        "no corporate-action reference, and AAPL.OQ has an unexplained break of +1000 shares"
+       ]
+      }
+     },
+     "observed": "AAPL.OQ Buy 5000 (signed +5000), no CA reference",
+     "expected": "a manual trade with a corporate-action reference matches a position break; one without a reference does not sit on an unexplained break",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "manual_trades_check.csv",
+       "line": 4,
+       "fields": {
+        "sid": "MT-0004514",
+        "dpfmId": "00034567",
+        "ric": "AAPL.OQ",
+        "q": "5000",
+        "side": "Buy",
+        "d": "2026-11-03",
+        "ca": "",
+        "book": "EQ-US-01",
+        "clr": "JPMS"
+       }
+      },
+      {
+       "file": "position_extractor.csv",
+       "line": 5,
+       "fields": {
+        "dpfmId": "00034567",
+        "ric": "AAPL.OQ",
+        "extractorPosition": "42000",
+        "ExchangeCode": "XNAS"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 5,
+       "fields": {
+        "dpfmId": "00034567",
+        "epsilonPosition": "41000"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 5,
+       "fields": {
+        "ric": "AAPL.OQ",
+        "USDprice": "231.87",
+        "backOfficePosition": "42000"
+       }
+      }
+     ],
+     "scope": {
+      "type": "trade",
+      "value": "MT-0004514",
+      "region": "US"
+     },
+     "notes": "No CA reference, and AAPL.OQ has an unexplained break of +1000 shares (check 2:AAPL.OQ).",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XNAS"
+      ],
+      "region": [
+       "US"
+      ],
+      "stock": [
+       "00034567"
+      ],
+      "broker": [
+       "J.P. Morgan"
+      ]
+     },
+     "expected_source": "SOP step 2",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "2b:MT-0004515",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "7203.T Sell 3000 (signed -3000), CA reference 0128",
+     "expected": "a manual trade with a corporate-action reference matches a position break; one without a reference does not sit on an unexplained break",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "manual_trades_check.csv",
+       "line": 5,
+       "fields": {
+        "sid": "MT-0004515",
+        "dpfmId": "00045678",
+        "ric": "7203.T",
+        "q": "3000",
+        "side": "Sell",
+        "d": "2026-11-02",
+        "ca": "0128",
+        "book": "EQ-APAC-01",
+        "clr": "UBSS"
+       }
+      },
+      {
+       "file": "position_extractor.csv",
+       "line": 6,
+       "fields": {
+        "dpfmId": "00045678",
+        "ric": "7203.T",
+        "extractorPosition": "-63000",
+        "ExchangeCode": "XTKS"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 6,
+       "fields": {
+        "dpfmId": "00045678",
+        "epsilonPosition": "-63000"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 6,
+       "fields": {
+        "ric": "7203.T",
+        "USDprice": "19.05",
+        "backOfficePosition": "-63000"
+       }
+      }
+     ],
+     "scope": {
+      "type": "trade",
+      "value": "MT-0004515",
+      "region": "APAC"
+     },
+     "notes": "CA reference 0128 present; it does not match a break (check 2:7203.T is completed).",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XTKS"
+      ],
+      "region": [
+       "APAC"
+      ],
+      "stock": [
+       "00045678"
+      ],
+      "broker": [
+       "UBS"
+      ]
+     },
+     "expected_source": "SOP step 2",
+     "recheck_minutes": 15
+    }
+   ]
+  },
+  {
+   "check_id": "3",
+   "name": "Borrow",
+   "stream": "prices-positions",
+   "state": "missing_evidence",
+   "summary": "3 of 5 items need attention (3 missing_evidence).",
+   "files": [
+    "borrow_check.csv"
+   ],
+   "counts": {
+    "completed": 2,
+    "missing_evidence": 3
+   },
+   "items": [
+    {
+     "item_id": "3:Goldman Sachs",
+     "state": "missing_evidence",
+     "rule": {
+      "name": "missing_evidence",
+      "inputs": {
+       "missing": [
+        "no limit set"
+       ],
+       "breaches": [],
+       "ratio": 0.948,
+       "limit": null
+      }
+     },
+     "observed": "approved 118500000 of requested 125000000 (ratio 0.948)",
+     "expected": "approved borrow of at least the desk's limit of requested (no limit is set yet)",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "borrow_check.csv",
+       "line": 2,
+       "fields": {
+        "PrimeBrokerBankName": "Goldman Sachs",
+        "BorrowUtilisationStats.RequestedBorrowDollars": "125000000",
+        "BorrowUtilisationStats.ApprovedBorrowDollars": "118500000"
+       }
+      }
+     ],
+     "scope": {
+      "type": "broker",
+      "value": "Goldman Sachs",
+      "region": null
+     },
+     "notes": "No limit set, no verdict.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "broker": [
+       "Goldman Sachs"
+      ]
+     },
+     "expected_source": "config/thresholds.json borrow.min_approval_ratio (Not set yet)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "3:Morgan Stanley",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": "",
+       "ratio": 1,
+       "limit": null
+      }
+     },
+     "observed": "approved 98000000 of requested 98000000 (ratio 1.000)",
+     "expected": "approved borrow of at least the desk's limit of requested (no limit is set yet)",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "borrow_check.csv",
+       "line": 3,
+       "fields": {
+        "PrimeBrokerBankName": "Morgan Stanley",
+        "BorrowUtilisationStats.RequestedBorrowDollars": "98000000",
+        "BorrowUtilisationStats.ApprovedBorrowDollars": "98000000"
+       }
+      }
+     ],
+     "scope": {
+      "type": "broker",
+      "value": "Morgan Stanley",
+      "region": null
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "broker": [
+       "Morgan Stanley"
+      ]
+     },
+     "expected_source": "config/thresholds.json borrow.min_approval_ratio (Not set yet)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "3:J.P. Morgan",
+     "state": "missing_evidence",
+     "rule": {
+      "name": "missing_evidence",
+      "inputs": {
+       "missing": [
+        "no limit set"
+       ],
+       "breaches": [],
+       "ratio": 0.8,
+       "limit": null
+      }
+     },
+     "observed": "approved 61200000 of requested 76500000 (ratio 0.800)",
+     "expected": "approved borrow of at least the desk's limit of requested (no limit is set yet)",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "borrow_check.csv",
+       "line": 4,
+       "fields": {
+        "PrimeBrokerBankName": "J.P. Morgan",
+        "BorrowUtilisationStats.RequestedBorrowDollars": "76500000",
+        "BorrowUtilisationStats.ApprovedBorrowDollars": "61200000"
+       }
+      }
+     ],
+     "scope": {
+      "type": "broker",
+      "value": "J.P. Morgan",
+      "region": null
+     },
+     "notes": "No limit set, no verdict.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "broker": [
+       "J.P. Morgan"
+      ]
+     },
+     "expected_source": "config/thresholds.json borrow.min_approval_ratio (Not set yet)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "3:UBS",
+     "state": "missing_evidence",
+     "rule": {
+      "name": "missing_evidence",
+      "inputs": {
+       "missing": [
+        "approved is empty: no response"
+       ],
+       "breaches": []
+      }
+     },
+     "observed": "requested 42000000, approved is empty (no response)",
+     "expected": "approved borrow of at least the desk's limit of requested (no limit is set yet)",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "borrow_check.csv",
+       "line": 5,
+       "fields": {
+        "PrimeBrokerBankName": "UBS",
+        "BorrowUtilisationStats.RequestedBorrowDollars": "42000000",
+        "BorrowUtilisationStats.ApprovedBorrowDollars": ""
+       }
+      }
+     ],
+     "scope": {
+      "type": "broker",
+      "value": "UBS",
+      "region": null
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "broker": [
+       "UBS"
+      ]
+     },
+     "expected_source": "config/thresholds.json borrow.min_approval_ratio (Not set yet)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "3:Barclays",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": "",
+       "ratio": 1,
+       "limit": null
+      }
+     },
+     "observed": "approved 15000000 of requested 15000000 (ratio 1.000)",
+     "expected": "approved borrow of at least the desk's limit of requested (no limit is set yet)",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "borrow_check.csv",
+       "line": 6,
+       "fields": {
+        "PrimeBrokerBankName": "Barclays",
+        "BorrowUtilisationStats.RequestedBorrowDollars": "15000000",
+        "BorrowUtilisationStats.ApprovedBorrowDollars": "15000000"
+       }
+      }
+     ],
+     "scope": {
+      "type": "broker",
+      "value": "Barclays",
+      "region": null
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "broker": [
+       "Barclays"
+      ]
+     },
+     "expected_source": "config/thresholds.json borrow.min_approval_ratio (Not set yet)",
+     "recheck_minutes": 15
+    }
+   ]
+  },
+  {
+   "check_id": "4",
+   "name": "Order books",
+   "stream": "systems-connectivity",
+   "state": "not_applicable",
+   "summary": "0 of 5 items need attention (5 not_applicable).",
+   "files": [
+    "orderbook_check.csv"
+   ],
+   "counts": {
+    "not_applicable": 5
+   },
+   "items": [
+    {
+     "item_id": "4:EU_EQUITY:crossed_book",
+     "state": "not_applicable",
+     "rule": {
+      "name": "not_applicable",
+      "inputs": {
+       "applies": false
+      }
+     },
+     "observed": "0 flagged of 1842 assessed",
+     "expected": "no flagged products where the check is required",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "orderbook_check.csv",
+       "line": 2,
+       "fields": {
+        "umbrella": "EU_EQUITY",
+        "counter": "crossed_book",
+        "flagged_products": "0",
+        "assessed_products": "1842"
+       }
+      }
+     ],
+     "scope": {
+      "type": "umbrella",
+      "value": "EU_EQUITY",
+      "region": null
+     },
+     "notes": "Not required for EU_EQUITY today.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "region": [
+       "EU"
+      ]
+     },
+     "expected_source": "SOP step 4",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "4:EU_EQUITY:stale_quote",
+     "state": "not_applicable",
+     "rule": {
+      "name": "not_applicable",
+      "inputs": {
+       "applies": false
+      }
+     },
+     "observed": "3 flagged of 1842 assessed",
+     "expected": "no flagged products where the check is required",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "orderbook_check.csv",
+       "line": 3,
+       "fields": {
+        "umbrella": "EU_EQUITY",
+        "counter": "stale_quote",
+        "flagged_products": "3",
+        "assessed_products": "1842"
+       }
+      }
+     ],
+     "scope": {
+      "type": "umbrella",
+      "value": "EU_EQUITY",
+      "region": null
+     },
+     "notes": "Not required for EU_EQUITY today.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "region": [
+       "EU"
+      ]
+     },
+     "expected_source": "SOP step 4",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "4:US_EQUITY:crossed_book",
+     "state": "not_applicable",
+     "rule": {
+      "name": "not_applicable",
+      "inputs": {
+       "applies": false
+      }
+     },
+     "observed": "1 flagged of 3215 assessed",
+     "expected": "no flagged products where the check is required",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "orderbook_check.csv",
+       "line": 4,
+       "fields": {
+        "umbrella": "US_EQUITY",
+        "counter": "crossed_book",
+        "flagged_products": "1",
+        "assessed_products": "3215"
+       }
+      }
+     ],
+     "scope": {
+      "type": "umbrella",
+      "value": "US_EQUITY",
+      "region": null
+     },
+     "notes": "Not required for US_EQUITY today.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "region": [
+       "US"
+      ]
+     },
+     "expected_source": "SOP step 4",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "4:US_EQUITY:wide_spread",
+     "state": "not_applicable",
+     "rule": {
+      "name": "not_applicable",
+      "inputs": {
+       "applies": false
+      }
+     },
+     "observed": "12 flagged of 3215 assessed",
+     "expected": "no flagged products where the check is required",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "orderbook_check.csv",
+       "line": 5,
+       "fields": {
+        "umbrella": "US_EQUITY",
+        "counter": "wide_spread",
+        "flagged_products": "12",
+        "assessed_products": "3215"
+       }
+      }
+     ],
+     "scope": {
+      "type": "umbrella",
+      "value": "US_EQUITY",
+      "region": null
+     },
+     "notes": "Not required for US_EQUITY today.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "region": [
+       "US"
+      ]
+     },
+     "expected_source": "SOP step 4",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "4:APAC_EQUITY:stale_quote",
+     "state": "not_applicable",
+     "rule": {
+      "name": "not_applicable",
+      "inputs": {
+       "applies": false
+      }
+     },
+     "observed": "27 flagged of 968 assessed",
+     "expected": "no flagged products where the check is required",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "orderbook_check.csv",
+       "line": 6,
+       "fields": {
+        "umbrella": "APAC_EQUITY",
+        "counter": "stale_quote",
+        "flagged_products": "27",
+        "assessed_products": "968"
+       }
+      }
+     ],
+     "scope": {
+      "type": "umbrella",
+      "value": "APAC_EQUITY",
+      "region": null
+     },
+     "notes": "Not required for APAC_EQUITY today.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "region": [
+       "APAC"
+      ]
+     },
+     "expected_source": "SOP step 4",
+     "recheck_minutes": 15
+    }
+   ]
+  },
+  {
+   "check_id": "5",
+   "name": "Admiral alerts",
+   "stream": "systems-connectivity",
+   "state": "discrepancy",
+   "summary": "3 of 5 items need attention (1 discrepancy, 1 not_yet_due).",
+   "files": [
+    "alerts_check.csv"
+   ],
+   "counts": {
+    "completed": 3,
+    "discrepancy": 1,
+    "not_yet_due": 1
+   },
+   "items": [
+    {
+     "item_id": "5:XLON_MD_Primary",
+     "state": "discrepancy",
+     "rule": {
+      "name": "discrepancy",
+      "inputs": {
+       "breaches": [
+        "a Critical alert nobody has acknowledged"
+       ]
+      }
+     },
+     "observed": "Critical alert (Feed), not acknowledged, raised 2026-11-04T07:42:18Z",
+     "expected": "no red alert left unacknowledged (red levels: Critical, Error)",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "alerts_check.csv",
+       "line": 2,
+       "fields": {
+        "category": "Feed",
+        "level": "Critical",
+        "acknowledged": "False",
+        "alertObjectName": "XLON_MD_Primary",
+        "timestamp": "2026-11-04T07:42:18Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "alert",
+      "value": "XLON_MD_Primary",
+      "region": null
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XLON"
+      ],
+      "region": [
+       "EU"
+      ]
+     },
+     "expected_source": "config/thresholds.json alerts.red_levels (placeholder)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "5:PositionReconciler_EU",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "Warning alert (Position), acknowledged, raised 2026-11-04T06:15:03Z",
+     "expected": "no red alert left unacknowledged (red levels: Critical, Error)",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "alerts_check.csv",
+       "line": 3,
+       "fields": {
+        "category": "Position",
+        "level": "Warning",
+        "acknowledged": "True",
+        "alertObjectName": "PositionReconciler_EU",
+        "timestamp": "2026-11-04T06:15:03Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "alert",
+      "value": "PositionReconciler_EU",
+      "region": null
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {},
+     "expected_source": "config/thresholds.json alerts.red_levels (placeholder)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "5:ALPHA_REV_02",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "Warning alert (Alpha), not acknowledged, raised 2026-11-04T07:05:47Z",
+     "expected": "no red alert left unacknowledged (red levels: Critical, Error)",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": true,
+     "evidence": [
+      {
+       "file": "alerts_check.csv",
+       "line": 4,
+       "fields": {
+        "category": "Alpha",
+        "level": "Warning",
+        "acknowledged": "False",
+        "alertObjectName": "ALPHA_REV_02",
+        "timestamp": "2026-11-04T07:05:47Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "alert",
+      "value": "ALPHA_REV_02",
+      "region": null
+     },
+     "notes": "Not a red level, but nobody has acknowledged it.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "alpha": [
+       "ALPHA_REV_02"
+      ]
+     },
+     "expected_source": "config/thresholds.json alerts.red_levels (placeholder)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "5:RiskLimitService",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "Info alert (Risk), acknowledged, raised 2026-11-04T05:58:30Z",
+     "expected": "no red alert left unacknowledged (red levels: Critical, Error)",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "alerts_check.csv",
+       "line": 5,
+       "fields": {
+        "category": "Risk",
+        "level": "Info",
+        "acknowledged": "True",
+        "alertObjectName": "RiskLimitService",
+        "timestamp": "2026-11-04T05:58:30Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "alert",
+      "value": "RiskLimitService",
+      "region": null
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {},
+     "expected_source": "config/thresholds.json alerts.red_levels (placeholder)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "5:ENG-003",
+     "state": "not_yet_due",
+     "rule": {
+      "name": "not_yet_due",
+      "inputs": {
+       "due": false,
+       "waits_for": "XNAS",
+       "due_from": "13:30Z"
+      }
+     },
+     "observed": "Critical alert (Engine), not acknowledged, raised 2026-11-04T07:28:11Z",
+     "expected": "no red alert left unacknowledged (red levels: Critical, Error)",
+     "owner": "ATI",
+     "route_hint": "market_access",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "alerts_check.csv",
+       "line": 6,
+       "fields": {
+        "category": "Engine",
+        "level": "Critical",
+        "acknowledged": "False",
+        "alertObjectName": "ENG-003",
+        "timestamp": "2026-11-04T07:28:11Z"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 4,
+       "fields": {
+        "Env": "PROD",
+        "Region": "US",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XNAS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T14:30:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T21:00:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "alert",
+      "value": "ENG-003",
+      "region": null
+     },
+     "notes": "Open incident on ENG-003: its owner is told now. Not due yet: XNAS opens at 14:30Z and its connections are due from 13:30Z. Check again before it opens.",
+     "blocking": null,
+     "incident": true,
+     "ids": {
+      "market": [
+       "XNAS",
+       "XNYS"
+      ],
+      "region": [
+       "US"
+      ],
+      "engine": [
+       "ENG-003"
+      ]
+     },
+     "expected_source": "config/thresholds.json alerts.red_levels (placeholder)",
+     "recheck_minutes": 15
+    }
+   ]
+  },
+  {
+   "check_id": "6",
+   "name": "Risk settings",
+   "stream": "risk-changes",
+   "state": "completed",
+   "summary": "0 of 4 items need attention.",
+   "files": [
+    "risk_settings_check.csv"
+   ],
+   "counts": {
+    "completed": 4
+   },
+   "items": [
+    {
+     "item_id": "6:CHG-20261104-0001",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "MaxGrossNotional = 15000000 for VOD.L (00012345), requested by jsmith, approved by akhan, rejected False",
+     "expected": "approved by a different user and not rejected",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "risk_settings_check.csv",
+       "line": 2,
+       "fields": {
+        "changeId": "CHG-20261104-0001",
+        "universeId": "U-EU-EQ",
+        "fieldId": "F-MAXGROSS",
+        "objectId": "00012345",
+        "objectName": "VOD.L",
+        "settingDate": "2026-11-04",
+        "value": "15000000",
+        "requestTime": "2026-11-03T16:42:10Z",
+        "jiraTicket": "RISK-1042",
+        "requestingUser": "jsmith",
+        "approvingUser": "akhan",
+        "operation": "Update",
+        "rejected": "False",
+        "approvalTime": "2026-11-03T17:05:33Z",
+        "universe": "EU Equity",
+        "regionCode": "EU",
+        "field": "MaxGrossNotional",
+        "sd": "2026-11-04"
+       }
+      }
+     ],
+     "scope": {
+      "type": "change",
+      "value": "CHG-20261104-0001",
+      "region": "EU"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XLON"
+      ],
+      "region": [
+       "EU"
+      ],
+      "stock": [
+       "00012345"
+      ],
+      "instruction": [
+       "RISK-1042"
+      ],
+      "change": [
+       "CHG-20261104-0001"
+      ]
+     },
+     "expected_source": "SOP step 6",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "6:CHG-20261028-0117",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "MaxGrossNotional = 8000000 for SAP.DE (00023401), requested by rpatel, approved by akhan, rejected False",
+     "expected": "approved by a different user and not rejected",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "risk_settings_check.csv",
+       "line": 3,
+       "fields": {
+        "changeId": "CHG-20261028-0117",
+        "universeId": "U-EU-EQ",
+        "fieldId": "F-MAXGROSS",
+        "objectId": "00023401",
+        "objectName": "SAP.DE",
+        "settingDate": "2026-10-29",
+        "value": "8000000",
+        "requestTime": "2026-10-28T15:20:44Z",
+        "jiraTicket": "RISK-1019",
+        "requestingUser": "rpatel",
+        "approvingUser": "akhan",
+        "operation": "Update",
+        "rejected": "False",
+        "approvalTime": "2026-10-28T15:48:02Z",
+        "universe": "EU Equity",
+        "regionCode": "EU",
+        "field": "MaxGrossNotional",
+        "sd": "2026-10-29"
+       }
+      }
+     ],
+     "scope": {
+      "type": "change",
+      "value": "CHG-20261028-0117",
+      "region": "EU"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XETR"
+      ],
+      "region": [
+       "EU"
+      ],
+      "stock": [
+       "00023401"
+      ],
+      "instruction": [
+       "RISK-1019"
+      ],
+      "change": [
+       "CHG-20261028-0117"
+      ]
+     },
+     "expected_source": "SOP step 6",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "6:CHG-20261030-0122",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "AllowedVenues = XLON;BATE for BARC.L (00012346), requested by jsmith, approved by dchen, rejected False",
+     "expected": "approved by a different user and not rejected",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "risk_settings_check.csv",
+       "line": 4,
+       "fields": {
+        "changeId": "CHG-20261030-0122",
+        "universeId": "U-EU-EQ",
+        "fieldId": "F-ALLOWEDVENUES",
+        "objectId": "00012346",
+        "objectName": "BARC.L",
+        "settingDate": "2026-10-31",
+        "value": "XLON;BATE",
+        "requestTime": "2026-10-30T11:03:19Z",
+        "jiraTicket": "RISK-1027",
+        "requestingUser": "jsmith",
+        "approvingUser": "dchen",
+        "operation": "Insert",
+        "rejected": "False",
+        "approvalTime": "2026-10-30T12:15:40Z",
+        "universe": "EU Equity",
+        "regionCode": "EU",
+        "field": "AllowedVenues",
+        "sd": "2026-10-31"
+       }
+      }
+     ],
+     "scope": {
+      "type": "change",
+      "value": "CHG-20261030-0122",
+      "region": "EU"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XLON"
+      ],
+      "region": [
+       "EU"
+      ],
+      "stock": [
+       "00012346"
+      ],
+      "instruction": [
+       "RISK-1027"
+      ],
+      "change": [
+       "CHG-20261030-0122"
+      ]
+     },
+     "expected_source": "SOP step 6",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "6:CHG-20261101-0130",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "MaxParticipationRate = 0.10 for 7203.T (00045678), requested by tnakamura, approved by kyamada, rejected False",
+     "expected": "approved by a different user and not rejected",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "risk_settings_check.csv",
+       "line": 5,
+       "fields": {
+        "changeId": "CHG-20261101-0130",
+        "universeId": "U-APAC-EQ",
+        "fieldId": "F-MAXPART",
+        "objectId": "00045678",
+        "objectName": "7203.T",
+        "settingDate": "2026-11-02",
+        "value": "0.10",
+        "requestTime": "2026-11-01T22:40:00Z",
+        "jiraTicket": "RISK-1035",
+        "requestingUser": "tnakamura",
+        "approvingUser": "kyamada",
+        "operation": "Update",
+        "rejected": "False",
+        "approvalTime": "2026-11-01T23:10:27Z",
+        "universe": "APAC Equity",
+        "regionCode": "APAC",
+        "field": "MaxParticipationRate",
+        "sd": "2026-11-02"
+       }
+      }
+     ],
+     "scope": {
+      "type": "change",
+      "value": "CHG-20261101-0130",
+      "region": "APAC"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XTKS"
+      ],
+      "region": [
+       "APAC"
+      ],
+      "stock": [
+       "00045678"
+      ],
+      "instruction": [
+       "RISK-1035"
+      ],
+      "change": [
+       "CHG-20261101-0130"
+      ]
+     },
+     "expected_source": "SOP step 6",
+     "recheck_minutes": 15
+    }
+   ]
+  },
+  {
+   "check_id": "6b",
+   "name": "Risk instructions",
+   "stream": "risk-changes",
+   "state": "discrepancy",
+   "summary": "3 of 3 items need attention (1 discrepancy, 1 known_explanation).",
+   "files": [
+    "risk_instructions.csv",
+    "risk_instruction_changes.csv",
+    "risk_settings_check.csv"
+   ],
+   "counts": {
+    "completed": 1,
+    "discrepancy": 1,
+    "known_explanation": 1
+   },
+   "items": [
+    {
+     "item_id": "6b:RI-000781",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "instruction RI-000781 (Closed, ticket RISK-1042): \"Increase max gross notional to 15,000,000 USD for VOD.L\" | entered: MaxGrossNotional = 15000000 for VOD.L (00012345), change CHG-20261104-0001 approved by akhan",
+     "expected": "each instruction effective today has an approved change that was entered, and each entered change has an instruction",
+     "owner": "Execution desk",
+     "route_hint": "risk_instruction",
+     "needs_agent_review": true,
+     "evidence": [
+      {
+       "file": "risk_instructions.csv",
+       "line": 2,
+       "fields": {
+        "iid": "RI-000781",
+        "started": "2026-11-03T16:30:00Z",
+        "state": "Closed",
+        "ended": "2026-11-03T17:06:00Z",
+        "typ": "LimitChange",
+        "subject": "Raise VOD.L gross limit",
+        "details": "Increase max gross notional to 15,000,000 USD for VOD.L",
+        "effective": "2026-11-04T00:00:00Z",
+        "ref": "00451",
+        "action": "Update",
+        "shifts": "1",
+        "initiator": "jsmith",
+        "pm": "rpatel",
+        "actionee": "akhan",
+        "url": "https://jira.example.com/browse/RISK-1042",
+        "eff_d": "2026-11-04"
+       }
+      },
+      {
+       "file": "risk_instruction_changes.csv",
+       "line": 2,
+       "fields": {
+        "changeId": "CHG-20261104-0001",
+        "universeId": "U-EU-EQ",
+        "fieldId": "F-MAXGROSS",
+        "objectId": "00012345",
+        "objectName": "VOD.L",
+        "settingDate": "2026-11-04",
+        "value": "15000000",
+        "requestTime": "2026-11-03T16:42:10Z",
+        "jiraTicket": "RISK-1042",
+        "requestingUser": "jsmith",
+        "approvingUser": "akhan",
+        "operation": "Update",
+        "rejected": "False",
+        "approvalTime": "2026-11-03T17:05:33Z",
+        "universe": "EU Equity",
+        "regionCode": "EU",
+        "field": "MaxGrossNotional",
+        "sd": "2026-11-04"
+       }
+      },
+      {
+       "file": "risk_settings_check.csv",
+       "line": 2,
+       "fields": {
+        "changeId": "CHG-20261104-0001",
+        "universeId": "U-EU-EQ",
+        "fieldId": "F-MAXGROSS",
+        "objectId": "00012345",
+        "objectName": "VOD.L",
+        "settingDate": "2026-11-04",
+        "value": "15000000",
+        "requestTime": "2026-11-03T16:42:10Z",
+        "jiraTicket": "RISK-1042",
+        "requestingUser": "jsmith",
+        "approvingUser": "akhan",
+        "operation": "Update",
+        "rejected": "False",
+        "approvalTime": "2026-11-03T17:05:33Z",
+        "universe": "EU Equity",
+        "regionCode": "EU",
+        "field": "MaxGrossNotional",
+        "sd": "2026-11-04"
+       }
+      }
+     ],
+     "scope": {
+      "type": "instruction",
+      "value": "RI-000781",
+      "region": "EU"
+     },
+     "notes": "Engine does not read the instruction text. Compare it with the entered value: a ticket match does not prove correctness.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XLON"
+      ],
+      "region": [
+       "EU"
+      ],
+      "stock": [
+       "00012345"
+      ],
+      "instruction": [
+       "RISK-1042"
+      ],
+      "change": [
+       "CHG-20261104-0001"
+      ]
+     },
+     "expected_source": "SOP step 6",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "6b:RI-000782",
+     "state": "discrepancy",
+     "rule": {
+      "name": "discrepancy",
+      "inputs": {
+       "breaches": [
+        "CHG-20261104-0002 is not approved (no approving user)",
+        "CHG-20261104-0002 is not in risk_settings_check (not entered)"
+       ]
+      }
+     },
+     "observed": "instruction RI-000782 (Open, ticket RISK-1043): \"Add AAPL.OQ to restricted list pending compliance review\"; CHG-20261104-0002 is not approved (no approving user); CHG-20261104-0002 is not in risk_settings_check (not entered)",
+     "expected": "each instruction effective today has an approved change that was entered, and each entered change has an instruction",
+     "owner": "Execution desk",
+     "route_hint": "risk_instruction",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "risk_instructions.csv",
+       "line": 3,
+       "fields": {
+        "iid": "RI-000782",
+        "started": "2026-11-03T20:05:00Z",
+        "state": "Open",
+        "ended": "",
+        "typ": "Restriction",
+        "subject": "Restrict AAPL.OQ",
+        "details": "Add AAPL.OQ to restricted list pending compliance review",
+        "effective": "2026-11-04T00:00:00Z",
+        "ref": "00452",
+        "action": "Insert",
+        "shifts": "0",
+        "initiator": "mlee",
+        "pm": "dchen",
+        "actionee": "",
+        "url": "https://jira.example.com/browse/RISK-1043",
+        "eff_d": "2026-11-04"
+       }
+      },
+      {
+       "file": "risk_instruction_changes.csv",
+       "line": 3,
+       "fields": {
+        "changeId": "CHG-20261104-0002",
+        "universeId": "U-US-EQ",
+        "fieldId": "F-RESTRICT",
+        "objectId": "00034567",
+        "objectName": "AAPL.OQ",
+        "settingDate": "2026-11-04",
+        "value": "True",
+        "requestTime": "2026-11-03T20:11:48Z",
+        "jiraTicket": "RISK-1043",
+        "requestingUser": "mlee",
+        "approvingUser": "",
+        "operation": "Insert",
+        "rejected": "False",
+        "approvalTime": "",
+        "universe": "US Equity",
+        "regionCode": "US",
+        "field": "IsRestricted",
+        "sd": "2026-11-04"
+       }
+      }
+     ],
+     "scope": {
+      "type": "instruction",
+      "value": "RI-000782",
+      "region": "US"
+     },
+     "notes": "Instruction effective today is not approved/entered.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XNAS"
+      ],
+      "region": [
+       "US"
+      ],
+      "stock": [
+       "00034567"
+      ],
+      "instruction": [
+       "RISK-1043"
+      ],
+      "change": [
+       "CHG-20261104-0002"
+      ]
+     },
+     "expected_source": "SOP step 6",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "6b:RI-000783",
+     "state": "known_explanation",
+     "rule": {
+      "name": "known_explanation",
+      "inputs": {
+       "explained_by": "the instruction was rejected and its linked changes were rejected too",
+       "breaches": []
+      }
+     },
+     "observed": "instruction RI-000783 (Rejected, ticket RISK-1044): \"Reduce max participation rate to 8%; rejected, conflicts with APAC policy\"; linked change(s) rejected: CHG-20261104-0003",
+     "expected": "each instruction effective today has an approved change that was entered, and each entered change has an instruction",
+     "owner": "Execution desk",
+     "route_hint": "risk_instruction",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "risk_instructions.csv",
+       "line": 4,
+       "fields": {
+        "iid": "RI-000783",
+        "started": "2026-11-03T22:55:00Z",
+        "state": "Rejected",
+        "ended": "2026-11-03T23:30:00Z",
+        "typ": "LimitChange",
+        "subject": "Lower 7203.T participation",
+        "details": "Reduce max participation rate to 8%; rejected, conflicts with APAC policy",
+        "effective": "2026-11-04T00:00:00Z",
+        "ref": "00453",
+        "action": "Update",
+        "shifts": "2",
+        "initiator": "tnakamura",
+        "pm": "kyamada",
+        "actionee": "akhan",
+        "url": "https://jira.example.com/browse/RISK-1044",
+        "eff_d": "2026-11-04"
+       }
+      },
+      {
+       "file": "risk_instruction_changes.csv",
+       "line": 4,
+       "fields": {
+        "changeId": "CHG-20261104-0003",
+        "universeId": "U-APAC-EQ",
+        "fieldId": "F-MAXPART",
+        "objectId": "00045678",
+        "objectName": "7203.T",
+        "settingDate": "2026-11-04",
+        "value": "0.08",
+        "requestTime": "2026-11-03T23:02:15Z",
+        "jiraTicket": "RISK-1044",
+        "requestingUser": "tnakamura",
+        "approvingUser": "akhan",
+        "operation": "Update",
+        "rejected": "True",
+        "approvalTime": "2026-11-03T23:30:00Z",
+        "universe": "APAC Equity",
+        "regionCode": "APAC",
+        "field": "MaxParticipationRate",
+        "sd": "2026-11-04"
+       }
+      },
+      {
+       "file": "risk_settings_check.csv",
+       "line": 5,
+       "fields": {
+        "changeId": "CHG-20261101-0130",
+        "universeId": "U-APAC-EQ",
+        "fieldId": "F-MAXPART",
+        "objectId": "00045678",
+        "objectName": "7203.T",
+        "settingDate": "2026-11-02",
+        "value": "0.10",
+        "requestTime": "2026-11-01T22:40:00Z",
+        "jiraTicket": "RISK-1035",
+        "requestingUser": "tnakamura",
+        "approvingUser": "kyamada",
+        "operation": "Update",
+        "rejected": "False",
+        "approvalTime": "2026-11-01T23:10:27Z",
+        "universe": "APAC Equity",
+        "regionCode": "APAC",
+        "field": "MaxParticipationRate",
+        "sd": "2026-11-02"
+       }
+      }
+     ],
+     "scope": {
+      "type": "instruction",
+      "value": "RI-000783",
+      "region": "APAC"
+     },
+     "notes": "Instruction was rejected, so no change should be live. Current live value: MaxParticipationRate = 0.10 for 7203.T, from CHG-20261101-0130.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XTKS"
+      ],
+      "region": [
+       "APAC"
+      ],
+      "stock": [
+       "00045678"
+      ],
+      "instruction": [
+       "RISK-1035",
+       "RISK-1044"
+      ],
+      "change": [
+       "CHG-20261101-0130",
+       "CHG-20261104-0003"
+      ]
+     },
+     "expected_source": "SOP step 6",
+     "recheck_minutes": 15
+    }
+   ]
+  },
+  {
+   "check_id": "7",
+   "name": "Tyburn health",
+   "stream": "systems-connectivity",
+   "state": "completed",
+   "summary": "0 of 4 items need attention.",
+   "files": [
+    "tyburn_check.csv"
+   ],
+   "counts": {
+    "completed": 4
+   },
+   "items": [
+    {
+     "item_id": "7:XLON",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": "",
+       "age_seconds": 0,
+       "limit_seconds": 600
+      }
+     },
+     "observed": "tick age 0 s at capture 07:30Z (limit 600 s)",
+     "expected": "latest tick no older than 600 seconds at capture",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "tyburn_check.csv",
+       "line": 2,
+       "fields": {
+        "venue": "XLON",
+        "silo": "EQ-EU-1",
+        "site": "LD4",
+        "ticks": "639293742000000000",
+        "captured_at_utc": "2026-11-04T07:30:00Z"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 2,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XLON",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XLON",
+      "region": "EU"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XLON"
+      ],
+      "region": [
+       "EU"
+      ]
+     },
+     "expected_source": "config/thresholds.json tyburn.max_age_seconds (from the check implementation in premarket.ipynb, not from the SOP)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "7:XETR",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": "",
+       "age_seconds": 0,
+       "limit_seconds": 600
+      }
+     },
+     "observed": "tick age 0 s at capture 07:30Z (limit 600 s)",
+     "expected": "latest tick no older than 600 seconds at capture",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "tyburn_check.csv",
+       "line": 3,
+       "fields": {
+        "venue": "XETR",
+        "silo": "EQ-EU-1",
+        "site": "FR2",
+        "ticks": "639293742050000000",
+        "captured_at_utc": "2026-11-04T07:30:05Z"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 3,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XETR",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XETR",
+      "region": "EU"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XETR"
+      ],
+      "region": [
+       "EU"
+      ]
+     },
+     "expected_source": "config/thresholds.json tyburn.max_age_seconds (from the check implementation in premarket.ipynb, not from the SOP)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "7:XNAS",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": "",
+       "age_seconds": 0,
+       "limit_seconds": 600
+      }
+     },
+     "observed": "tick age 0 s at capture 14:30Z (limit 600 s)",
+     "expected": "latest tick no older than 600 seconds at capture",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "tyburn_check.csv",
+       "line": 4,
+       "fields": {
+        "venue": "XNAS",
+        "silo": "EQ-US-1",
+        "site": "NY4",
+        "ticks": "639293994000000000",
+        "captured_at_utc": "2026-11-04T14:30:00Z"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 4,
+       "fields": {
+        "Env": "PROD",
+        "Region": "US",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XNAS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T14:30:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T21:00:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XNAS",
+      "region": "US"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XNAS"
+      ],
+      "region": [
+       "US"
+      ]
+     },
+     "expected_source": "config/thresholds.json tyburn.max_age_seconds (from the check implementation in premarket.ipynb, not from the SOP)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "7:XTKS",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": "",
+       "age_seconds": 0,
+       "limit_seconds": 600
+      }
+     },
+     "observed": "tick age 0 s at capture 00:05Z (limit 600 s)",
+     "expected": "latest tick no older than 600 seconds at capture",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "tyburn_check.csv",
+       "line": 5,
+       "fields": {
+        "venue": "XTKS",
+        "silo": "EQ-APAC-1",
+        "site": "TY3",
+        "ticks": "639293475000000000",
+        "captured_at_utc": "2026-11-04T00:05:00Z"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 6,
+       "fields": {
+        "Env": "PROD",
+        "Region": "APAC",
+        "Timestamp": "2026-11-03T22:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XTKS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T00:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T06:30:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XTKS",
+      "region": "APAC"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XTKS"
+      ],
+      "region": [
+       "APAC"
+      ]
+     },
+     "expected_source": "config/thresholds.json tyburn.max_age_seconds (from the check implementation in premarket.ipynb, not from the SOP)",
+     "recheck_minutes": 15
+    }
+   ]
+  },
+  {
+   "check_id": "8",
+   "name": "Tyburn signals and features",
+   "stream": "risk-changes",
+   "state": "completed",
+   "summary": "4 of 4 items need attention.",
+   "files": [
+    "tfs_check.csv"
+   ],
+   "counts": {
+    "completed": 4
+   },
+   "items": [
+    {
+     "item_id": "8:XLON:OpeningAuctionParticipation",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "OpeningAuctionParticipation Enabled landed 07:41Z, 1118 s before session start 08:00Z",
+     "expected": "change lands before the session start",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": true,
+     "evidence": [
+      {
+       "file": "tfs_check.csv",
+       "line": 2,
+       "fields": {
+        "tradingFeatureName": "OpeningAuctionParticipation",
+        "changeType": "Enabled",
+        "dateTimeStampUtc": "2026-11-04T07:41:22Z",
+        "market": "XLON",
+        "session_start_utc": "2026-11-04T08:00:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XLON",
+      "region": "EU"
+     },
+     "notes": "Compare with context/releases.md.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XLON"
+      ],
+      "region": [
+       "EU"
+      ]
+     },
+     "expected_source": "SOP step 8",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "8:XETR:SmartOrderRouting",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "SmartOrderRouting Modified landed 07:12Z, 2875 s before session start 08:00Z",
+     "expected": "change lands before the session start",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": true,
+     "evidence": [
+      {
+       "file": "tfs_check.csv",
+       "line": 3,
+       "fields": {
+        "tradingFeatureName": "SmartOrderRouting",
+        "changeType": "Modified",
+        "dateTimeStampUtc": "2026-11-04T07:12:05Z",
+        "market": "XETR",
+        "session_start_utc": "2026-11-04T08:00:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XETR",
+      "region": "EU"
+     },
+     "notes": "Compare with context/releases.md.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XETR"
+      ],
+      "region": [
+       "EU"
+      ]
+     },
+     "expected_source": "SOP step 8",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "8:XNAS:DarkPoolAccess",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "DarkPoolAccess Disabled landed 13:58Z, 1880 s before session start 14:30Z",
+     "expected": "change lands before the session start",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": true,
+     "evidence": [
+      {
+       "file": "tfs_check.csv",
+       "line": 4,
+       "fields": {
+        "tradingFeatureName": "DarkPoolAccess",
+        "changeType": "Disabled",
+        "dateTimeStampUtc": "2026-11-04T13:58:40Z",
+        "market": "XNAS",
+        "session_start_utc": "2026-11-04T14:30:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XNAS",
+      "region": "US"
+     },
+     "notes": "Compare with context/releases.md.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XNAS"
+      ],
+      "region": [
+       "US"
+      ]
+     },
+     "expected_source": "SOP step 8",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "8:XTKS:ClosingAuctionParticipation",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "ClosingAuctionParticipation Enabled landed 23:47Z, 770 s before session start 00:00Z",
+     "expected": "change lands before the session start",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": true,
+     "evidence": [
+      {
+       "file": "tfs_check.csv",
+       "line": 5,
+       "fields": {
+        "tradingFeatureName": "ClosingAuctionParticipation",
+        "changeType": "Enabled",
+        "dateTimeStampUtc": "2026-11-03T23:47:10Z",
+        "market": "XTKS",
+        "session_start_utc": "2026-11-04T00:00:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XTKS",
+      "region": "APAC"
+     },
+     "notes": "Compare with context/releases.md.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XTKS"
+      ],
+      "region": [
+       "APAC"
+      ]
+     },
+     "expected_source": "SOP step 8",
+     "recheck_minutes": 15
+    }
+   ]
+  },
+  {
+   "check_id": "9",
+   "name": "Alpha strength",
+   "stream": "forecasts-alphas",
+   "state": "discrepancy",
+   "summary": "3 of 7 items need attention (1 discrepancy, 2 missing_evidence).",
+   "files": [
+    "alpha_strength_current.csv",
+    "alpha_strength_previous.csv"
+   ],
+   "counts": {
+    "completed": 4,
+    "discrepancy": 1,
+    "missing_evidence": 2
+   },
+   "items": [
+    {
+     "item_id": "9:ALPHA_MOM_01:EU",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": "",
+       "change": 0.03,
+       "limit": 0.1
+      }
+     },
+     "observed": "current 0.82, previous 0.79, change 0.03",
+     "expected": "strength moves by at most 0.1 since the previous run",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 2,
+       "fields": {
+        "alpha": "ALPHA_MOM_01",
+        "region": "EU",
+        "session": "Continuous",
+        "strength": "0.82"
+       }
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 2,
+       "fields": {
+        "alpha": "ALPHA_MOM_01",
+        "region": "EU",
+        "session": "Continuous",
+        "strength": "0.79"
+       }
+      }
+     ],
+     "scope": {
+      "type": "alpha",
+      "value": "ALPHA_MOM_01",
+      "region": "EU"
+     },
+     "notes": "Non-blocking for trading (SOP step 9).",
+     "blocking": false,
+     "incident": false,
+     "ids": {
+      "region": [
+       "EU"
+      ],
+      "alpha": [
+       "ALPHA_MOM_01"
+      ]
+     },
+     "expected_source": "config/thresholds.json alpha_strength.max_abs_change (placeholder)",
+     "recheck_minutes": 30
+    },
+    {
+     "item_id": "9:ALPHA_MOM_01:US",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": "",
+       "change": 0.01,
+       "limit": 0.1
+      }
+     },
+     "observed": "current 0.76, previous 0.77, change 0.01",
+     "expected": "strength moves by at most 0.1 since the previous run",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 3,
+       "fields": {
+        "alpha": "ALPHA_MOM_01",
+        "region": "US",
+        "session": "Continuous",
+        "strength": "0.76"
+       }
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 3,
+       "fields": {
+        "alpha": "ALPHA_MOM_01",
+        "region": "US",
+        "session": "Continuous",
+        "strength": "0.77"
+       }
+      }
+     ],
+     "scope": {
+      "type": "alpha",
+      "value": "ALPHA_MOM_01",
+      "region": "US"
+     },
+     "notes": "Non-blocking for trading (SOP step 9).",
+     "blocking": false,
+     "incident": false,
+     "ids": {
+      "region": [
+       "US"
+      ],
+      "alpha": [
+       "ALPHA_MOM_01"
+      ]
+     },
+     "expected_source": "config/thresholds.json alpha_strength.max_abs_change (placeholder)",
+     "recheck_minutes": 30
+    },
+    {
+     "item_id": "9:ALPHA_REV_02:EU",
+     "state": "discrepancy",
+     "rule": {
+      "name": "discrepancy",
+      "inputs": {
+       "breaches": [
+        "strength moved by 0.27, more than 0.1"
+       ],
+       "change": 0.27,
+       "limit": 0.1
+      }
+     },
+     "observed": "current 0.31, previous 0.58, change 0.27",
+     "expected": "strength moves by at most 0.1 since the previous run",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 4,
+       "fields": {
+        "alpha": "ALPHA_REV_02",
+        "region": "EU",
+        "session": "Continuous",
+        "strength": "0.31"
+       }
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 4,
+       "fields": {
+        "alpha": "ALPHA_REV_02",
+        "region": "EU",
+        "session": "Continuous",
+        "strength": "0.58"
+       }
+      }
+     ],
+     "scope": {
+      "type": "alpha",
+      "value": "ALPHA_REV_02",
+      "region": "EU"
+     },
+     "notes": "Non-blocking for trading (SOP step 9). Check context/releases.md for an instructed change.",
+     "blocking": false,
+     "incident": false,
+     "ids": {
+      "region": [
+       "EU"
+      ],
+      "alpha": [
+       "ALPHA_REV_02"
+      ]
+     },
+     "expected_source": "config/thresholds.json alpha_strength.max_abs_change (placeholder)",
+     "recheck_minutes": 30
+    },
+    {
+     "item_id": "9:ALPHA_REV_02:APAC",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": "",
+       "change": 0.01,
+       "limit": 0.1
+      }
+     },
+     "observed": "current 0.44, previous 0.45, change 0.01",
+     "expected": "strength moves by at most 0.1 since the previous run",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 5,
+       "fields": {
+        "alpha": "ALPHA_REV_02",
+        "region": "APAC",
+        "session": "Continuous",
+        "strength": "0.44"
+       }
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 5,
+       "fields": {
+        "alpha": "ALPHA_REV_02",
+        "region": "APAC",
+        "session": "Continuous",
+        "strength": "0.45"
+       }
+      }
+     ],
+     "scope": {
+      "type": "alpha",
+      "value": "ALPHA_REV_02",
+      "region": "APAC"
+     },
+     "notes": "Non-blocking for trading (SOP step 9).",
+     "blocking": false,
+     "incident": false,
+     "ids": {
+      "region": [
+       "APAC"
+      ],
+      "alpha": [
+       "ALPHA_REV_02"
+      ]
+     },
+     "expected_source": "config/thresholds.json alpha_strength.max_abs_change (placeholder)",
+     "recheck_minutes": 30
+    },
+    {
+     "item_id": "9:ALPHA_VOL_03:US",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": "",
+       "change": 0.02,
+       "limit": 0.1
+      }
+     },
+     "observed": "current 0.57, previous 0.55, change 0.02",
+     "expected": "strength moves by at most 0.1 since the previous run",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 6,
+       "fields": {
+        "alpha": "ALPHA_VOL_03",
+        "region": "US",
+        "session": "Continuous",
+        "strength": "0.57"
+       }
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 6,
+       "fields": {
+        "alpha": "ALPHA_VOL_03",
+        "region": "US",
+        "session": "Continuous",
+        "strength": "0.55"
+       }
+      }
+     ],
+     "scope": {
+      "type": "alpha",
+      "value": "ALPHA_VOL_03",
+      "region": "US"
+     },
+     "notes": "Non-blocking for trading (SOP step 9).",
+     "blocking": false,
+     "incident": false,
+     "ids": {
+      "region": [
+       "US"
+      ],
+      "alpha": [
+       "ALPHA_VOL_03"
+      ]
+     },
+     "expected_source": "config/thresholds.json alpha_strength.max_abs_change (placeholder)",
+     "recheck_minutes": 30
+    },
+    {
+     "item_id": "9:ALPHA_CARRY_04:APAC",
+     "state": "missing_evidence",
+     "rule": {
+      "name": "missing_evidence",
+      "inputs": {
+       "missing": [
+        "the current strength is empty"
+       ],
+       "breaches": []
+      }
+     },
+     "observed": "current strength is empty (previous 0.36)",
+     "expected": "strength moves by at most 0.1 since the previous run",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 7,
+       "fields": {
+        "alpha": "ALPHA_CARRY_04",
+        "region": "APAC",
+        "session": "Continuous",
+        "strength": ""
+       }
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 8,
+       "fields": {
+        "alpha": "ALPHA_CARRY_04",
+        "region": "APAC",
+        "session": "Continuous",
+        "strength": "0.36"
+       }
+      }
+     ],
+     "scope": {
+      "type": "alpha",
+      "value": "ALPHA_CARRY_04",
+      "region": "APAC"
+     },
+     "notes": "Non-blocking for trading (SOP step 9).",
+     "blocking": false,
+     "incident": false,
+     "ids": {
+      "region": [
+       "APAC"
+      ],
+      "alpha": [
+       "ALPHA_CARRY_04"
+      ]
+     },
+     "expected_source": "config/thresholds.json alpha_strength.max_abs_change (placeholder)",
+     "recheck_minutes": 30
+    },
+    {
+     "item_id": "9:ALPHA_VOL_03:EU",
+     "state": "missing_evidence",
+     "rule": {
+      "name": "missing_evidence",
+      "inputs": {
+       "missing": [
+        "ALPHA_VOL_03 EU Continuous is in the previous file but missing from the current one"
+       ],
+       "breaches": []
+      }
+     },
+     "observed": "ALPHA_VOL_03 EU Continuous is in the previous file but missing from the current one",
+     "expected": "strength moves by at most 0.1 since the previous run",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 7,
+       "fields": {
+        "alpha": "ALPHA_VOL_03",
+        "region": "EU",
+        "session": "Continuous",
+        "strength": "0.49"
+       }
+      }
+     ],
+     "scope": {
+      "type": "alpha",
+      "value": "ALPHA_VOL_03",
+      "region": "EU"
+     },
+     "notes": "Non-blocking for trading (SOP step 9).",
+     "blocking": false,
+     "incident": false,
+     "ids": {
+      "region": [
+       "EU"
+      ],
+      "alpha": [
+       "ALPHA_VOL_03"
+      ]
+     },
+     "expected_source": "config/thresholds.json alpha_strength.max_abs_change (placeholder)",
+     "recheck_minutes": 30
+    }
+   ]
+  },
+  {
+   "check_id": "10",
+   "name": "Iota and market access",
+   "stream": "systems-connectivity",
+   "state": "not_yet_due",
+   "summary": "1 of 4 items need attention (1 not_yet_due).",
+   "files": [
+    "iota_engines.csv",
+    "iota_services.csv"
+   ],
+   "counts": {
+    "completed": 3,
+    "not_yet_due": 1
+   },
+   "items": [
+    {
+     "item_id": "10:ENG-001",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "live, all 3 services running",
+     "expected": "every service of a live engine is running",
+     "owner": "ATI",
+     "route_hint": "market_access",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "iota_engines.csv",
+       "line": 2,
+       "fields": {
+        "engine_id": "ENG-001",
+        "engine": "iota-eu-primary",
+        "is_live": "True",
+        "exchange_ids": "XLON;XETR;XPAR"
+       }
+      }
+     ],
+     "scope": {
+      "type": "engine",
+      "value": "ENG-001",
+      "region": null
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XETR",
+       "XLON",
+       "XPAR"
+      ],
+      "region": [
+       "EU"
+      ],
+      "engine": [
+       "ENG-001"
+      ]
+     },
+     "expected_source": "SOP step 10",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "10:ENG-002",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "not live; 0 of 2 services running",
+     "expected": "every service of a live engine is running",
+     "owner": "ATI",
+     "route_hint": "market_access",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "iota_engines.csv",
+       "line": 3,
+       "fields": {
+        "engine_id": "ENG-002",
+        "engine": "iota-eu-backup",
+        "is_live": "False",
+        "exchange_ids": "XLON;XETR;XPAR"
+       }
+      }
+     ],
+     "scope": {
+      "type": "engine",
+      "value": "ENG-002",
+      "region": null
+     },
+     "notes": "Engine is not live, so services being down is expected for a backup.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XETR",
+       "XLON",
+       "XPAR"
+      ],
+      "region": [
+       "EU"
+      ],
+      "engine": [
+       "ENG-002"
+      ]
+     },
+     "expected_source": "SOP step 10",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "10:ENG-003",
+     "state": "not_yet_due",
+     "rule": {
+      "name": "not_yet_due",
+      "inputs": {
+       "due": false,
+       "waits_for": "XNAS",
+       "due_from": "13:30Z"
+      }
+     },
+     "observed": "live, not running: order-router; exchanges: XNAS pre_open, 405 min to open; XNYS unknown",
+     "expected": "every service of a live engine is running",
+     "owner": "ATI",
+     "route_hint": "market_access",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "iota_engines.csv",
+       "line": 4,
+       "fields": {
+        "engine_id": "ENG-003",
+        "engine": "iota-us-primary",
+        "is_live": "True",
+        "exchange_ids": "XNAS;XNYS"
+       }
+      },
+      {
+       "file": "iota_services.csv",
+       "line": 8,
+       "fields": {
+        "engine_id": "ENG-003",
+        "service": "order-router",
+        "is_running": "False"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 4,
+       "fields": {
+        "Env": "PROD",
+        "Region": "US",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XNAS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T14:30:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T21:00:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "engine",
+      "value": "ENG-003",
+      "region": null
+     },
+     "notes": "Open incident on ENG-003: its owner is told now. Not due yet: XNAS opens at 14:30Z and its connections are due from 13:30Z. Check again before it opens.",
+     "blocking": null,
+     "incident": true,
+     "ids": {
+      "market": [
+       "XNAS",
+       "XNYS"
+      ],
+      "region": [
+       "US"
+      ],
+      "engine": [
+       "ENG-003"
+      ]
+     },
+     "expected_source": "SOP step 10",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "10:ENG-004",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "live, all 2 services running",
+     "expected": "every service of a live engine is running",
+     "owner": "ATI",
+     "route_hint": "market_access",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "iota_engines.csv",
+       "line": 5,
+       "fields": {
+        "engine_id": "ENG-004",
+        "engine": "iota-apac-primary",
+        "is_live": "True",
+        "exchange_ids": "XTKS;XHKG"
+       }
+      }
+     ],
+     "scope": {
+      "type": "engine",
+      "value": "ENG-004",
+      "region": null
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XHKG",
+       "XTKS"
+      ],
+      "region": [
+       "APAC"
+      ],
+      "engine": [
+       "ENG-004"
+      ]
+     },
+     "expected_source": "SOP step 10",
+     "recheck_minutes": 15
+    }
+   ]
+  },
+  {
+   "check_id": "11",
+   "name": "Feed health",
+   "stream": "systems-connectivity",
+   "state": "discrepancy",
+   "summary": "2 of 5 items need attention (1 discrepancy, 1 missing_evidence).",
+   "files": [
+    "feed_health_check.csv"
+   ],
+   "counts": {
+    "completed": 3,
+    "discrepancy": 1,
+    "missing_evidence": 1
+   },
+   "items": [
+    {
+     "item_id": "11:XLON",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "heartbeat 1.00, pre_open, 15 min to open",
+     "expected": "heartbeat rate of at least 0.9 once connectivity is due",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "feed_health_check.csv",
+       "line": 2,
+       "fields": {
+        "venue": "XLON",
+        "silo": "EQ-EU-1",
+        "site": "LD4",
+        "heartbeat_rate": "1.00"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 2,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XLON",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XLON",
+      "region": "EU"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XLON"
+      ],
+      "region": [
+       "EU"
+      ]
+     },
+     "expected_source": "config/thresholds.json connectivity.degraded_below (placeholder)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "11:XETR",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "heartbeat 0.98, pre_open, 15 min to open",
+     "expected": "heartbeat rate of at least 0.9 once connectivity is due",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "feed_health_check.csv",
+       "line": 3,
+       "fields": {
+        "venue": "XETR",
+        "silo": "EQ-EU-1",
+        "site": "FR2",
+        "heartbeat_rate": "0.98"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 3,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XETR",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XETR",
+      "region": "EU"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XETR"
+      ],
+      "region": [
+       "EU"
+      ]
+     },
+     "expected_source": "config/thresholds.json connectivity.degraded_below (placeholder)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "11:XNAS",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "heartbeat 1.00, pre_open, 405 min to open",
+     "expected": "heartbeat rate of at least 0.9 once connectivity is due",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "feed_health_check.csv",
+       "line": 4,
+       "fields": {
+        "venue": "XNAS",
+        "silo": "EQ-US-1",
+        "site": "NY4",
+        "heartbeat_rate": "1.00"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 4,
+       "fields": {
+        "Env": "PROD",
+        "Region": "US",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XNAS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T14:30:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T21:00:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XNAS",
+      "region": "US"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XNAS"
+      ],
+      "region": [
+       "US"
+      ]
+     },
+     "expected_source": "config/thresholds.json connectivity.degraded_below (placeholder)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "11:XTKS",
+     "state": "discrepancy",
+     "rule": {
+      "name": "discrepancy",
+      "inputs": {
+       "breaches": [
+        "heartbeat 0.62 is below 0.9"
+       ]
+      }
+     },
+     "observed": "heartbeat 0.62, post_close, opened 465 min before capture",
+     "expected": "heartbeat rate of at least 0.9 once connectivity is due",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "feed_health_check.csv",
+       "line": 5,
+       "fields": {
+        "venue": "XTKS",
+        "silo": "EQ-APAC-1",
+        "site": "TY3",
+        "heartbeat_rate": "0.62"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 6,
+       "fields": {
+        "Env": "PROD",
+        "Region": "APAC",
+        "Timestamp": "2026-11-03T22:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XTKS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T00:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T06:30:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XTKS",
+      "region": "APAC"
+     },
+     "notes": "Degraded: heartbeat is below 0.9.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XTKS"
+      ],
+      "region": [
+       "APAC"
+      ]
+     },
+     "expected_source": "config/thresholds.json connectivity.degraded_below (placeholder)",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "11:XPAR",
+     "state": "missing_evidence",
+     "rule": {
+      "name": "missing_evidence",
+      "inputs": {
+       "missing": [
+        "no session row for XPAR"
+       ],
+       "breaches": []
+      }
+     },
+     "observed": "heartbeat 0.00 but no session row for XPAR",
+     "expected": "heartbeat rate of at least 0.9 once connectivity is due",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "feed_health_check.csv",
+       "line": 6,
+       "fields": {
+        "venue": "XPAR",
+        "silo": "EQ-EU-2",
+        "site": "LD4",
+        "heartbeat_rate": "0.00"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XPAR",
+      "region": null
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XPAR"
+      ]
+     },
+     "expected_source": "config/thresholds.json connectivity.degraded_below (placeholder)",
+     "recheck_minutes": 15
+    }
+   ]
+  },
+  {
+   "check_id": "12",
+   "name": "Desires and forecasts",
+   "stream": "forecasts-alphas",
+   "state": "discrepancy",
+   "summary": "1 of 3 items need attention (1 discrepancy). Left out: Env UAT EU (line 5).",
+   "files": [
+    "forecast_desire_check.csv"
+   ],
+   "counts": {
+    "completed": 2,
+    "discrepancy": 1
+   },
+   "items": [
+    {
+     "item_id": "12:EU",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "GoodPercentage 98.7, MissingForecast 2, bad-forecast proportion 0.012, all within limits",
+     "expected": "good percentage at or above its threshold; missing forecasts and bad-forecast proportion at or below their maximums",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "forecast_desire_check.csv",
+       "line": 2,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T07:45:00Z",
+        "Cycle": "3",
+        "TradingDate": "2026-11-04",
+        "VanillaForecastStats.GoodPercentage": "98.7",
+        "ForecastValidityStats.MissingForecast": "2",
+        "ForecastValidityStats.ProportionOfAlphasWithBadForecasts": "0.012",
+        "VanillaForecastStats.GoodPercentageThreshold": "95.0",
+        "ForecastValidityStats.MaxAllowedMissingForecast": "10",
+        "ForecastValidityStats.MaxAllowedProportionOfAlphasWithBadForecasts": "0.05",
+        "ForecastRisk": "0.0143",
+        "ForecastTotalReturn": "0.0021",
+        "TodaysForecastContribution": "0.00034"
+       }
+      }
+     ],
+     "scope": {
+      "type": "region",
+      "value": "EU",
+      "region": "EU"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "region": [
+       "EU"
+      ]
+     },
+     "expected_source": "limits in the data file (forecast_desire_check.csv threshold columns)",
+     "recheck_minutes": 30
+    },
+    {
+     "item_id": "12:US",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "GoodPercentage 96.2, MissingForecast 7, bad-forecast proportion 0.031, all within limits",
+     "expected": "good percentage at or above its threshold; missing forecasts and bad-forecast proportion at or below their maximums",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "forecast_desire_check.csv",
+       "line": 3,
+       "fields": {
+        "Env": "PROD",
+        "Region": "US",
+        "Timestamp": "2026-11-04T07:45:00Z",
+        "Cycle": "3",
+        "TradingDate": "2026-11-04",
+        "VanillaForecastStats.GoodPercentage": "96.2",
+        "ForecastValidityStats.MissingForecast": "7",
+        "ForecastValidityStats.ProportionOfAlphasWithBadForecasts": "0.031",
+        "VanillaForecastStats.GoodPercentageThreshold": "95.0",
+        "ForecastValidityStats.MaxAllowedMissingForecast": "10",
+        "ForecastValidityStats.MaxAllowedProportionOfAlphasWithBadForecasts": "0.05",
+        "ForecastRisk": "0.0168",
+        "ForecastTotalReturn": "0.0017",
+        "TodaysForecastContribution": "0.00029"
+       }
+      }
+     ],
+     "scope": {
+      "type": "region",
+      "value": "US",
+      "region": "US"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "region": [
+       "US"
+      ]
+     },
+     "expected_source": "limits in the data file (forecast_desire_check.csv threshold columns)",
+     "recheck_minutes": 30
+    },
+    {
+     "item_id": "12:APAC",
+     "state": "discrepancy",
+     "rule": {
+      "name": "discrepancy",
+      "inputs": {
+       "breaches": [
+        "GoodPercentage 91.4 is below 95.0",
+        "MissingForecast 14 is above 10",
+        "ProportionOfAlphasWithBadForecasts 0.068 is above 0.05"
+       ]
+      }
+     },
+     "observed": "GoodPercentage 91.4 is below 95.0; MissingForecast 14 is above 10; ProportionOfAlphasWithBadForecasts 0.068 is above 0.05",
+     "expected": "good percentage at or above its threshold; missing forecasts and bad-forecast proportion at or below their maximums",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "forecast_desire_check.csv",
+       "line": 4,
+       "fields": {
+        "Env": "PROD",
+        "Region": "APAC",
+        "Timestamp": "2026-11-04T07:45:00Z",
+        "Cycle": "3",
+        "TradingDate": "2026-11-04",
+        "VanillaForecastStats.GoodPercentage": "91.4",
+        "ForecastValidityStats.MissingForecast": "14",
+        "ForecastValidityStats.ProportionOfAlphasWithBadForecasts": "0.068",
+        "VanillaForecastStats.GoodPercentageThreshold": "95.0",
+        "ForecastValidityStats.MaxAllowedMissingForecast": "10",
+        "ForecastValidityStats.MaxAllowedProportionOfAlphasWithBadForecasts": "0.05",
+        "ForecastRisk": "0.0121",
+        "ForecastTotalReturn": "-0.0008",
+        "TodaysForecastContribution": "-0.00011"
+       }
+      }
+     ],
+     "scope": {
+      "type": "region",
+      "value": "APAC",
+      "region": "APAC"
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "region": [
+       "APAC"
+      ]
+     },
+     "expected_source": "limits in the data file (forecast_desire_check.csv threshold columns)",
+     "recheck_minutes": 30
+    }
+   ]
+  },
+  {
+   "check_id": "13",
+   "name": "Alpha status",
+   "stream": "forecasts-alphas",
+   "state": "discrepancy",
+   "summary": "2 of 4 items need attention (1 discrepancy, 1 missing_evidence).",
+   "files": [
+    "alpha_status_check.csv"
+   ],
+   "counts": {
+    "completed": 2,
+    "discrepancy": 1,
+    "missing_evidence": 1
+   },
+   "items": [
+    {
+     "item_id": "13:ALPHA_MOM_01",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "status Fresh, strength 0.82",
+     "expected": "status is one of Fresh, OK and strength is present",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "alpha_status_check.csv",
+       "line": 2,
+       "fields": {
+        "AlphaName": "ALPHA_MOM_01",
+        "AlphaStrength": "0.82",
+        "StalenessInfo.Status": "Fresh"
+       }
+      }
+     ],
+     "scope": {
+      "type": "alpha",
+      "value": "ALPHA_MOM_01",
+      "region": null
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "alpha": [
+       "ALPHA_MOM_01"
+      ]
+     },
+     "expected_source": "config/thresholds.json alpha_status.ok_statuses (placeholder)",
+     "recheck_minutes": 30
+    },
+    {
+     "item_id": "13:ALPHA_REV_02",
+     "state": "discrepancy",
+     "rule": {
+      "name": "discrepancy",
+      "inputs": {
+       "breaches": [
+        "the status Stale is not one of Fresh, OK"
+       ]
+      }
+     },
+     "observed": "status Stale, strength 0.31",
+     "expected": "status is one of Fresh, OK and strength is present",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "alpha_status_check.csv",
+       "line": 3,
+       "fields": {
+        "AlphaName": "ALPHA_REV_02",
+        "AlphaStrength": "0.31",
+        "StalenessInfo.Status": "Stale"
+       }
+      }
+     ],
+     "scope": {
+      "type": "alpha",
+      "value": "ALPHA_REV_02",
+      "region": null
+     },
+     "notes": "Status Stale is not one of Fresh, OK.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "alpha": [
+       "ALPHA_REV_02"
+      ]
+     },
+     "expected_source": "config/thresholds.json alpha_status.ok_statuses (placeholder)",
+     "recheck_minutes": 30
+    },
+    {
+     "item_id": "13:ALPHA_VOL_03",
+     "state": "completed",
+     "rule": {
+      "name": "completed",
+      "inputs": {
+       "breaches": [],
+       "explained_by": ""
+      }
+     },
+     "observed": "status Fresh, strength 0.57",
+     "expected": "status is one of Fresh, OK and strength is present",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "alpha_status_check.csv",
+       "line": 4,
+       "fields": {
+        "AlphaName": "ALPHA_VOL_03",
+        "AlphaStrength": "0.57",
+        "StalenessInfo.Status": "Fresh"
+       }
+      }
+     ],
+     "scope": {
+      "type": "alpha",
+      "value": "ALPHA_VOL_03",
+      "region": null
+     },
+     "notes": "",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "alpha": [
+       "ALPHA_VOL_03"
+      ]
+     },
+     "expected_source": "config/thresholds.json alpha_status.ok_statuses (placeholder)",
+     "recheck_minutes": 30
+    },
+    {
+     "item_id": "13:ALPHA_CARRY_04",
+     "state": "missing_evidence",
+     "rule": {
+      "name": "missing_evidence",
+      "inputs": {
+       "missing": [
+        "the status cannot be read",
+        "the strength is empty"
+       ],
+       "breaches": []
+      }
+     },
+     "observed": "status Unknown, strength (empty)",
+     "expected": "status is one of Fresh, OK and strength is present",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "alpha_status_check.csv",
+       "line": 5,
+       "fields": {
+        "AlphaName": "ALPHA_CARRY_04",
+        "AlphaStrength": "",
+        "StalenessInfo.Status": "Unknown"
+       }
+      }
+     ],
+     "scope": {
+      "type": "alpha",
+      "value": "ALPHA_CARRY_04",
+      "region": null
+     },
+     "notes": "Status 'Unknown' cannot be read. Strength is empty.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "alpha": [
+       "ALPHA_CARRY_04"
+      ]
+     },
+     "expected_source": "config/thresholds.json alpha_status.ok_statuses (placeholder)",
+     "recheck_minutes": 30
+    }
+   ]
+  },
+  {
+   "check_id": "14",
+   "name": "Post-open optimiser",
+   "stream": "forecasts-alphas",
+   "state": "missing_evidence",
+   "summary": "4 of 4 items need attention (3 not_yet_due, 1 missing_evidence).",
+   "files": [],
+   "counts": {
+    "missing_evidence": 1,
+    "not_yet_due": 3
+   },
+   "items": [
+    {
+     "item_id": "14:XLON",
+     "state": "not_yet_due",
+     "rule": {
+      "name": "not_yet_due",
+      "inputs": {
+       "due": false,
+       "phase": "pre_open"
+      }
+     },
+     "observed": "XLON: pre_open, 15 min to open",
+     "expected": "optimiser result after the open",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "trading_hours.csv",
+       "line": 2,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XLON",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XLON",
+      "region": "EU"
+     },
+     "notes": "Check after the open of XLON.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XLON"
+      ],
+      "region": [
+       "EU"
+      ]
+     },
+     "expected_source": "SOP step 14",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "14:XETR",
+     "state": "not_yet_due",
+     "rule": {
+      "name": "not_yet_due",
+      "inputs": {
+       "due": false,
+       "phase": "pre_open"
+      }
+     },
+     "observed": "XETR: pre_open, 15 min to open",
+     "expected": "optimiser result after the open",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "trading_hours.csv",
+       "line": 3,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XETR",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XETR",
+      "region": "EU"
+     },
+     "notes": "Check after the open of XETR.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XETR"
+      ],
+      "region": [
+       "EU"
+      ]
+     },
+     "expected_source": "SOP step 14",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "14:XNAS",
+     "state": "not_yet_due",
+     "rule": {
+      "name": "not_yet_due",
+      "inputs": {
+       "due": false,
+       "phase": "pre_open"
+      }
+     },
+     "observed": "XNAS: pre_open, 405 min to open",
+     "expected": "optimiser result after the open",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "trading_hours.csv",
+       "line": 4,
+       "fields": {
+        "Env": "PROD",
+        "Region": "US",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XNAS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T14:30:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T21:00:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XNAS",
+      "region": "US"
+     },
+     "notes": "Check after the open of XNAS.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XNAS"
+      ],
+      "region": [
+       "US"
+      ]
+     },
+     "expected_source": "SOP step 14",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "14:XTKS",
+     "state": "missing_evidence",
+     "rule": {
+      "name": "missing_evidence",
+      "inputs": {
+       "missing": [
+        "post-open evidence is not part of the sample pack"
+       ],
+       "breaches": []
+      }
+     },
+     "observed": "XTKS: post_close, opened 465 min before capture",
+     "expected": "optimiser result after the open",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "trading_hours.csv",
+       "line": 6,
+       "fields": {
+        "Env": "PROD",
+        "Region": "APAC",
+        "Timestamp": "2026-11-03T22:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XTKS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T00:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T06:30:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XTKS",
+      "region": "APAC"
+     },
+     "notes": "Post-open evidence is not part of the sample pack.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XTKS"
+      ],
+      "region": [
+       "APAC"
+      ]
+     },
+     "expected_source": "SOP step 14",
+     "recheck_minutes": 15
+    }
+   ]
+  },
+  {
+   "check_id": "16",
+   "name": "T0 desired trades",
+   "stream": "forecasts-alphas",
+   "state": "missing_evidence",
+   "summary": "4 of 4 items need attention (3 not_yet_due, 1 missing_evidence).",
+   "files": [],
+   "counts": {
+    "missing_evidence": 1,
+    "not_yet_due": 3
+   },
+   "items": [
+    {
+     "item_id": "16:XLON",
+     "state": "not_yet_due",
+     "rule": {
+      "name": "not_yet_due",
+      "inputs": {
+       "due": false,
+       "phase": "pre_open"
+      }
+     },
+     "observed": "XLON: pre_open, 15 min to open",
+     "expected": "T0 desired trades after the open",
+     "owner": "Senior Execution",
+     "route_hint": "t0_threshold_breach",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "trading_hours.csv",
+       "line": 2,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XLON",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XLON",
+      "region": "EU"
+     },
+     "notes": "Check after the open of XLON.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XLON"
+      ],
+      "region": [
+       "EU"
+      ]
+     },
+     "expected_source": "SOP step 16",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "16:XETR",
+     "state": "not_yet_due",
+     "rule": {
+      "name": "not_yet_due",
+      "inputs": {
+       "due": false,
+       "phase": "pre_open"
+      }
+     },
+     "observed": "XETR: pre_open, 15 min to open",
+     "expected": "T0 desired trades after the open",
+     "owner": "Senior Execution",
+     "route_hint": "t0_threshold_breach",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "trading_hours.csv",
+       "line": 3,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XETR",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XETR",
+      "region": "EU"
+     },
+     "notes": "Check after the open of XETR.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XETR"
+      ],
+      "region": [
+       "EU"
+      ]
+     },
+     "expected_source": "SOP step 16",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "16:XNAS",
+     "state": "not_yet_due",
+     "rule": {
+      "name": "not_yet_due",
+      "inputs": {
+       "due": false,
+       "phase": "pre_open"
+      }
+     },
+     "observed": "XNAS: pre_open, 405 min to open",
+     "expected": "T0 desired trades after the open",
+     "owner": "Senior Execution",
+     "route_hint": "t0_threshold_breach",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "trading_hours.csv",
+       "line": 4,
+       "fields": {
+        "Env": "PROD",
+        "Region": "US",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XNAS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T14:30:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T21:00:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XNAS",
+      "region": "US"
+     },
+     "notes": "Check after the open of XNAS.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XNAS"
+      ],
+      "region": [
+       "US"
+      ]
+     },
+     "expected_source": "SOP step 16",
+     "recheck_minutes": 15
+    },
+    {
+     "item_id": "16:XTKS",
+     "state": "missing_evidence",
+     "rule": {
+      "name": "missing_evidence",
+      "inputs": {
+       "missing": [
+        "post-open evidence is not part of the sample pack"
+       ],
+       "breaches": []
+      }
+     },
+     "observed": "XTKS: post_close, opened 465 min before capture",
+     "expected": "T0 desired trades after the open",
+     "owner": "Senior Execution",
+     "route_hint": "t0_threshold_breach",
+     "needs_agent_review": false,
+     "evidence": [
+      {
+       "file": "trading_hours.csv",
+       "line": 6,
+       "fields": {
+        "Env": "PROD",
+        "Region": "APAC",
+        "Timestamp": "2026-11-03T22:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XTKS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T00:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T06:30:00Z"
+       }
+      }
+     ],
+     "scope": {
+      "type": "exchange",
+      "value": "XTKS",
+      "region": "APAC"
+     },
+     "notes": "Post-open evidence is not part of the sample pack.",
+     "blocking": null,
+     "incident": false,
+     "ids": {
+      "market": [
+       "XTKS"
+      ],
+      "region": [
+       "APAC"
+      ]
+     },
+     "expected_source": "SOP step 16",
+     "recheck_minutes": 15
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "items": 82,
+  "item_states": {
+   "completed": 46,
+   "discrepancy": 8,
+   "known_explanation": 2,
+   "not_yet_due": 8,
+   "not_applicable": 5,
+   "missing_evidence": 13,
+   "technical_failure": 0
+  },
+  "flags": 23,
+  "checks": 18,
+  "needs_attention": 37,
+  "needs_agent_review": 6,
+  "files": 22
+ },
+ "threads": [
+  {
+   "thread_id": "T1",
+   "key": "00034567",
+   "join": "stock",
+   "item_ids": [
+    "2:AAPL.OQ",
+    "2b:MT-0004514",
+    "6b:RI-000782"
+   ],
+   "checks": [
+    "2",
+    "2b",
+    "6b"
+   ],
+   "edges_used": [
+    "6b:RI-000782 -> 2:AAPL.OQ on stock 00034567: an instruction about a stock and a break in that stock's position",
+    "2:AAPL.OQ -> 2b:MT-0004514 on stock 00034567: a position break and a manual trade on the same stock"
+   ],
+   "sources": {
+    "2:AAPL.OQ": [
+     "position_extractor.csv:5",
+     "position_epsilon.csv:5",
+     "position_bookings.csv:5",
+     "manual_trades_check.csv:4"
+    ],
+    "2b:MT-0004514": [
+     "manual_trades_check.csv:4",
+     "position_extractor.csv:5",
+     "position_epsilon.csv:5",
+     "position_bookings.csv:5"
+    ],
+    "6b:RI-000782": [
+     "risk_instructions.csv:3",
+     "risk_instruction_changes.csv:3"
+    ]
+   }
+  },
+  {
+   "thread_id": "T2",
+   "key": "ALPHA_REV_02",
+   "join": "alpha",
+   "item_ids": [
+    "5:ALPHA_REV_02",
+    "9:ALPHA_REV_02:EU",
+    "13:ALPHA_REV_02"
+   ],
+   "checks": [
+    "5",
+    "9",
+    "13"
+   ],
+   "edges_used": [
+    "9:ALPHA_REV_02:EU -> 13:ALPHA_REV_02 on alpha ALPHA_REV_02: a strength change and a stale status on the same alpha",
+    "13:ALPHA_REV_02 -> 5:ALPHA_REV_02 on alpha ALPHA_REV_02: an alpha problem raises its own alert"
+   ],
+   "sources": {
+    "5:ALPHA_REV_02": [
+     "alerts_check.csv:4"
+    ],
+    "9:ALPHA_REV_02:EU": [
+     "alpha_strength_current.csv:4",
+     "alpha_strength_previous.csv:4"
+    ],
+    "13:ALPHA_REV_02": [
+     "alpha_status_check.csv:3"
+    ]
+   }
+  },
+  {
+   "thread_id": "T3",
+   "key": "ENG-003",
+   "join": "engine",
+   "item_ids": [
+    "5:ENG-003",
+    "10:ENG-003"
+   ],
+   "checks": [
+    "5",
+    "10"
+   ],
+   "edges_used": [
+    "10:ENG-003 -> 5:ENG-003 on engine ENG-003: an engine problem raises its own alert"
+   ],
+   "sources": {
+    "5:ENG-003": [
+     "alerts_check.csv:6",
+     "trading_hours.csv:4"
+    ],
+    "10:ENG-003": [
+     "iota_engines.csv:4",
+     "iota_services.csv:8",
+     "trading_hours.csv:4"
+    ]
+   }
+  },
+  {
+   "thread_id": "T4",
+   "key": "ALPHA_CARRY_04",
+   "join": "alpha",
+   "item_ids": [
+    "9:ALPHA_CARRY_04:APAC",
+    "13:ALPHA_CARRY_04"
+   ],
+   "checks": [
+    "9",
+    "13"
+   ],
+   "edges_used": [
+    "9:ALPHA_CARRY_04:APAC -> 13:ALPHA_CARRY_04 on alpha ALPHA_CARRY_04: a strength change and a stale status on the same alpha"
+   ],
+   "sources": {
+    "9:ALPHA_CARRY_04:APAC": [
+     "alpha_strength_current.csv:7",
+     "alpha_strength_previous.csv:8"
+    ],
+    "13:ALPHA_CARRY_04": [
+     "alpha_status_check.csv:5"
+    ]
+   }
+  },
+  {
+   "thread_id": "T5",
+   "key": "APAC",
+   "join": "region",
+   "item_ids": [
+    "11:XTKS",
+    "12:APAC"
+   ],
+   "checks": [
+    "11",
+    "12"
+   ],
+   "edges_used": [
+    "11:XTKS -> 12:APAC on region APAC: stale market data weakens the forecasts"
+   ],
+   "sources": {
+    "11:XTKS": [
+     "feed_health_check.csv:5",
+     "trading_hours.csv:6"
+    ],
+    "12:APAC": [
+     "forecast_desire_check.csv:4"
+    ]
+   }
+  }
+ ],
+ "findings": null,
+ "citation_check": null,
+ "drafts": [],
+ "explained": [],
+ "changes": null,
+ "scorecard": null,
+ "judge": null,
+ "path": null,
+ "history": [],
+ "agent": {
+  "state": "not_started",
+  "reason": "The agents have not started, so these are the findings of code alone."
+ }
+}

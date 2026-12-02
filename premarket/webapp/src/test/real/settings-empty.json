@@ -1,0 +1,23 @@
+{
+ "settings": [
+  {
+   "key": "borrow.min_approval_ratio",
+   "label": "Lowest share of a borrow request you accept",
+   "value": null,
+   "set_by": "",
+   "set_at": "",
+   "why": "",
+   "file": "config/thresholds.json"
+  },
+  {
+   "key": "recheck.borrow_broker_side",
+   "label": "Check a broker again after",
+   "value": 15,
+   "unit": "minutes",
+   "set_by": "",
+   "set_at": "",
+   "why": "",
+   "file": "config/routing.json"
+  }
+ ]
+}

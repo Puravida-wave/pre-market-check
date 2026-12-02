@@ -1,0 +1,22 @@
+{
+  "_about": "EXAMPLE. This is not a record of a real morning. It shows what an approved open issue looks like. memory/ holds the open issues a named person approved, one file per day. The agent reads the file for its own day and never writes it. `lab workshop --yes` puts this example back and removes anything else here.",
+  "example": true,
+  "day": "practice",
+  "open_issues": [
+    {
+      "issue_id": "M-1",
+      "item_ids": [
+        "3:UBS"
+      ],
+      "text": "UBS has not answered the borrow request; recheck before 08:00.",
+      "source": {
+        "file": "context/handover.md",
+        "line": 20
+      },
+      "opened_on": "2026-11-04",
+      "recheck_before": "08:00",
+      "approved_by": "Example only: a named person signs here",
+      "approved_at": "Example only"
+    }
+  ]
+}

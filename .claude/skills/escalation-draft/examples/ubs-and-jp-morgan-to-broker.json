@@ -1,0 +1,115 @@
+{
+  "case": "ubs-and-jp-morgan-to-broker",
+  "kind": "missing_evidence",
+  "about": "A blank approved amount and a smaller approved amount for one owner: what is missing is said as missing, and the guesses are labelled.",
+  "day": "practice",
+  "trading_date": "2026-11-04",
+  "input": {
+    "finding_ids": [
+      "F-11",
+      "F-10"
+    ],
+    "rows": [
+      {
+        "file": "borrow_check.csv",
+        "line": 1,
+        "text": "PrimeBrokerBankName,BorrowUtilisationStats.RequestedBorrowDollars,BorrowUtilisationStats.ApprovedBorrowDollars"
+      },
+      {
+        "file": "borrow_check.csv",
+        "line": 4,
+        "text": "J.P. Morgan,76500000,61200000"
+      },
+      {
+        "file": "borrow_check.csv",
+        "line": 5,
+        "text": "UBS,42000000,"
+      }
+    ],
+    "context": [
+      {
+        "file": "context/handover.md",
+        "line": 20,
+        "text": "5. UBS called at 06:40Z: their borrow response file is delayed on their side and is expected by 08:15Z."
+      }
+    ]
+  },
+  "draft": [
+    "# Escalation draft: Broker",
+    "",
+    "**To:** Broker (J.P. Morgan, UBS)",
+    "**Subject:** UBS has not answered the borrow request and J.P. Morgan approved less than was requested",
+    "",
+    "## What we checked",
+    "",
+    "The pre-market borrow check for the practice morning, trading date 2026-11-04.",
+    "",
+    "## What we found",
+    "",
+    "- UBS requested 42000000 and its approved amount is empty, so there is no answer yet (`borrow_check.csv:5`)",
+    "- UBS called at 06:40Z to say its borrow response file is delayed and expected by 08:15Z (`context/handover.md:20`)",
+    "- J.P. Morgan requested 76500000 and approved 61200000 (`borrow_check.csv:4`)",
+    "",
+    "## What we think",
+    "",
+    "- This is a guess, not a fact: the UBS file may arrive by 08:15Z as UBS said (`context/handover.md:20`).",
+    "- This is a guess, not a fact: the J.P. Morgan amount may be its own decision. No note in the files explains it.",
+    "",
+    "## What we need from you",
+    "",
+    "1. UBS: confirm that the borrow response file will arrive by 08:15Z.",
+    "2. J.P. Morgan: tell us why the approved amount is below the request, and whether the rest can be approved.",
+    "",
+    "## When we recheck",
+    "",
+    "UBS at 08:15Z. J.P. Morgan after the next capture."
+  ],
+  "expected": {
+    "owner": "Broker",
+    "to": "Broker (J.P. Morgan, UBS)",
+    "subject": "UBS has not answered the borrow request and J.P. Morgan approved less than was requested",
+    "checked": [
+      "The pre-market borrow check for the practice morning, trading date 2026-11-04."
+    ],
+    "found": [
+      {
+        "text": "UBS requested 42000000 and its approved amount is empty, so there is no answer yet (`borrow_check.csv:5`)",
+        "sources": [
+          {
+            "file": "borrow_check.csv",
+            "line": 5
+          }
+        ]
+      },
+      {
+        "text": "UBS called at 06:40Z to say its borrow response file is delayed and expected by 08:15Z (`context/handover.md:20`)",
+        "sources": [
+          {
+            "file": "context/handover.md",
+            "line": 20
+          }
+        ]
+      },
+      {
+        "text": "J.P. Morgan requested 76500000 and approved 61200000 (`borrow_check.csv:4`)",
+        "sources": [
+          {
+            "file": "borrow_check.csv",
+            "line": 4
+          }
+        ]
+      }
+    ],
+    "think": [
+      "This is a guess, not a fact: the UBS file may arrive by 08:15Z as UBS said (`context/handover.md:20`).",
+      "This is a guess, not a fact: the J.P. Morgan amount may be its own decision. No note in the files explains it."
+    ],
+    "ask": [
+      "UBS: confirm that the borrow response file will arrive by 08:15Z.",
+      "J.P. Morgan: tell us why the approved amount is below the request, and whether the rest can be approved."
+    ],
+    "recheck": [
+      "UBS at 08:15Z. J.P. Morgan after the next capture."
+    ]
+  }
+}

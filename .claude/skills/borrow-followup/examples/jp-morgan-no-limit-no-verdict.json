@@ -1,0 +1,81 @@
+{
+  "case": "jp-morgan-no-limit-no-verdict",
+  "kind": "missing_evidence",
+  "about": "J.P. Morgan approved 61,200,000 of 76,500,000. With no limit set there is no rule to hold it to, so it is missing evidence, never a pass and never a guess.",
+  "day": "practice",
+  "trading_date": "2026-11-04",
+  "input": {
+    "items": [
+      {
+        "item_id": "3:J.P. Morgan",
+        "state": "missing_evidence",
+        "observed": "approved 61200000 of requested 76500000 (ratio 0.800). No limit set, no verdict.",
+        "expected": "approved borrow of at least the desk's limit of requested (no limit is set yet)"
+      }
+    ],
+    "rows": [
+      {
+        "file": "borrow_check.csv",
+        "line": 1,
+        "text": "PrimeBrokerBankName,BorrowUtilisationStats.RequestedBorrowDollars,BorrowUtilisationStats.ApprovedBorrowDollars"
+      },
+      {
+        "file": "borrow_check.csv",
+        "line": 4,
+        "text": "J.P. Morgan,76500000,61200000"
+      }
+    ],
+    "context": [],
+    "settings": {
+      "borrow.min_approval_ratio": null,
+      "note": "The repo ships with no limit. A person sets it with ./pm set."
+    }
+  },
+  "expected": {
+    "skill": "borrow-followup",
+    "title": "J.P. Morgan approved 61,200,000 of 76,500,000: no limit set, no verdict",
+    "check": "3",
+    "market_session": "global",
+    "scope": "broker J.P. Morgan",
+    "observed": "approved 61,200,000 of requested 76,500,000 (ratio 0.800). No limit set, no verdict.",
+    "expected": "approved borrow of at least the desk's limit of requested (no limit is set yet)",
+    "state": "missing_evidence",
+    "blocking": true,
+    "item_ids": [
+      "3:J.P. Morgan"
+    ],
+    "citations": [
+      {
+        "file": "borrow_check.csv",
+        "line": 4,
+        "field": "BorrowUtilisationStats.RequestedBorrowDollars",
+        "value": "76500000"
+      },
+      {
+        "file": "borrow_check.csv",
+        "line": 4,
+        "field": "BorrowUtilisationStats.ApprovedBorrowDollars",
+        "value": "61200000"
+      },
+      {
+        "file": "borrow_check.csv",
+        "line": 4,
+        "field": "PrimeBrokerBankName",
+        "value": "J.P. Morgan"
+      }
+    ],
+    "facts": [
+      "J.P. Morgan requested borrow is 76,500,000 USD, approved is 61,200,000 USD (ratio 0.800) (borrow_check.csv:4)",
+      "No borrow limit is set (config/thresholds.json borrow.min_approval_ratio), so a partial approval has no verdict: no limit set, no verdict.",
+      "J.P. Morgan did respond with a non-empty approved amount: this is a broker-side decision, not a missing response"
+    ],
+    "hypotheses": [
+      "Whether 0.800 is short enough to matter depends on the limit the desk sets: nobody can say until a person sets it"
+    ],
+    "explanation": "",
+    "next_action": "A person sets the borrow limit with ./pm set borrow.min_approval_ratio. Then run the checks again: above 0.80 J.P. Morgan is a discrepancy for Broker.",
+    "recheck": "after a person sets the borrow limit",
+    "resolution_evidence": "A person sets the borrow limit, and the check gives J.P. Morgan a verdict",
+    "suggested_route": "borrow_broker_side"
+  }
+}

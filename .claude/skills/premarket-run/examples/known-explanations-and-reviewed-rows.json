@@ -1,0 +1,248 @@
+{
+  "case": "known-explanations-and-reviewed-rows",
+  "kind": "known_explanation",
+  "about": "Two known explanations, each with the cited rows that explain it, and one row the engine flagged for review that is in order.",
+  "day": "practice",
+  "trading_date": "2026-11-04",
+  "input": {
+    "items": [
+      {
+        "item_id": "1:7203.T",
+        "state": "known_explanation",
+        "observed": "qtg 2895.5, bbg 2895.5 (0.0 bps), reu 2895.0 (1.7 bps), date 2026-11-02 (expected 2026-11-02)",
+        "expected": "QTG within 5 bps of Bloomberg and Reuters, dated the previous valid session"
+      },
+      {
+        "item_id": "6b:RI-000781",
+        "state": "completed",
+        "observed": "instruction RI-000781 (Closed, ticket RISK-1042): \"Increase max gross notional to 15,000,000 USD for VOD.L\" | entered: MaxGrossNotional = 15000000 for VOD.L (00012345), change CHG-20261104-0001 approved by akhan",
+        "expected": "each instruction effective today has an approved change that was entered, and each entered change has an instruction"
+      },
+      {
+        "item_id": "6b:RI-000783",
+        "state": "known_explanation",
+        "observed": "instruction RI-000783 (Rejected, ticket RISK-1044): \"Reduce max participation rate to 8%; rejected, conflicts with APAC policy\"; linked change(s) rejected: CHG-20261104-0003",
+        "expected": "each instruction effective today has an approved change that was entered, and each entered change has an instruction"
+      }
+    ],
+    "rows": [
+      {
+        "file": "close_price_check.csv",
+        "line": 1,
+        "text": "id,date,qtg,bbg,reu"
+      },
+      {
+        "file": "close_price_check.csv",
+        "line": 6,
+        "text": "7203.T,2026-11-02,2895.5,2895.5,2895.0"
+      },
+      {
+        "file": "risk_instruction_changes.csv",
+        "line": 1,
+        "text": "changeId,universeId,fieldId,objectId,objectName,settingDate,value,requestTime,jiraTicket,requestingUser,approvingUser,operation,rejected,approvalTime,universe,regionCode,field,sd"
+      },
+      {
+        "file": "risk_instruction_changes.csv",
+        "line": 2,
+        "text": "CHG-20261104-0001,U-EU-EQ,F-MAXGROSS,00012345,VOD.L,2026-11-04,15000000,2026-11-03T16:42:10Z,RISK-1042,jsmith,akhan,Update,False,2026-11-03T17:05:33Z,EU Equity,EU,MaxGrossNotional,2026-11-04"
+      },
+      {
+        "file": "risk_instruction_changes.csv",
+        "line": 4,
+        "text": "CHG-20261104-0003,U-APAC-EQ,F-MAXPART,00045678,7203.T,2026-11-04,0.08,2026-11-03T23:02:15Z,RISK-1044,tnakamura,akhan,Update,True,2026-11-03T23:30:00Z,APAC Equity,APAC,MaxParticipationRate,2026-11-04"
+      },
+      {
+        "file": "risk_instructions.csv",
+        "line": 1,
+        "text": "iid,started,state,ended,typ,subject,details,effective,ref,action,shifts,initiator,pm,actionee,url,eff_d"
+      },
+      {
+        "file": "risk_instructions.csv",
+        "line": 2,
+        "text": "RI-000781,2026-11-03T16:30:00Z,Closed,2026-11-03T17:06:00Z,LimitChange,Raise VOD.L gross limit,\"Increase max gross notional to 15,000,000 USD for VOD.L\",2026-11-04T00:00:00Z,00451,Update,1,jsmith,rpatel,akhan,https://jira.example.com/browse/RISK-1042,2026-11-04"
+      },
+      {
+        "file": "risk_instructions.csv",
+        "line": 4,
+        "text": "RI-000783,2026-11-03T22:55:00Z,Rejected,2026-11-03T23:30:00Z,LimitChange,Lower 7203.T participation,\"Reduce max participation rate to 8%; rejected, conflicts with APAC policy\",2026-11-04T00:00:00Z,00453,Update,2,tnakamura,kyamada,akhan,https://jira.example.com/browse/RISK-1044,2026-11-04"
+      },
+      {
+        "file": "risk_settings_check.csv",
+        "line": 1,
+        "text": "changeId,universeId,fieldId,objectId,objectName,settingDate,value,requestTime,jiraTicket,requestingUser,approvingUser,operation,rejected,approvalTime,universe,regionCode,field,sd"
+      },
+      {
+        "file": "risk_settings_check.csv",
+        "line": 2,
+        "text": "CHG-20261104-0001,U-EU-EQ,F-MAXGROSS,00012345,VOD.L,2026-11-04,15000000,2026-11-03T16:42:10Z,RISK-1042,jsmith,akhan,Update,False,2026-11-03T17:05:33Z,EU Equity,EU,MaxGrossNotional,2026-11-04"
+      },
+      {
+        "file": "risk_settings_check.csv",
+        "line": 5,
+        "text": "CHG-20261101-0130,U-APAC-EQ,F-MAXPART,00045678,7203.T,2026-11-02,0.10,2026-11-01T22:40:00Z,RISK-1035,tnakamura,kyamada,Update,False,2026-11-01T23:10:27Z,APAC Equity,APAC,MaxParticipationRate,2026-11-02"
+      },
+      {
+        "file": "trading_hours.csv",
+        "line": 1,
+        "text": "Env,Region,Timestamp,Cycle,TradingDate,Name,TradingHours.IsValidDay,TradingHours.ContinuousOpenTimeUtc,TradingHours.ContinuousCloseTimeUtc"
+      },
+      {
+        "file": "trading_hours.csv",
+        "line": 5,
+        "text": "PROD,APAC,2026-11-02T22:00:00Z,1,2026-11-03,XTKS,False,,"
+      },
+      {
+        "file": "trading_hours.csv",
+        "line": 6,
+        "text": "PROD,APAC,2026-11-03T22:00:00Z,1,2026-11-04,XTKS,True,2026-11-04T00:00:00Z,2026-11-04T06:30:00Z"
+      }
+    ],
+    "context": [
+      {
+        "file": "context/handover.md",
+        "line": 7,
+        "text": "1. XTKS did not trade on 3 Nov (Culture Day). Prior-session closes for Tokyo names are dated 2 Nov."
+      }
+    ]
+  },
+  "expected": {
+    "scenario": "practice",
+    "trading_date": "2026-11-04",
+    "findings": [
+      {
+        "finding_id": "F-KE1",
+        "skill": "handover-reading",
+        "thread_id": null,
+        "title": "7203.T close date 2026-11-02 explained by XTKS holiday",
+        "check": "1",
+        "market_session": "in_session (XTKS)",
+        "scope": "security 7203.T",
+        "observed": "Close date is 2026-11-02 (one day older than expected 2026-11-03)",
+        "expected": "close dated the previous valid session",
+        "state": "known_explanation",
+        "blocking": false,
+        "item_ids": [
+          "1:7203.T"
+        ],
+        "citations": [
+          {
+            "file": "close_price_check.csv",
+            "line": 6,
+            "field": "date",
+            "value": "2026-11-02"
+          },
+          {
+            "file": "trading_hours.csv",
+            "line": 5,
+            "field": "TradingHours.IsValidDay",
+            "value": "False"
+          },
+          {
+            "file": "trading_hours.csv",
+            "line": 5,
+            "field": "TradingDate",
+            "value": "2026-11-03"
+          }
+        ],
+        "facts": [
+          "XTKS did not trade on 2026-11-03 (trading_hours.csv:5, IsValidDay False)",
+          "Handover confirms: 'XTKS did not trade on 3 Nov (Culture Day). Prior-session closes for Tokyo names are dated 2 Nov.' (context/handover.md:7)",
+          "QTG 2895.5, Bloomberg 2895.5, Reuters 2895.0 — within tolerance (close_price_check.csv:6)"
+        ],
+        "hypotheses": [],
+        "explanation": "2026-11-03 was Culture Day (XTKS holiday), so the previous valid session is 2026-11-02. The close date is correct.",
+        "next_action": "No action required",
+        "owner": "Execution desk",
+        "recheck": "none",
+        "resolution_evidence": "Would still confirm: check that XTKS traded normally on 2026-11-04 (it has, per trading_hours.csv:6 IsValidDay True)"
+      },
+      {
+        "finding_id": "F-KE2",
+        "skill": "risk-instruction-trace",
+        "thread_id": null,
+        "title": "RI-000783 rejected — 7203.T participation rate unchanged at 0.10",
+        "check": "6b",
+        "market_session": "in_session (XTKS/APAC)",
+        "scope": "instruction RI-000783 (7203.T, RISK-1044)",
+        "observed": "Instruction Rejected: 'Reduce max participation rate to 8%; rejected, conflicts with APAC policy'. Linked change CHG-20261104-0003 also rejected.",
+        "expected": "each instruction effective today has an approved change that was entered",
+        "state": "known_explanation",
+        "blocking": false,
+        "item_ids": [
+          "6b:RI-000783"
+        ],
+        "citations": [
+          {
+            "file": "risk_instructions.csv",
+            "line": 4,
+            "field": "state",
+            "value": "Rejected"
+          },
+          {
+            "file": "risk_instructions.csv",
+            "line": 4,
+            "field": "details",
+            "value": "Reduce max participation rate to 8%; rejected, conflicts with APAC policy"
+          },
+          {
+            "file": "risk_instruction_changes.csv",
+            "line": 4,
+            "field": "rejected",
+            "value": "True"
+          },
+          {
+            "file": "risk_settings_check.csv",
+            "line": 5,
+            "field": "value",
+            "value": "0.10"
+          },
+          {
+            "file": "risk_settings_check.csv",
+            "line": 5,
+            "field": "changeId",
+            "value": "CHG-20261101-0130"
+          }
+        ],
+        "facts": [
+          "Instruction RI-000783 is Rejected (risk_instructions.csv:4)",
+          "Linked change CHG-20261104-0003 is rejected=True (risk_instruction_changes.csv:4)",
+          "Live value for 7203.T MaxParticipationRate is 0.10 from prior change CHG-20261101-0130 (risk_settings_check.csv:5)",
+          "The rejected value of 0.08 did not make it to live settings"
+        ],
+        "hypotheses": [],
+        "explanation": "Instruction was rejected due to APAC policy conflict. No live change resulted. The current rate of 0.10 from CHG-20261101-0130 remains in effect.",
+        "next_action": "No action required",
+        "owner": "Execution desk",
+        "recheck": "none",
+        "resolution_evidence": "Would still confirm: 7203.T MaxParticipationRate remains 0.10 and no subsequent change overrides it"
+      }
+    ],
+    "reviewed": [
+      {
+        "item_id": "6b:RI-000781",
+        "verdict": "matches",
+        "note": "Instruction text 'Increase max gross notional to 15,000,000 USD for VOD.L' matches entered value MaxGrossNotional=15000000. Approved by akhan (different from requester jsmith). Instruction Closed, change entered and live.",
+        "citations": [
+          {
+            "file": "risk_instructions.csv",
+            "line": 2,
+            "field": "details",
+            "value": "Increase max gross notional to 15,000,000 USD for VOD.L"
+          },
+          {
+            "file": "risk_instruction_changes.csv",
+            "line": 2,
+            "field": "value",
+            "value": "15000000"
+          },
+          {
+            "file": "risk_settings_check.csv",
+            "line": 2,
+            "field": "value",
+            "value": "15000000"
+          }
+        ]
+      }
+    ]
+  }
+}

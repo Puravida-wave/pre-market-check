@@ -1,0 +1,13 @@
+{
+  "_readme": "The time of the story. The practice morning is told as one morning from 07:45 to 08:00, and a person works through it in about two hours of real time, so what a person writes shows the story time of that moment: 07:46 for the limit, never the clock of the machine. The record keeps the real UTC time as well. `clock` is the day's own clock (context/run_context.json). Each moment is the story time of one thing a person records.",
+  "clock": "07:45",
+  "moments": {
+    "desk": "07:45",
+    "setting:recheck.borrow_broker_side": "07:45",
+    "setting:borrow.min_approval_ratio": "07:46",
+    "answer_key": "07:50",
+    "draft_decision": "07:54",
+    "board": "07:55",
+    "board_decision": "07:55"
+  }
+}

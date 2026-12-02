@@ -1,0 +1,9 @@
+{
+  "_readme": "A sample route for config/routing.json. A person adds the entry inside \"routes\". The owner is a team or a role, never a person's name. recheck_minutes is a whole number from 1 to 120. The check passes route=\"my_route\" to make_item; the engine stores it as route_hint and looks up the owner here. A route missing from the table goes to \"default\".",
+  "routes": {
+    "my_route": {
+      "owner": "Platform Support",
+      "recheck_minutes": 15
+    }
+  }
+}

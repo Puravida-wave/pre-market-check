@@ -1,0 +1,145 @@
+{
+  "case": "aapl-epsilon-break",
+  "kind": "typical",
+  "about": "Epsilon holds 41,000 shares of AAPL.OQ where the bookings and the extractor hold 42,000, and a manual buy of 5,000 does not explain the gap.",
+  "day": "practice",
+  "trading_date": "2026-11-04",
+  "input": {
+    "items": [
+      {
+        "item_id": "2:AAPL.OQ",
+        "state": "discrepancy",
+        "observed": "bookings - epsilon = +1000 shares, extractor - epsilon = +1000 shares, break notional USD 231,870",
+        "expected": "bookings, epsilon and extractor positions match, or the difference has an identified explanation"
+      },
+      {
+        "item_id": "2b:MT-0004514",
+        "state": "discrepancy",
+        "observed": "AAPL.OQ Buy 5000 (signed +5000), no CA reference",
+        "expected": "a manual trade with a corporate-action reference matches a position break; one without a reference does not sit on an unexplained break"
+      }
+    ],
+    "rows": [
+      {
+        "file": "manual_trades_check.csv",
+        "line": 1,
+        "text": "sid,dpfmId,ric,q,side,d,ca,book,clr"
+      },
+      {
+        "file": "manual_trades_check.csv",
+        "line": 4,
+        "text": "MT-0004514,00034567,AAPL.OQ,5000,Buy,2026-11-03,,EQ-US-01,JPMS"
+      },
+      {
+        "file": "position_bookings.csv",
+        "line": 1,
+        "text": "ric,USDprice,backOfficePosition"
+      },
+      {
+        "file": "position_bookings.csv",
+        "line": 5,
+        "text": "AAPL.OQ,231.87,42000"
+      },
+      {
+        "file": "position_epsilon.csv",
+        "line": 1,
+        "text": "dpfmId,epsilonPosition"
+      },
+      {
+        "file": "position_epsilon.csv",
+        "line": 5,
+        "text": "00034567,41000"
+      },
+      {
+        "file": "position_extractor.csv",
+        "line": 1,
+        "text": "dpfmId,ric,extractorPosition,ExchangeCode"
+      },
+      {
+        "file": "position_extractor.csv",
+        "line": 5,
+        "text": "00034567,AAPL.OQ,42000,XNAS"
+      }
+    ],
+    "context": [
+      {
+        "file": "context/handover.md",
+        "line": 16,
+        "text": "4. Compliance asked for AAPL.OQ to be restricted from today (RISK-1043). Approval was still outstanding at handover."
+      }
+    ]
+  },
+  "expected": {
+    "skill": "position-break",
+    "title": "AAPL.OQ position break +1000 shares with unexplained manual trade",
+    "check": "2, 2b",
+    "market_session": "pre_open (XNAS, 405 min to open)",
+    "scope": "security AAPL.OQ (dpfmId 00034567)",
+    "observed": "extractor 42000, epsilon 41000, bookings 42000 — break +1000 shares (USD 231,870). Manual trade MT-0004514 Buy 5000, no CA reference, does not match the break quantity.",
+    "expected": "positions match; manual trades without CA reference do not sit on an unexplained break",
+    "state": "discrepancy",
+    "blocking": true,
+    "item_ids": [
+      "2:AAPL.OQ",
+      "2b:MT-0004514"
+    ],
+    "citations": [
+      {
+        "file": "position_extractor.csv",
+        "line": 5,
+        "field": "extractorPosition",
+        "value": "42000"
+      },
+      {
+        "file": "position_epsilon.csv",
+        "line": 5,
+        "field": "epsilonPosition",
+        "value": "41000"
+      },
+      {
+        "file": "position_bookings.csv",
+        "line": 5,
+        "field": "backOfficePosition",
+        "value": "42000"
+      },
+      {
+        "file": "position_bookings.csv",
+        "line": 5,
+        "field": "USDprice",
+        "value": "231.87"
+      },
+      {
+        "file": "manual_trades_check.csv",
+        "line": 4,
+        "field": "q",
+        "value": "5000"
+      },
+      {
+        "file": "manual_trades_check.csv",
+        "line": 4,
+        "field": "ca",
+        "value": ""
+      },
+      {
+        "file": "manual_trades_check.csv",
+        "line": 4,
+        "field": "side",
+        "value": "Buy"
+      }
+    ],
+    "facts": [
+      "Extractor and bookings both show 42000 shares; epsilon shows 41000 — a +1000 share break (position_extractor.csv:5, position_epsilon.csv:5, position_bookings.csv:5)",
+      "Break notional is 1000 x 231.87 = USD 231,870 (position_bookings.csv:5)",
+      "Manual trade MT-0004514 is Buy 5000 AAPL.OQ with no CA reference (manual_trades_check.csv:4)",
+      "The trade quantity (5000) does not match the break quantity (1000)",
+      "Compliance asked for AAPL.OQ to be restricted (RISK-1043) — approval still outstanding (context/handover.md:16)"
+    ],
+    "hypotheses": [
+      "Epsilon may have failed to book a 1000-share portion of a trade, causing it to lag behind extractor and bookings"
+    ],
+    "explanation": "",
+    "next_action": "Execution desk to investigate the 1000-share epsilon shortfall for dpfmId 00034567. The manual trade does not explain the break.",
+    "recheck": "15 minutes",
+    "resolution_evidence": "Epsilon position updates to 42000, or an identified booking that accounts for the 1000-share difference"
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "findings.json: the Chief's findings for one day",
+  "description": "What the Chief writes to runs/<day>/findings.json. Each finding is routed to one skill, fits that skill's schema.json, and has the owner the routing table gives.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenario",
+    "findings"
+  ],
+  "properties": {
+    "scenario": {
+      "type": "string",
+      "pattern": "^\\w+$"
+    },
+    "trading_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "settings_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{12}$",
+      "description": "Copied from evidence.json: which settings the evidence was judged under. A cite check that finds the settings changed since says the findings that change made untrue are out of date, and does not fail them: it believes this only when the engine kept those settings. Anything else wrong in them still fails."
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "reviewed": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reviewed"
+      }
+    }
+  },
+  "$defs": {
+    "citation": {
+      "description": "Where a fact comes from. A cell of a CSV is cited by file, line, field and value. A line of context/ is cited by file, line and a quote copied from it.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "line",
+            "field",
+            "value"
+          ],
+          "properties": {
+            "file": {
+              "type": "string",
+              "pattern": "^[\\w./-]+\\.csv$"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 2,
+              "description": "The header is line 1."
+            },
+            "field": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ],
+              "description": "The cell as the file writes it. An empty cell is the empty string."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "line",
+            "quote"
+          ],
+          "properties": {
+            "file": {
+              "type": "string",
+              "pattern": "^(inputs/\\w+/)?context/[\\w.-]+$"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "quote": {
+              "type": "string",
+              "minLength": 12,
+              "description": "Words copied from that line."
+            }
+          }
+        }
+      ]
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_id",
+        "owner",
+        "skill",
+        "title",
+        "check",
+        "observed",
+        "expected",
+        "state",
+        "blocking",
+        "item_ids",
+        "citations",
+        "facts",
+        "hypotheses",
+        "next_action",
+        "recheck",
+        "resolution_evidence"
+      ],
+      "properties": {
+        "skill": {
+          "enum": [
+            "alerts-triage",
+            "borrow-followup",
+            "forecast-staleness",
+            "handover-reading",
+            "position-break",
+            "risk-instruction-trace"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300,
+          "description": "What is wrong, for which market, broker, security or system."
+        },
+        "check": {
+          "type": "string",
+          "pattern": "^[0-9]+[a-z]?(, [0-9]+[a-z]?)*$",
+          "description": "The check the finding is about, as the engine names it. A finding that joins checks lists them, the first one being its main one."
+        },
+        "market_session": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "observed": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the engine saw, copied from the item."
+        },
+        "expected": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The rule, copied from the item."
+        },
+        "state": {
+          "enum": [
+            "discrepancy",
+            "missing_evidence",
+            "technical_failure",
+            "known_explanation",
+            "not_yet_due"
+          ],
+          "description": "The most severe engine state among the items, or known_explanation when a documented cause is cited. Never completed, never not_applicable."
+        },
+        "blocking": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Null when the engine gave none."
+        },
+        "item_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]+[a-z]?:.+"
+          }
+        },
+        "citations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/citation"
+          }
+        },
+        "facts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "What was read, each ending with (file:line). Numbers are copied, never worked out."
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Guesses, each naming the fact it rests on. Empty when there are none."
+        },
+        "explanation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "next_action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recheck": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolution_evidence": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What a person would need to see to close it."
+        },
+        "suggested_route": {
+          "type": "string",
+          "pattern": "^[a-z][a-z_]*$",
+          "description": "A key of config/routing.json, never an owner's name."
+        },
+        "finding_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "thread_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The routing table names it (config/routing.json), never the model."
+        },
+        "route": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Only when the Chief chose a route of config/routing.json that the engine did not."
+        }
+      }
+    },
+    "reviewed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "verdict",
+        "citations"
+      ],
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "pattern": "^[0-9]+[a-z]?:.+"
+        },
+        "verdict": {
+          "type": "string",
+          "minLength": 1,
+          "description": "matches, expected or in order."
+        },
+        "note": {
+          "type": "string"
+        },
+        "citations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/citation"
+          }
+        }
+      }
+    }
+  }
+}

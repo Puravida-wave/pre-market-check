@@ -1,0 +1,25 @@
+{
+ "settings": [
+  {
+   "key": "borrow.min_approval_ratio",
+   "label": "Lowest share of a borrow request you accept",
+   "value": 0.85,
+   "set_by": "Ana Ruiz",
+   "set_at": "2026-12-01T21:36:56Z",
+   "why": "The room's number",
+   "file": "config/thresholds.json",
+   "story_at": "07:46"
+  },
+  {
+   "key": "recheck.borrow_broker_side",
+   "label": "Check a broker again after",
+   "value": 10,
+   "unit": "minutes",
+   "set_by": "Ana Ruiz",
+   "set_at": "2026-12-01T21:36:56Z",
+   "why": "",
+   "file": "config/routing.json",
+   "story_at": "07:45"
+  }
+ ]
+}

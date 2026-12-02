@@ -1,0 +1,91 @@
+{
+ "alert_levels": [
+  "Critical",
+  "Error"
+ ],
+ "borrow_limit": null,
+ "locked_actions": [
+  {
+   "action": "Edit the morning's files",
+   "hook": "The morning's files are evidence as they arrived. Nobody edits them.",
+   "deny": "Edit(/inputs/**)"
+  },
+  {
+   "action": "Set a limit",
+   "hook": "The limits belong to the desk. A person sets them with ./pm set.",
+   "deny": "Bash(python3 -m premarket set *)"
+  },
+  {
+   "action": "Approve or reject a draft",
+   "hook": "Only a named person approves.",
+   "deny": "Bash(python3 -m premarket approve *)"
+  },
+  {
+   "action": "Confirm an explanation",
+   "hook": "Only a named person confirms an explanation you wrote.",
+   "deny": "Bash(python3 -m premarket confirm *)"
+  },
+  {
+   "action": "Change when it runs",
+   "hook": "When it runs is the desk's decision.",
+   "deny": "Bash(python3 -m premarket schedule *)"
+  },
+  {
+   "action": "Score its own work",
+   "hook": "scoring a run against the answer keys is the person's test of your work.",
+   "deny": "Bash(python3 -m premarket score *)"
+  },
+  {
+   "action": "Acknowledge an alert",
+   "hook": "Acknowledging an alert belongs to a person.",
+   "deny": "None: the guard alone holds it."
+  }
+ ],
+ "owners": [
+  {
+   "route": "borrow_broker_side",
+   "owner": "Broker"
+  },
+  {
+   "route": "connection_broker_side",
+   "owner": "Broker"
+  },
+  {
+   "route": "market_access",
+   "owner": "ATI"
+  },
+  {
+   "route": "feed_connectivity",
+   "owner": "Platform Support"
+  },
+  {
+   "route": "alpha_or_forecasting",
+   "owner": "Forecasting support"
+  },
+  {
+   "route": "t0_threshold_breach",
+   "owner": "Senior Execution"
+  },
+  {
+   "route": "risk_instruction",
+   "owner": "Execution desk"
+  },
+  {
+   "route": "default",
+   "owner": "Execution desk"
+  },
+  {
+   "route": "borrow_under_approval",
+   "owner": "Broker"
+  }
+ ],
+ "answer_key": {
+  "written": true,
+  "by": "Ana Ruiz"
+ },
+ "job_card": {
+  "ready_by": "",
+  "owner": "Ana Ruiz",
+  "deputy": ""
+ }
+}

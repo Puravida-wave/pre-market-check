@@ -1,0 +1,16 @@
+{
+  "_readme": "The desk's own rules for who may decide what, and who gets what. People own this file; the agent may read it and must never change it. roles: what each role may decide in the app (approve_drafts: approve or reject a draft, decide_hold_or_trade: hold or trade a market). Nobody else may. sop_routes: the owner the desk's procedure gives each kind of escalation. Saving who you are in the app (Step 0) makes sure config/routing.json holds these owners.",
+  "roles": {
+    "aomc_analyst": {"label": "AOMC analyst", "may": ["approve_drafts"]},
+    "execution_trader": {"label": "Execution trader", "may": ["decide_hold_or_trade"]},
+    "engineer": {"label": "Engineer", "may": []}
+  },
+  "sop_routes": {
+    "feed_connectivity": "Platform Support",
+    "market_access": "ATI",
+    "borrow_broker_side": "Broker",
+    "borrow_under_approval": "Broker",
+    "alpha_or_forecasting": "Forecasting support",
+    "risk_instruction": "Execution desk"
+  }
+}

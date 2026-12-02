@@ -1,0 +1,56 @@
+/* The run as a flow: Code, then the agents inside the guard, then the person and the recheck. Three colours: grey for Code, cream for the agents, mint for the person. */
+.flow { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.flow-stats { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-5); padding: var(--space-3) var(--space-4); border-radius: var(--radius); background: var(--inset); font-size: var(--text-md); line-height: var(--lh-md); }
+.flow-stats p { margin: 0; }
+.flow-stats-head { display: flex; align-items: baseline; gap: var(--space-2); }
+.flow-run { padding: 1px var(--space-2); border-radius: var(--radius-full); background: var(--panel); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.flow-big b { font-size: var(--text-xl); line-height: var(--lh-xl); }
+.flow-big span { margin-left: var(--space-2); color: var(--muted); font-size: var(--text-sm); }
+.flow-legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.flow-legend-h { color: var(--muted); font-size: var(--text-sm); }
+.flow-state { display: inline-flex; align-items: center; gap: 4px; padding: 1px var(--space-2); border-radius: var(--radius-full); background: var(--panel); font-size: var(--text-sm); }
+.flow-line { flex-basis: 100%; color: var(--muted); font-size: var(--text-sm); }
+
+.flow-lane { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--who-code-bg); }
+.flow-lane[data-lane="code"] { background: var(--inset); }
+.flow-lane[data-lane="person"] { background: var(--who-person-bg); }
+.flow-guard { background: var(--who-agent-bg); background-image: repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in srgb, var(--who-agent-line) 45%, transparent) 11px 12px); }
+.flow-lane-h { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); font: var(--weight-semibold) var(--text-xs)/var(--lh-xs) var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.flow-guard-tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px var(--space-2); border-radius: var(--radius-full); background: var(--who-agent-line); color: var(--fg); letter-spacing: 0; text-transform: none; font-weight: var(--weight-regular); font-size: var(--text-sm); }
+.flow-agents { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.flow-nodes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--space-2) 22px; }
+.flow-nodes > li { position: relative; }
+.flow-nodes > li + li::before { content: "→" / ""; position: absolute; left: -17px; top: 50%; transform: translateY(-50%); color: var(--dim); font-size: var(--text-sm); }
+.flow-node { width: 176px; display: flex; }
+.flow-node > button, .flow-node:not(:has(> button)) { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: var(--space-2) var(--space-3); border: none; border-radius: var(--radius); background: var(--panel); color: var(--fg); text-align: left; font: inherit; box-shadow: var(--shadow-card); }
+.flow-node > button { cursor: pointer; }
+.flow-node > button:hover { background: var(--btn-ghost-bg-hover); }
+.flow-node[data-who="agent"] > button, .flow-node[data-who="agent"]:not(:has(> button)) { background: var(--who-agent-bg); }
+.flow-node[data-who="person"] > button { background: var(--who-person-bg); }
+.flow-node[data-selected] > button { background: var(--accent-soft); }
+.flow-node[data-status="idle"] .flow-title { color: var(--muted); }
+.flow-head { display: flex; align-items: flex-start; gap: var(--space-2); width: 100%; }
+.flow-title { flex: 1; font: var(--weight-medium) var(--text-md)/var(--lh-sm) var(--font-sans); color: var(--fg-strong); }
+.flow-who { flex: none; width: 18px; height: 18px; display: grid; place-items: center; border-radius: var(--radius-full); background: var(--inset); color: var(--muted); }
+.flow-who svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.flow-mark { flex: none; width: 18px; height: 18px; display: grid; place-items: center; border-radius: var(--radius-full); background: var(--done); color: #fff; }
+.flow-mark svg { width: 12px; height: 12px; }
+.flow-mark[data-status="waiting"] { background: var(--wait); }
+.flow-mark[data-status="failed"] { background: var(--fail); }
+.flow-mark[data-status="out_of_date"] { background: var(--wait); }
+.flow-mark[data-status="active"] { background: var(--run); }
+.flow-tag { font-size: var(--text-xs); line-height: var(--lh-xs); font-weight: var(--weight-medium); color: var(--accent-text); }
+.flow-method { font-size: var(--text-xs); line-height: var(--lh-xs); color: var(--muted); }
+.flow-sub { font-size: var(--text-xs); line-height: var(--lh-xs); color: var(--fg); }
+.flow-check { font-size: var(--text-xs); line-height: var(--lh-xs); color: var(--accent-text); }
+.flow-check[data-ok="false"] { color: var(--danger-fg); }
+.flow-loop { margin: 0; padding-left: var(--space-3); font-size: var(--text-sm); line-height: var(--lh-sm); color: var(--muted); }
+.flow-loop::before { content: "↺ "; }
+.flow-exec { margin: 0; display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--muted); }
+.flow-exec i { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--idle); }
+.flow-exec[data-tone="run"] i { background: var(--run); }
+.flow-exec[data-tone="done"] i { background: var(--done); }
+.flow-exec[data-tone="wait"] i { background: var(--wait); }
+.flow-exec[data-tone="fail"] i { background: var(--fail); }
+.flow-key { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); font-size: var(--text-sm); }

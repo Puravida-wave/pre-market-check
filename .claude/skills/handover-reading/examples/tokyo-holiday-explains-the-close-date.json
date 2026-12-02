@@ -1,0 +1,95 @@
+{
+  "case": "tokyo-holiday-explains-the-close-date",
+  "kind": "known_explanation",
+  "about": "7203.T closed on 2026-11-02 because Tokyo did not trade on 3 Nov: the handover says so and the trading hours agree.",
+  "day": "practice",
+  "trading_date": "2026-11-04",
+  "input": {
+    "items": [
+      {
+        "item_id": "1:7203.T",
+        "state": "known_explanation",
+        "observed": "qtg 2895.5, bbg 2895.5 (0.0 bps), reu 2895.0 (1.7 bps), date 2026-11-02 (expected 2026-11-02)",
+        "expected": "QTG within 5 bps of Bloomberg and Reuters, dated the previous valid session"
+      }
+    ],
+    "rows": [
+      {
+        "file": "close_price_check.csv",
+        "line": 1,
+        "text": "id,date,qtg,bbg,reu"
+      },
+      {
+        "file": "close_price_check.csv",
+        "line": 6,
+        "text": "7203.T,2026-11-02,2895.5,2895.5,2895.0"
+      },
+      {
+        "file": "trading_hours.csv",
+        "line": 1,
+        "text": "Env,Region,Timestamp,Cycle,TradingDate,Name,TradingHours.IsValidDay,TradingHours.ContinuousOpenTimeUtc,TradingHours.ContinuousCloseTimeUtc"
+      },
+      {
+        "file": "trading_hours.csv",
+        "line": 5,
+        "text": "PROD,APAC,2026-11-02T22:00:00Z,1,2026-11-03,XTKS,False,,"
+      },
+      {
+        "file": "trading_hours.csv",
+        "line": 6,
+        "text": "PROD,APAC,2026-11-03T22:00:00Z,1,2026-11-04,XTKS,True,2026-11-04T00:00:00Z,2026-11-04T06:30:00Z"
+      }
+    ],
+    "context": [
+      {
+        "file": "context/handover.md",
+        "line": 7,
+        "text": "1. XTKS did not trade on 3 Nov (Culture Day). Prior-session closes for Tokyo names are dated 2 Nov."
+      }
+    ]
+  },
+  "expected": {
+    "skill": "handover-reading",
+    "title": "7203.T close date 2026-11-02 explained by XTKS holiday",
+    "check": "1",
+    "market_session": "in_session (XTKS)",
+    "scope": "security 7203.T",
+    "observed": "Close date is 2026-11-02 (one day older than expected 2026-11-03)",
+    "expected": "close dated the previous valid session",
+    "state": "known_explanation",
+    "blocking": false,
+    "item_ids": [
+      "1:7203.T"
+    ],
+    "citations": [
+      {
+        "file": "close_price_check.csv",
+        "line": 6,
+        "field": "date",
+        "value": "2026-11-02"
+      },
+      {
+        "file": "trading_hours.csv",
+        "line": 5,
+        "field": "TradingHours.IsValidDay",
+        "value": "False"
+      },
+      {
+        "file": "trading_hours.csv",
+        "line": 5,
+        "field": "TradingDate",
+        "value": "2026-11-03"
+      }
+    ],
+    "facts": [
+      "XTKS did not trade on 2026-11-03 (trading_hours.csv:5, IsValidDay False)",
+      "Handover confirms: 'XTKS did not trade on 3 Nov (Culture Day). Prior-session closes for Tokyo names are dated 2 Nov.' (context/handover.md:7)",
+      "QTG 2895.5, Bloomberg 2895.5, Reuters 2895.0 — within tolerance (close_price_check.csv:6)"
+    ],
+    "hypotheses": [],
+    "explanation": "2026-11-03 was Culture Day (XTKS holiday), so the previous valid session is 2026-11-02. The close date is correct.",
+    "next_action": "No action required",
+    "recheck": "none",
+    "resolution_evidence": "Would still confirm: check that XTKS traded normally on 2026-11-04 (it has, per trading_hours.csv:6 IsValidDay True)"
+  }
+}

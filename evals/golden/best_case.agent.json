@@ -1,0 +1,11 @@
+{
+  "_readme": "Expected findings for the best case, as a first draft for the desk to correct. On a clean morning the agent should explain one change, report what is explained and what is not yet due, and raise nothing else. The agent is not allowed to read this file.",
+  "expected_findings": [
+    {"name": "ALPHA_CARRY_04 strength change explained by release REL-2287", "item_ids_any": ["9:ALPHA_CARRY_04:APAC"], "state": "known_explanation", "blocking": false},
+    {"name": "Toyota close dated 2 Nov, Tokyo holiday", "item_ids_any": ["1:7203.T"], "state": "known_explanation"},
+    {"name": "Rejected instruction RI-000783, live value unchanged", "item_ids_any": ["6b:RI-000783"], "state": "known_explanation"}
+  ],
+  "expected_reviews": [
+    {"item_id": "6b:RI-000781", "verdict": "matches"}
+  ]
+}

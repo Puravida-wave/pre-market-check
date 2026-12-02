@@ -1,0 +1,24 @@
+# Lint rules for the pre-market agent. Run by .github/workflows/ci.yml with a pinned ruff (see RUFF_VERSION there).
+# Run it yourself:   pip install ruff==0.17.6   then   ruff check .
+#
+# The rule set is deliberately small. It finds real mistakes (a name that is never defined, an import nobody uses, a
+# string escape that does nothing) and stays out of style. There is no formatter and no line length rule: the code
+# was written to be read, and a tool must not reflow it. Widen the set one rule at a time, when the code already
+# passes it.
+target-version = "py39"          # the oldest Python the engine supports (premarket/ready.py: MINIMUM_PYTHON)
+extend-exclude = ["premarket/webapp/node_modules", "runs"]
+# Keep ruff's cache out of the repo: it is full of paths that name the machine's home folder, and no file in the
+# repo may do that.
+cache-dir = "~/.cache/ruff"
+
+[lint]
+select = [
+    "F",    # pyflakes: undefined names, unused imports and variables, redefinitions
+    "E9",   # pycodestyle: the file cannot be read or parsed
+    "W6",   # pycodestyle: deprecated and invalid escapes in strings (W605)
+]
+# Left off on purpose, with what the code looks like today (ruff 0.17.6):
+#   I      import sorting: 65 import blocks are unsorted. Turn it on only together with one `ruff check --select I --fix`.
+#   E7     style: 9 lambda assignments (E731), 5 ambiguous names (E741), 4 semicolons (E702). (E4 is clean today and
+#          could be added.)
+#   E501   line length: thousands of lines are longer than 120.

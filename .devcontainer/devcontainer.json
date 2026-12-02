@@ -1,0 +1,44 @@
+{
+  // The workshop DevPod: Python 3.11 (the engine needs 3.9 or later), Node 22 (only to rebuild the app's screen),
+  // Claude Code from Anthropic's native installer, and the app's port forwarded. Nothing here signs anyone in.
+  // Opened with DevPod, VS Code Dev Containers or GitHub Codespaces. What a person does first is in .devcontainer/step0.txt.
+  "name": "Pre-market agent workshop",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "hostRequirements": { "cpus": 2, "memory": "4gb" },
+
+  // The app (./pm app) listens on 127.0.0.1:8765 inside the container and accepts only that port, so VS Code must
+  // forward 8765 to 8765 (requireLocalPort). Keep the forwarded port private: the app's Claude Code panel is a real shell.
+  "forwardPorts": [8765],
+  "portsAttributes": {
+    "8765": {
+      "label": "Pre-market app (keep private)",
+      "protocol": "http",
+      "onAutoForward": "notify",
+      "requireLocalPort": true
+    }
+  },
+
+  // Once, when the container is made: install Claude Code, then look at the machine. `./pm ready` only looks, and the
+  // `|| true` keeps a FIX line from failing the build: the person fixes it in Step 0. It never signs anyone in.
+  // Claude Code lands in ~/.local/bin, and post-create.sh puts that on the PATH of new terminals. No absolute home folder
+  // is written in this file: no file in the repo names a home folder.
+  "postCreateCommand": "bash .devcontainer/post-create.sh && (./pm ready || true)",
+  // Each time VS Code attaches: say what Step 0 is.
+  "postAttachCommand": "cat .devcontainer/step0.txt",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "ms-python.python"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python3",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}

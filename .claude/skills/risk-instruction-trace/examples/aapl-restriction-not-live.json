@@ -1,0 +1,106 @@
+{
+  "case": "aapl-restriction-not-live",
+  "kind": "typical",
+  "about": "Instruction RI-000782 asks for AAPL.OQ to be restricted. Its change has no approver and the live settings hold no AAPL.OQ row, so it never went live.",
+  "day": "practice",
+  "trading_date": "2026-11-04",
+  "input": {
+    "items": [
+      {
+        "item_id": "6b:RI-000782",
+        "state": "discrepancy",
+        "observed": "instruction RI-000782 (Open, ticket RISK-1043): \"Add AAPL.OQ to restricted list pending compliance review\"; CHG-20261104-0002 is not approved (no approving user); CHG-20261104-0002 is not in risk_settings_check (not entered)",
+        "expected": "each instruction effective today has an approved change that was entered, and each entered change has an instruction"
+      }
+    ],
+    "rows": [
+      {
+        "file": "risk_instruction_changes.csv",
+        "line": 1,
+        "text": "changeId,universeId,fieldId,objectId,objectName,settingDate,value,requestTime,jiraTicket,requestingUser,approvingUser,operation,rejected,approvalTime,universe,regionCode,field,sd"
+      },
+      {
+        "file": "risk_instruction_changes.csv",
+        "line": 3,
+        "text": "CHG-20261104-0002,U-US-EQ,F-RESTRICT,00034567,AAPL.OQ,2026-11-04,True,2026-11-03T20:11:48Z,RISK-1043,mlee,,Insert,False,,US Equity,US,IsRestricted,2026-11-04"
+      },
+      {
+        "file": "risk_instructions.csv",
+        "line": 1,
+        "text": "iid,started,state,ended,typ,subject,details,effective,ref,action,shifts,initiator,pm,actionee,url,eff_d"
+      },
+      {
+        "file": "risk_instructions.csv",
+        "line": 3,
+        "text": "RI-000782,2026-11-03T20:05:00Z,Open,,Restriction,Restrict AAPL.OQ,Add AAPL.OQ to restricted list pending compliance review,2026-11-04T00:00:00Z,00452,Insert,0,mlee,dchen,,https://jira.example.com/browse/RISK-1043,2026-11-04"
+      }
+    ],
+    "context": [
+      {
+        "file": "context/handover.md",
+        "line": 16,
+        "text": "4. Compliance asked for AAPL.OQ to be restricted from today (RISK-1043). Approval was still outstanding at handover."
+      }
+    ]
+  },
+  "expected": {
+    "skill": "risk-instruction-trace",
+    "title": "RI-000782: AAPL.OQ restriction not approved or entered — compliance risk",
+    "check": "6b",
+    "market_session": "pre_open (XNAS, 405 min to open)",
+    "scope": "instruction RI-000782 (AAPL.OQ, RISK-1043)",
+    "observed": "Instruction Open, effective 2026-11-04: 'Add AAPL.OQ to restricted list pending compliance review'. CHG-20261104-0002 has no approving user and is not in risk_settings_check.",
+    "expected": "each instruction effective today has an approved change that was entered",
+    "state": "discrepancy",
+    "blocking": true,
+    "item_ids": [
+      "6b:RI-000782"
+    ],
+    "citations": [
+      {
+        "file": "risk_instructions.csv",
+        "line": 3,
+        "field": "state",
+        "value": "Open"
+      },
+      {
+        "file": "risk_instructions.csv",
+        "line": 3,
+        "field": "details",
+        "value": "Add AAPL.OQ to restricted list pending compliance review"
+      },
+      {
+        "file": "risk_instructions.csv",
+        "line": 3,
+        "field": "eff_d",
+        "value": "2026-11-04"
+      },
+      {
+        "file": "risk_instruction_changes.csv",
+        "line": 3,
+        "field": "approvingUser",
+        "value": ""
+      },
+      {
+        "file": "risk_instruction_changes.csv",
+        "line": 3,
+        "field": "approvalTime",
+        "value": ""
+      }
+    ],
+    "facts": [
+      "Instruction RI-000782 is Open with no end timestamp, effective 2026-11-04 (risk_instructions.csv:3)",
+      "Change CHG-20261104-0002 (IsRestricted=True for AAPL.OQ) has no approving user and no approval time (risk_instruction_changes.csv:3)",
+      "CHG-20261104-0002 does not appear in risk_settings_check.csv — the restriction was not entered into live settings",
+      "Handover confirms approval was outstanding at handover (context/handover.md:16)"
+    ],
+    "hypotheses": [
+      "The restriction request was submitted but never approved, so AAPL.OQ is currently unrestricted and tradeable despite the compliance request"
+    ],
+    "explanation": "",
+    "next_action": "Escalate to compliance (dchen, listed as pm) to approve or close the instruction before the session. AAPL.OQ is currently unrestricted.",
+    "recheck": "15 minutes",
+    "resolution_evidence": "Either a new row in risk_settings_check.csv for AAPL.OQ with IsRestricted=True, or the instruction RI-000782 moved to Closed/Rejected with documented reason",
+    "suggested_route": "risk_instruction"
+  }
+}

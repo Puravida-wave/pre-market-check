@@ -1,0 +1,87 @@
+{
+  "case": "ubs-delay-is-documented-but-not-an-answer",
+  "kind": "missing_evidence",
+  "about": "The handover says UBS called to say its file is late and due by 08:15Z. That is a documented cause, but the approved amount is still empty, so the state stays missing evidence.",
+  "day": "practice",
+  "trading_date": "2026-11-04",
+  "input": {
+    "items": [
+      {
+        "item_id": "3:UBS",
+        "state": "missing_evidence",
+        "observed": "requested 42000000, approved is empty (no response)",
+        "expected": "approved borrow of at least 0.85 of requested"
+      }
+    ],
+    "rows": [
+      {
+        "file": "borrow_check.csv",
+        "line": 1,
+        "text": "PrimeBrokerBankName,BorrowUtilisationStats.RequestedBorrowDollars,BorrowUtilisationStats.ApprovedBorrowDollars"
+      },
+      {
+        "file": "borrow_check.csv",
+        "line": 5,
+        "text": "UBS,42000000,"
+      }
+    ],
+    "context": [
+      {
+        "file": "context/handover.md",
+        "line": 20,
+        "text": "5. UBS called at 06:40Z: their borrow response file is delayed on their side and is expected by 08:15Z."
+      }
+    ]
+  },
+  "expected": {
+    "skill": "handover-reading",
+    "title": "UBS borrow response delayed — expected by 08:15Z",
+    "check": "3",
+    "market_session": "global",
+    "scope": "broker UBS",
+    "observed": "requested 42,000,000 USD, approved is empty (no response)",
+    "expected": "an approved amount from every broker that was asked",
+    "state": "missing_evidence",
+    "blocking": true,
+    "item_ids": [
+      "3:UBS"
+    ],
+    "citations": [
+      {
+        "file": "borrow_check.csv",
+        "line": 5,
+        "field": "BorrowUtilisationStats.RequestedBorrowDollars",
+        "value": "42000000"
+      },
+      {
+        "file": "borrow_check.csv",
+        "line": 5,
+        "field": "BorrowUtilisationStats.ApprovedBorrowDollars",
+        "value": ""
+      },
+      {
+        "file": "borrow_check.csv",
+        "line": 5,
+        "field": "PrimeBrokerBankName",
+        "value": "UBS"
+      },
+      {
+        "file": "context/handover.md",
+        "line": 20,
+        "quote": "UBS called at 06:40Z: their borrow response file is delayed on their side and is expected by 08:15Z."
+      }
+    ],
+    "facts": [
+      "UBS requested 42,000,000 and its approved amount is empty (borrow_check.csv:5)",
+      "UBS called at 06:40Z: its borrow response file is delayed on its side and is expected by 08:15Z (context/handover.md:20)"
+    ],
+    "hypotheses": [
+      "The file may arrive by 08:15Z as UBS said. This is a guess until the approved amount is in the file (context/handover.md:20)."
+    ],
+    "explanation": "",
+    "next_action": "Wait for UBS borrow response file, expected by 08:15Z per their call. Escalate if not received by then.",
+    "recheck": "08:15Z, then 15 minutes if still missing",
+    "resolution_evidence": "UBS borrow response arrives with an approved amount",
+    "suggested_route": "borrow_broker_side"
+  }
+}
