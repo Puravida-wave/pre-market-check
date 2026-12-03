@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { real } from '../test/real'
 import { clockLabel, hhmm, minutesOf, opensOf, plusMinutes } from './clock'
-import { ANSWER_LINES, CHAPTERS, CHAPTER_COUNT, PROMPT_USE_LABEL, RECHECK_CHOICES, RECHECK_DEFAULT, SETUP, chapterOf, clockOf, controlOf, firstNowTask, judgedAt, nextTask, stepsOf, supportPrompts, tasksOf, type Chapter } from './content'
+import { ANSWER_LINES, CHAPTERS, CHAPTER_COUNT, PROMPT_USE_LABEL, RECHECK_CHOICES, RECHECK_DEFAULT, SETUP, START_TASK, chapterOf, clockOf, controlOf, firstNowTask, judgedAt, nextTask, stepsOf, supportPrompts, tasksOf, type Chapter } from './content'
 
 /** The minutes of the Try now tasks of a chapter. */
 const nowMinutes = (c: Chapter): number => c.tasks.reduce((sum, t) => sum + (t.group === 'now' ? t.minutes ?? 0 : 0), 0)
@@ -453,6 +453,26 @@ describe('step 0, the set up before the morning', () => {
   it('names the chapter of the agents in the plural, because the morning run is the lead agent and its four helpers', () => {
     expect(chapterOf(4).name).toBe('The agents read')
     expect(chapterOf(4).tasks[0]!.body).toContain('A helper can only read')
+  })
+})
+
+describe('the tasks that read the full run', () => {
+  const marked = (chapters: Chapter[]) => chapters.flatMap((c) => c.tasks.flatMap((t, i) => (t.readsRun ? [`${c.n}.${i + 1}`] : [])))
+
+  it('are the reading of the findings in chapter 4, every task of chapter 6, and the score, the path and the grader of chapter 7', () => {
+    expect(marked(CHAPTERS)).toEqual(['4.3', '6.1', '6.2', '6.3', '6.4', '7.1', '7.2', '7.3'])
+  })
+
+  it('are never a step of the set up, the task that starts the run, or a task before it', () => {
+    expect(marked([SETUP])).toEqual([])
+    expect(chapterOf(START_TASK.chapter).tasks[START_TASK.task - 1]!.readsRun).toBeUndefined()
+    expect(marked(CHAPTERS.filter((c) => c.n <= START_TASK.chapter))).toEqual([])
+  })
+
+  it('know the task that starts the run from its button: Start the full run, the last task of chapter 1', () => {
+    expect(START_TASK).toEqual({ chapter: 1, task: 3 })
+    expect(chapterOf(1).tasks[2]!.action).toEqual({ kind: 'start', label: 'Start' })
+    expect(CHAPTERS.flatMap((c) => c.tasks).filter((t) => t.action?.kind === 'start')).toHaveLength(1)
   })
 })
 

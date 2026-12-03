@@ -5,6 +5,7 @@ import { Disclosure } from '../../components/ui'
 import { happenedFor, textOf, type Facts, type Happened } from '../../happened'
 import { isReady } from '../../happened/chapter0'
 import { isScored } from '../../happened/chapter7'
+import { runGap } from '../../happened/runGap'
 import { trailFor } from '../../happened/trail'
 import { visualFor } from '../../happened/visuals'
 import { entriesIn } from '../../lib/glossary'
@@ -38,6 +39,7 @@ import { RecheckForm } from './forms/RecheckForm'
 import { ScheduleForm } from './forms/ScheduleForm'
 import { ClaudeLiveStatus, ReadySummary } from './forms/SetupForms'
 import { LearningOutput } from './LearningOutput'
+import { RunNeeded } from './RunNeeded'
 import { Supports, type SupportId } from './Supports'
 
 /** What a form saves changes what other screens show: it asks them to read it again. */
@@ -168,7 +170,7 @@ export function ChapterView(props: Props) {
           : <p className="setup-banner" role="status">Set up isn't finished: <a href={formatRoute(chapterStart(0))}>go to Step 0</a>.</p>
         )}
         <div className="chapter-main">
-        <ExerciseCard chapter={c} task={task} day={facts.day} form={form} />
+        <ExerciseCard chapter={c} task={task} day={facts.day} form={form} notice={t.readsRun ? <RunNeeded gap={runGap(facts)} /> : null} />
         {starts && <AgentsAtWork agent={(mine.some(isRun) || agent?.running) && !(agent?.scenario && agent.scenario !== facts.day) ? agent : null} activity={mine.filter(isRun)} />}
         <Supports
           lead={Boolean(t.ask)}

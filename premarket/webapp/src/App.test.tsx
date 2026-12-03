@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { api } from './api'
 import type { ActivityEvent, AgentStatus, Meta } from './api/types'
 import { App } from './App'
+import { CHAPTERS } from './chapters/content'
 import { terminal } from './features/terminal/session'
 import { sessionStore } from './state/session'
 import { blocksResult } from './happened/chapter5'
@@ -1549,5 +1550,63 @@ describe('starting up', () => {
     vi.mocked(api.meta).mockResolvedValue({ ...meta, scenarios: [] })
     render(<App />)
     expect(await screen.findByText(/The server has no practice morning \(practice\)/)).toBeTruthy()
+  })
+})
+
+describe('the score, pressed before the answers are written', () => {
+  it('says to write the answers first, and draws no picture of a score that has no count of the answer key', async () => {
+    // What the server holds then: the agents' findings, and a score of the checks alone. No answer key is on file (the fixture's default).
+    const checksOnly = { text: 'Agent: not scored', lines: [{ label: 'Engine check states', got: 17, of: 18 }, { label: 'Engine item states', got: 76, of: 82 }] }
+    live.state = { ...live.state, runs: { practice: { status: 'ready', data: { ...real.run.saved, scorecard: checksOnly }, error: null } } }
+    await open('#/7/1')
+    expect(within(output()).getByText('Nothing to score yet: write your answers in chapter 5 first.')).toBeTruthy()
+    expect(within(output()).queryByText(/The scorer says/)).toBeNull()
+    expect(within(output()).queryByText('Your answer key, scored line by line')).toBeNull()
+    expect(within(output()).queryByText(/not on screen to show them/)).toBeNull()
+  })
+})
+
+describe('an exercise that reads the full run', () => {
+  const NOT_STARTED = 'The full run has not been started, so this exercise has nothing to read yet. Go to Start the full run: press Start there, or use the saved run.'
+  const needed = () => exercise().querySelector('.run-needed')
+
+  it('says the full run has not been started, with the way to the task that starts it, while only the checks have run', async () => {
+    await open('#/4/3')
+    expect(needed()!.textContent).toBe(NOT_STARTED)
+    expect(within(exercise()).getByRole('link', { name: 'Start the full run' }).getAttribute('href')).toBe('#/1/3')
+    // It is read before the prompt is sent: it sits above it.
+    expect(inOrder(needed()!, within(exercise()).getByRole('button', { name: 'Send to Claude' }))).toBe(true)
+  })
+
+  it('says it on every exercise that reads the run, and on no other', async () => {
+    for (const chapter of CHAPTERS) {
+      for (const [i, task] of chapter.tasks.entries()) {
+        await open(`#/${chapter.n}/${i + 1}`)
+        expect(needed()?.textContent, `${chapter.n}.${i + 1}`).toBe(task.readsRun ? NOT_STARTED : undefined)
+        cleanup()
+      }
+    }
+  })
+
+  it('says the agents are working, with nothing to press, while they work on this day', async () => {
+    live.state = { ...live.state, agent: { running: true, scenario: 'practice', started_at: '2026-11-04T07:50:00Z', last_text: 'Reading the flags.' } }
+    await open('#/6/4')
+    expect(needed()!.textContent).toBe('The agents are working now, so this exercise has nothing to read yet. They take between 2 and 15 minutes from the start.')
+    expect(within(needed() as HTMLElement).queryByRole('link')).toBeNull()
+  })
+
+  it('says nothing once the findings are there, the saved run\'s as much as the agents\' own', async () => {
+    live.state = { ...live.state, runs: { practice: { status: 'ready', data: real.run.saved, error: null } } }
+    for (const hash of ['#/4/3', '#/6/2', '#/6/4', '#/7/1']) {
+      await open(hash)
+      expect(needed(), hash).toBeNull()
+      cleanup()
+    }
+  })
+
+  it('says nothing while the run of the day has not been read', async () => {
+    live.state = { ...live.state, runs: {} }
+    await open('#/7/1')
+    expect(needed()).toBeNull()
   })
 })

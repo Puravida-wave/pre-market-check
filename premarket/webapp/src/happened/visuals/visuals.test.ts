@@ -369,6 +369,17 @@ describe('chapter 7: the scorecard line by line, and what changed', () => {
     expect(scoreVisual(run(), null)).toBeNull()
   })
 
+  it('is not drawn when the scorer scored only the checks, because no answer key was written: it has no count of the key to show', () => {
+    // What Score leaves when it is pressed before the answers are written: the two lines of the checks, and none of the answer key.
+    const checksOnly = { text: '', lines: [{ label: 'Engine check states', got: 17, of: 18 }, { label: 'Engine item states', got: 76, of: 82 }] }
+    const findings = { findings: [finding('3:UBS', 'missing_evidence', 'Broker')] }
+    expect(scoreVisual(run({ findings, scorecard: checksOnly }), null)).toBeNull()
+    // The same score is still on disk once the answers are written: until Score is pressed again there is no count of the key either.
+    expect(scoreVisual(run({ findings, scorecard: checksOnly }), key)).toBeNull()
+    // One count of the three is not a score of the key.
+    expect(scoreVisual(run({ findings, scorecard: { text: '', lines: [...checksOnly.lines, { label: 'Findings covered', got: 1, of: 3 }] } }), key)).toBeNull()
+  })
+
   it('compares the router at 07:45 and at 14:15', () => {
     const changes = '## Changed state: 1\n\n- `10:ENG-003`: not_yet_due -> discrepancy. Now: live, not running\n'
     const later = checks.map((c) => (c.check_id === '10' ? { ...c, items: c.items.map((i) => (i.item_id === '10:ENG-003' ? { ...i, state: 'discrepancy' as const, blocking: true } : i)) } : c))

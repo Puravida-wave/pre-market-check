@@ -5,6 +5,7 @@ import { itemOf } from './evidence'
 import { cityOf, downServices, engineNamed, marketOfEngine, regionOfEngine } from './markets'
 import { ATTENTION, GOOD, QUIET, capitalNumber, citeOfItem, numberWord, serviceWords } from './shared'
 import { alertsOf } from './alerts'
+import { hasFindings } from './runGap'
 import type { Facts, Happened, ItemCard, Note } from './types'
 
 /** The lines of the scorer's text that begin with a dash: where the run missed, or where a line is out of date and not a miss. */
@@ -26,15 +27,12 @@ function pathNote(run: RunState): Note[] {
   return [{ label: 'PATH', text: failed.length ? `The path check flagged: ${failed.map((c) => c.label).join('; ')}.` : 'The path check has no clear pass for reading before quoting.' }]
 }
 
-/** A run that has the agent's findings: only that has something to score. */
-const hasFindings = (run: RunState | null): boolean => (run?.findings?.findings.length ?? 0) > 0
-
 /** Whether the run is scored for real: there is a scorecard, from a run that has the agent's findings, against an answer key a person wrote. Anything less is not a score. */
 export const isScored = (run: RunState | null, keyExists: boolean): boolean => run?.scorecard != null && keyExists && hasFindings(run)
 
 /** After Score: how many lines of the answer key the run matched, for the problem, the outcome and the owner. */
 export function scoreResult(run: RunState | null, keyExists: boolean): Happened {
-  if (!hasFindings(run)) return { todo: "Nothing to score yet: the full run hasn't finished." }
+  if (!hasFindings(run)) return { todo: 'Nothing to score yet: the full run has written no findings.' }
   if (!keyExists) return { todo: 'Nothing to score yet: write your answers in chapter 5 first.' }
   const lines = run?.scorecard?.lines ?? []
   const found = lineLike(lines, /^findings covered/i)

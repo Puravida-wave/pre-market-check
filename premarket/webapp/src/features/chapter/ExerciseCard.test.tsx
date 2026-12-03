@@ -168,6 +168,24 @@ describe('the steps and the one control', () => {
   })
 })
 
+describe('the line the page hands the card', () => {
+  it('shows it under the lead line and above the control, on a task with a prompt and on one with a form', () => {
+    render(<ExerciseCard chapter={chapterOf(4)} task={3} day="practice" form={null} notice={<p role="status">The full run has not been started.</p>} />)
+    const follows = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
+    const notice = within(card()).getByText('The full run has not been started.')
+    expect(follows(card().querySelector('.task-body')!, notice)).toBe(true)
+    expect(follows(notice, within(card()).getByRole('button', { name: 'Send to Claude' }))).toBe(true)
+    cleanup()
+    render(<ExerciseCard chapter={chapterOf(6)} task={4} day="practice" form={<p>The drafts</p>} notice={<p className="run-needed">Nothing to read yet.</p>} />)
+    expect(follows(card().querySelector('.run-needed')!, within(card()).getByText('The drafts'))).toBe(true)
+  })
+
+  it('shows nothing extra when the page hands it none', () => {
+    show(4, 3)
+    expect(card().querySelector('.run-needed')).toBeNull()
+  })
+})
+
 describe('a task that Claude Code does', () => {
   const ASKS = chapterOf(1).tasks[0]!.ask!
   // The screen of Claude Code 2.1.333 waiting at the empty prompt line, word for word: the only screen a prompt is typed into.

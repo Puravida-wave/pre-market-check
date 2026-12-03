@@ -698,9 +698,9 @@ describe('chapter 7: right every time', () => {
   const scorecard = (got: number) => ({ text: '', lines: [{ label: 'Findings covered', got, of: 5 }, { label: 'States right', got, of: 5 }, { label: 'Owners right', got, of: 5 }] })
 
   it('has nothing to score before the full run has finished, whatever a scorecard says, and nothing without an answer key', () => {
-    expect(todo(at(7, 1, withRun()))).toBe("Nothing to score yet: the full run hasn't finished.")
-    expect(todo(at(7, 1, { ...withRun({ scorecard: scorecard(0) }), answerKey: key }))).toBe("Nothing to score yet: the full run hasn't finished.")
-    expect(todo(at(7, 1, withRun({ findings: { findings: [] } })))).toBe("Nothing to score yet: the full run hasn't finished.")
+    expect(todo(at(7, 1, withRun()))).toBe('Nothing to score yet: the full run has written no findings.')
+    expect(todo(at(7, 1, { ...withRun({ scorecard: scorecard(0) }), answerKey: key }))).toBe('Nothing to score yet: the full run has written no findings.')
+    expect(todo(at(7, 1, withRun({ findings: { findings: [] } })))).toBe('Nothing to score yet: the full run has written no findings.')
     expect(todo(at(7, 1, withRun({ findings: cited, scorecard: scorecard(0) })))).toBe('Nothing to score yet: write your answers in chapter 5 first.')
   })
 

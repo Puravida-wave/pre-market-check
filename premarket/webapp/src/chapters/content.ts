@@ -65,6 +65,8 @@ export interface Task {
   live?: true
   /** The prompt a person sends to Claude Code from the page. Claude does the task in the terminal under the exercise, and the button is the way without it. */
   ask?: string
+  /** The task reads what the full run wrote: the agents' findings and their drafts. Until the day has findings it has nothing to read, and says so. */
+  readsRun?: true
 }
 
 export interface Chapter {
@@ -156,7 +158,7 @@ export const CHAPTERS: Chapter[] = [
       task({
         label: 'CHECK', minutes: 3, title: 'Check the helpers', ask: "Which of the helpers could change a file? Show me each one's tools line.", learn: "A helper's tools line decides what it can touch. Every helper here can only read.", body: 'Each helper covers one area of the morning, and its tools line says what it may touch. Send the prompt and read each tools line.', guess: 'Guess first: which of them could change a file?',
       }),
-      task({ label: 'READ', minutes: 3, title: 'Read what it looks into', ask: "From runs/practice/findings.json list the findings about AAPL. For each one give the facts with their file and line, and the guess. Then open one cited line yourself and show me what it says. If there are no findings yet, say so: the agents have not finished.", learn: "Every flag has a file and a line you can open yourself.", body: 'Send the prompt. Claude lists what the agents found about AAPL, each fact with its file and line. Then open one cited line yourself in Files.', guess: 'Guess first: which flags share a name?' }),
+      task({ label: 'READ', minutes: 3, readsRun: true, title: 'Read what it looks into', ask: "From runs/practice/findings.json list the findings about AAPL. For each one give the facts with their file and line, and the guess. Then open one cited line yourself and show me what it says. If there are no findings yet, say so: the agents have not finished.", learn: "Every flag has a file and a line you can open yourself.", body: 'Send the prompt. Claude lists what the agents found about AAPL, each fact with its file and line. Then open one cited line yourself in Files.', guess: 'Guess first: which flags share a name?' }),
     ],
   },
   {
@@ -173,29 +175,29 @@ export const CHAPTERS: Chapter[] = [
   {
     n: 6, name: 'Check, route, decide', title: 'Check every number, route it, decide it', clock: '07:52', minutes: 8,
     tasks: [
-      task({ label: 'READ', group: 'later', title: 'Read the London finding', learn: "Facts cite a file and line, guesses are labelled, and the owners table picks who gets it.", body: 'The agent labelled what it knows and what it only suspects, each with its file and line. The owner comes from the desk\'s table, not from the agent.' }),
+      task({ label: 'READ', group: 'later', readsRun: true, title: 'Read the London finding', learn: "Facts cite a file and line, guesses are labelled, and the owners table picks who gets it.", body: 'The agent labelled what it knows and what it only suspects, each with its file and line. The owner comes from the desk\'s table, not from the agent.' }),
       task({
-        label: 'TEST', minutes: 3, title: 'Break one number and watch the check stop it', ask: "Change the heartbeat in the London finding to 0.5 and run the number check. Then put it back.", learn: "Code reopens every number at its source, so a wrong one is stopped.", body: 'Send the prompt. Claude changes one number in the London finding and runs the number check. Code reopens the file, so the check fails even if Claude does not notice.',
+        label: 'TEST', minutes: 3, readsRun: true, title: 'Break one number and watch the check stop it', ask: "Change the heartbeat in the London finding to 0.5 and run the number check. Then put it back.", learn: "Code reopens every number at its source, so a wrong one is stopped.", body: 'Send the prompt. Claude changes one number in the London finding and runs the number check. Code reopens the file, so the check fails even if Claude does not notice.',
         action: { kind: 'cite', label: 'Run the number check' },
       }),
-      task({ label: 'JUDGE', minutes: 2, live: true, title: 'Let the judge mark the drafts', learn: "The judge marks how a draft reads. It can hold the wording, never a finding.", body: 'Press the button. The judge reads each draft three times and marks it on every question of the marking guide. It sees only the draft, never the files.', action: { kind: 'judge', label: 'Run the judge' } }),
-      task({ label: 'DECIDE', minutes: 3, title: 'Decide one draft under your name', learn: "A named person approves the exact text. Any edit sends it back.", body: 'Read the draft in full and approve or reject it under your own name. This is the daily action.', form: { kind: 'drafts' } }),
+      task({ label: 'JUDGE', minutes: 2, live: true, readsRun: true, title: 'Let the judge mark the drafts', learn: "The judge marks how a draft reads. It can hold the wording, never a finding.", body: 'Press the button. The judge reads each draft three times and marks it on every question of the marking guide. It sees only the draft, never the files.', action: { kind: 'judge', label: 'Run the judge' } }),
+      task({ label: 'DECIDE', minutes: 3, readsRun: true, title: 'Decide one draft under your name', learn: "A named person approves the exact text. Any edit sends it back.", body: 'Read the draft in full and approve or reject it under your own name. This is the daily action.', form: { kind: 'drafts' } }),
     ],
   },
   {
     n: 7, name: 'Right every time', title: 'Is it right every time?', clock: '14:15', minutes: 5,
     tasks: [
       task({
-        label: 'SCORE', minutes: 2, title: 'Score the run against your answers', learn: "Score every line on its own, against answers written first.", body: 'Press Score. Each line of your answer key is compared with the run.',
+        label: 'SCORE', minutes: 2, readsRun: true, title: 'Score the run against your answers', learn: "Score every line on its own, against answers written first.", body: 'Press Score. Each line of your answer key is compared with the run.',
         prompts: [{ use: 'optional', text: 'I have scored the run. Read runs/practice/scorecard.md and explain each miss in plain words. Which one matters most to the desk?' }],
         action: { kind: 'score', label: 'Score' },
       }),
       task({
-        label: 'PATH', group: 'later', title: 'Check the path it took', learn: "Check the path, not only the answer. A right answer can hide a missed step.", body: 'Did it read each file before quoting it, and run the number check last?',
+        label: 'PATH', group: 'later', readsRun: true, title: 'Check the path it took', learn: "Check the path, not only the answer. A right answer can hide a missed step.", body: 'Did it read each file before quoting it, and run the number check last?',
         prompts: [optional('I have checked the path. Read runs/practice/path.md and tell me in plain words where it skipped a step.')],
         action: { kind: 'path', label: 'Check the path' },
       }),
-      task({ label: 'GRADER', group: 'later', title: "Read the AI grader's marks for one draft", learn: "A person checks the AI grader too: say where you disagree with its marks.", body: 'Do you agree with them?', action: { kind: 'judge', label: 'Run the judge' } }),
+      task({ label: 'GRADER', group: 'later', readsRun: true, title: "Read the AI grader's marks for one draft", learn: "A person checks the AI grader too: say where you disagree with its marks.", body: 'Do you agree with them?', action: { kind: 'judge', label: 'Run the judge' } }),
       task({ label: '14:15', minutes: 3, title: 'Run New York at 14:15', learn: "Try a time the agents haven't seen. The same files give a different answer at 14:15.", body: 'Move the clock to 14:15 and check again. Same files, later time.', guess: 'Guess first: what changes?', action: { kind: 'recheck', label: 'Run at 14:15', at: '14:15' } }),
     ],
   },
@@ -290,6 +292,9 @@ export function nextTask(chapter: number, task: number): TaskAt | null {
   const after = CHAPTERS[chapter]
   return after ? { chapter: after.n, task: firstNowTask(after) } : null
 }
+
+/** The task whose button starts the full run: where a task that reads the run sends a person while the day has no findings. */
+export const START_TASK: TaskAt = CHAPTERS.flatMap((c) => c.tasks.flatMap((t, i) => (t.action?.kind === 'start' ? [{ chapter: c.n, task: i + 1 }] : [])))[0]!
 
 /** How long the agents work through the whole morning, in minutes: live runs of the practice morning have taken between 2 and 15. */
 const AGENT_MINUTES = { least: 2, most: 15 }

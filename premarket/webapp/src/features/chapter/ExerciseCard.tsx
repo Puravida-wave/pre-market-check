@@ -69,13 +69,15 @@ interface Props {
   day: string
   /** The form of the task, when its control is a form: the page builds it, because it needs the facts the page holds. */
   form: ReactNode
+  /** A line the page has to say before the task is done, such as that the run it reads is not there yet. It sits under the lead line, above the control. */
+  notice?: ReactNode
 }
 
 /**
  * EXERCISE: what to do, in one card. The title, the body as one lead line, the steps worked out from the task, and the one control of the task: its
  * button, its form, or its prompt with a button that opens Claude Code.
  */
-export function ExerciseCard({ chapter, task, day, form }: Props) {
+export function ExerciseCard({ chapter, task, day, form, notice }: Props) {
   const t = chapter.tasks[task - 1]!
   const control = controlOf(t)
   const panel = useContext(PanelContext)
@@ -86,6 +88,7 @@ export function ExerciseCard({ chapter, task, day, form }: Props) {
       <ExerciseLine key={`line-${chapter.n}.${task}`} chapter={chapter} task={task} />
       <h3 className="task-title">{t.title}</h3>
       <p className="task-body"><Glossed text={t.body} /></p>
+      {notice}
       {!t.ask && <ol className="steps" aria-label="Steps">{stepsOf(t).map((s) => <li key={s}>{s}</li>)}</ol>}
       {t.ifYouCode && <IfYouCode chapter={chapter} task={task} />}
       {t.ask && <AskClaude key={`ask-${chapter.n}.${task}`} chapter={chapter.n} task={task} text={t.ask} guess={t.guess} action={t.action} day={day} />}
