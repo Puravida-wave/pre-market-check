@@ -8,9 +8,9 @@ because no limit can be above 1. The rule's route is borrow_under_approval, a ke
 """
 from __future__ import annotations
 
-from premarket.csvio import BadCell
-from premarket.items import key_of, make_item, scope
-from premarket.states import Facts
+from premarket.core.csvio import BadCell
+from premarket.core.items import key_of, make_item, scope
+from premarket.core.states import Facts
 
 CHECK_ID = "3"
 NAME = "Borrow"

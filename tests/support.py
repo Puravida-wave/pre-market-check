@@ -10,21 +10,22 @@ import os
 import shutil
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 # The agent may run this suite itself, inside a job the scheduler started. The marks that job gives its processes (its time of
-# day, and that nobody watches) are not for these tests: each test that wants one sets it.
-for _mark in ("PREMARKET_AT", "PREMARKET_HEADLESS"):
+# day, that nobody watches, and the work that holds its day) are not for these tests: each test that wants one sets it.
+for _mark in ("PREMARKET_AT", "PREMARKET_HEADLESS", "PREMARKET_DAY_WORK"):
     os.environ.pop(_mark, None)
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from premarket.cli import main  # noqa: E402
-from premarket import skills  # noqa: E402
-from premarket.runner import build_evidence  # noqa: E402
-from premarket.states import MUST_EXPLAIN_STATES, worst  # noqa: E402
+from premarket.cli.cli import main  # noqa: E402
+from premarket.skills import skills  # noqa: E402
+from premarket.pipeline.runner import build_evidence  # noqa: E402
+from premarket.core.states import MUST_EXPLAIN_STATES, worst  # noqa: E402
 
 SCENARIOS = ["best_case", "worst_case", "worst_case_t2", "held_out"]
 # The small day most tests run on is a fixture, not a day the product ships: best_case with the client's own borrow example in it
@@ -56,7 +57,7 @@ def config_with(settings):
     """A thresholds file for a temporary copy of config/ with these settings put in, kept for the rest of the process."""
     key = json.dumps(settings, sort_keys=True)
     if key not in _configs:
-        from premarket.score import key_config
+        from premarket.days.score import key_config
         path, scratch = key_config(settings, str(REPO_ROOT / "config" / "thresholds.json"))
         atexit.register(shutil.rmtree, str(scratch), True)
         _configs[key] = path
@@ -139,12 +140,33 @@ def run_cli(*argv):
     return code, out.getvalue() + err.getvalue()
 
 
+HOOKS = REPO_ROOT / ".claude" / "hooks"
+GUARD_MODULES = ("rules", "payload", "paths", "refusal", "activity", "guard_tools", "guard_shell", "guard_writes", "guard_reads", "pretooluse")
+
+
 def load_guard():
-    """The guard hook's own module, loaded from its file: its tables, without starting it."""
-    spec = importlib.util.spec_from_file_location("guard_hook_loaded", str(REPO_ROOT / ".claude" / "hooks" / "guard.py"))
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    """The guard hook as one namespace, loaded from its files without starting it: the names of guard.py and of every module of hooklib the
+    guard is made of (its rules, its decisions, its log). The hook was one file once, and its callers ask it by those names."""
+    spec = importlib.util.spec_from_file_location("guard_hook_loaded", str(HOOKS / "guard.py"))
+    entry = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(entry)
+    names = {key: value for key, value in vars(entry).items() if not key.startswith("__")}
+    for name in GUARD_MODULES:       # what the hook holds wins over the four copies in its entry
+        names.update({key: value for key, value in vars(hooklib(name)).items() if not key.startswith("__")})
+    return types.SimpleNamespace(**names)
+
+
+def hooklib(name):
+    """One module of .claude/hooks/hooklib, imported from this repo: `hooklib("activity")` is hooklib.activity."""
+    if str(HOOKS) not in sys.path:
+        sys.path.insert(0, str(HOOKS))
+    return importlib.import_module("hooklib." + name)
+
+
+def guard_source():
+    """The text of the guard hook: its entry, guard.py, and every module of hooklib, joined. What the guard says is in all of them."""
+    paths = [HOOKS / "guard.py"] + sorted((HOOKS / "hooklib").glob("*.py"))
+    return "\n".join(path.read_text(encoding="utf-8") for path in paths)
 
 
 def capture(call, *args, **kwargs):
@@ -189,7 +211,7 @@ def passed_cite_check(runs, scenario, inputs, config_folder=None, explained=()):
     """Write the citation_check.json a passing cite check would leave for the files as they are now, so a test can
     approve a draft. explained: entries the agent explained away, for a person to confirm."""
     import json
-    from premarket.gate import fingerprints, read_agent_files
+    from premarket.review.gate import fingerprints, read_agent_files
     folder = Path(runs) / scenario
     folder.mkdir(parents=True, exist_ok=True)
     result = {"scenario": scenario, "ok": True, "failures": [], "explained_by_agent": list(explained),
@@ -205,7 +227,7 @@ def copy_repo(target):
     The copy always starts in the workshop's start state (what `lab workshop --yes` makes), whatever state the live repo is in:
     a person may be halfway through a chapter when they run the tests, and their own files must not make these tests fail."""
     import contextlib
-    from premarket import lab
+    from premarket.launch import lab
     shutil.copytree(REPO_ROOT, target, ignore=shutil.ignore_patterns("runs", "__pycache__", ".git", ".DS_Store", "node_modules"))
     with contextlib.redirect_stdout(io.StringIO()):
         lab.command_workshop(Path(target), True)
@@ -222,7 +244,7 @@ def copy_switch(root):
 
 
 def copy_guard(root):
-    """The guard hook, the stop check, the settings that run them, the helpers' files (the hook reads which helpers may start from them)
+    """The guard hook, the stop check, the code they are made of (hooklib), the settings that run them, the helpers' files (the hook reads which helpers may start from them)
     and the switch for the agent stage (without it the stage stays off), in `root`: what a runner asks before it starts the agent there."""
     names = [".claude/hooks/guard.py", ".claude/hooks/stop.py", ".claude/settings.json", "config/flags.json"]
     names += sorted(path.relative_to(REPO_ROOT).as_posix() for path in (REPO_ROOT / ".claude" / "agents").glob("*.md"))
@@ -230,11 +252,20 @@ def copy_guard(root):
         target = Path(root) / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(str(REPO_ROOT / name), str(target))
+    copy_hooklib(root)
     return Path(root)
 
 
-# The words every `claude -p` of the agent is given to keep it to this repo (premarket/agent_run.py), as `./pm` shows them, and as
-# the words of the command. tests/test_agent_run.py holds each of them.
+def copy_hooklib(root):
+    """The code the guard and the stop check are made of (.claude/hooks/hooklib), in `root`: a copy of either hook there runs only with it."""
+    for path in sorted((HOOKS / "hooklib").glob("*.py")):
+        target = Path(root) / ".claude" / "hooks" / "hooklib" / path.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(str(path), str(target))
+
+
+# The words every `claude -p` of the agent is given to keep it to this repo (premarket/agent/run.py), as `./pm` shows them, and as
+# the words of the command. tests/unit/agent/test_agent_run.py holds each of them.
 STAGE = ('--setting-sources project --strict-mcp-config --permission-mode dontAsk --allowedTools "Bash(python -m premarket *)" '
          '"Bash(python3 -m premarket *)" "Bash(python -m unittest discover -s tests*)" "Bash(python3 -m unittest discover -s tests*)" '
          '"Edit(/runs/**)" Agent Skill "Read(/**)"')

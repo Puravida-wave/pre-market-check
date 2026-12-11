@@ -1,0 +1,13 @@
+{
+ "method": "POST",
+ "path": "/api/sandbox/reset",
+ "status": 200,
+ "sent": {
+  "by": "Ana Ruiz"
+ },
+ "answer": {
+  "ok": true,
+  "made_at": "2026-11-04T07:50:00Z",
+  "process": "p6"
+ }
+}

@@ -1,0 +1,4 @@
+{
+  "tool_name": "Read",
+  "tool_input": {"file_path": "inputs/practice/alerts_check.csv"}
+}

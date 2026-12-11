@@ -1,0 +1,20 @@
+{
+ "method": "GET",
+ "path": "/api/feedback/file?path=practice/broker_draft.json",
+ "status": 200,
+ "answer": {
+  "path": "practice/broker_draft.json",
+  "kind": "case",
+  "format": "json",
+  "bytes": 75,
+  "modified_at": "2026-11-04T07:50:00Z",
+  "day": "practice",
+  "too_big": false,
+  "problem": null,
+  "document": {
+   "draft": "Broker.md",
+   "said": "Name the broker's desk in the first line."
+  },
+  "text": null
+ }
+}

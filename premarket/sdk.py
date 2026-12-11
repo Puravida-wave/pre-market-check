@@ -15,7 +15,7 @@ gives empty lists, never an error. Every value is a frozen dataclass, so a tool 
 
 The words are the ones the app uses. A fact is what the agent cites to a file and line. A guess is what it believes
 (findings.json calls it a hypothesis). A draft is waiting, changed (its text is not what was decided on), approved or
-rejected. The logic is the app's own (premarket/reading.py, which the app uses too): this file
+rejected. The logic is the app's own (premarket/days/reading.py, which the app uses too): this file
 only gives it typed values.
 
 The guard hook does not let the agent run it, because the score is a person's test of the agent's work.
@@ -28,14 +28,27 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-from premarket import agent_record, schedule
-from premarket.commands import ROOT
-from premarket.reading import (DAY_NAME, check_rows, drafts_to_decide, explanations_to_confirm, look, market_rows, read_evidence,
-                               read_json, read_text, score_lines, waiting_text)
-from premarket.states import ALL_STATES
-from premarket.textutil import PM, complain, how_long, plural
-from premarket.timeutil import minutes_text
-from premarket.verify import REFERENCE
+from premarket.agent import record as agent_record
+from premarket.schedule import schedule
+from premarket.agent.run import dollars
+from premarket.launch.commands import ROOT
+from premarket.days.reading import (
+    DAY_NAME,
+    check_rows,
+    drafts_to_decide,
+    explanations_to_confirm,
+    look,
+    market_rows,
+    read_evidence,
+    read_json,
+    read_text,
+    score_lines,
+    waiting_text,
+)
+from premarket.core.states import ALL_STATES
+from premarket.core.textutil import PM, complain, how_long, plural
+from premarket.core.timeutil import minutes_text
+from premarket.review.verify import REFERENCE
 
 
 # ---- what it gives back --------------------------------------------------------------------------------------
@@ -370,7 +383,7 @@ def render(morning):
         lines += ["", "Score"] + ["  %s %d/%d" % (line.label, line.got, line.of) for line in morning.scorecard.lines]
     if morning.agent_runs:
         last = morning.agent_runs[-1]
-        cost = "cost $%.2f (an estimate)" % last.cost_usd if last.cost_usd is not None else "cost not known"
+        cost = "cost %s (an estimate)" % dollars(last.cost_usd) if last.cost_usd is not None else "cost not known"
         ran_by = ", by %s%s" % (", ".join(last.models), " on Claude Code %s" % last.claude_code_version
                                if last.claude_code_version else "") if last.models else ""
         lines += ["", "The agent, last run%s: %s in %s, %s, %s%s." % (

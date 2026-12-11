@@ -1,0 +1,10 @@
+{
+  "session_id": "sample-session",
+  "permission_mode": "default",
+  "hook_event_name": "PreToolUse",
+  "agent_id": "a1b2c3",
+  "agent_type": "prices-positions",
+  "tool_name": "Write",
+  "tool_input": {"file_path": "runs/practice/findings.json", "content": "{}"},
+  "tool_use_id": "toolu_sample_helper_write"
+}

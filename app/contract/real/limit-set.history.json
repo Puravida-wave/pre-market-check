@@ -1,0 +1,242 @@
+{
+ "method": "GET",
+ "path": "/api/history?day=practice&page=1",
+ "status": 200,
+ "answer": {
+  "where": "history",
+  "intact": true,
+  "sentence": "History intact: 255 rows.",
+  "rows": 255,
+  "tables": [
+   {
+    "table": "read_receipts",
+    "rows": 44
+   },
+   {
+    "table": "runs",
+    "rows": 2
+   },
+   {
+    "table": "flags",
+    "rows": 164
+   },
+   {
+    "table": "drafts",
+    "rows": 3
+   },
+   {
+    "table": "decisions",
+    "rows": 4
+   },
+   {
+    "table": "agent_runs",
+    "rows": 2
+   },
+   {
+    "table": "agent_steps",
+    "rows": 4
+   },
+   {
+    "table": "desk_log",
+    "rows": 28
+   },
+   {
+    "table": "open_issues",
+    "rows": 1
+   },
+   {
+    "table": "feedback_cases",
+    "rows": 2
+   },
+   {
+    "table": "skill_versions",
+    "rows": 0
+   },
+   {
+    "table": "limit_changes",
+    "rows": 1
+   }
+  ],
+  "latest": [
+   {
+    "seq": 255,
+    "table": "limit_changes",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "config/thresholds.json#borrow.min_approval_ratio",
+    "what": "Ana Ruiz set borrow.min_approval_ratio to 0.85"
+   },
+   {
+    "seq": 254,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:28",
+    "what": "desk log: Ana Ruiz, decision"
+   },
+   {
+    "seq": 253,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:27",
+    "what": "desk log: Ana Ruiz, command, for practice"
+   },
+   {
+    "seq": 252,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:26",
+    "what": "desk log: Ana Ruiz, command, for practice"
+   },
+   {
+    "seq": 251,
+    "table": "feedback_cases",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "feedback/notes/practice.json",
+    "what": "receipt of feedback/notes/practice.json, 2 notes"
+   },
+   {
+    "seq": 250,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:25",
+    "what": "desk log: Ana Ruiz, note, for practice"
+   },
+   {
+    "seq": 249,
+    "table": "feedback_cases",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "feedback/notes/practice.json",
+    "what": "receipt of feedback/notes/practice.json, 1 note"
+   },
+   {
+    "seq": 248,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:24",
+    "what": "desk log: Tom Baker, note, for practice"
+   },
+   {
+    "seq": 247,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:23",
+    "what": "desk log: Tom Baker, decision, for practice"
+   },
+   {
+    "seq": 246,
+    "table": "decisions",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/board_decisions.json#2",
+    "what": "Tom Baker decided to trade XLON"
+   },
+   {
+    "seq": 245,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:22",
+    "what": "desk log: Tom Baker, decision, for practice"
+   },
+   {
+    "seq": 244,
+    "table": "decisions",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/board_decisions.json#1",
+    "what": "Tom Baker decided to hold XLON"
+   },
+   {
+    "seq": 243,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:21",
+    "what": "desk log: Ana Ruiz, decision, for practice"
+   },
+   {
+    "seq": 242,
+    "table": "decisions",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/approvals.json#2",
+    "what": "Ana Ruiz rejected the draft for Execution desk"
+   },
+   {
+    "seq": 241,
+    "table": "agent_steps",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/.activity.jsonl:4",
+    "what": "the agent used Bash"
+   },
+   {
+    "seq": 240,
+    "table": "agent_steps",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/.activity.jsonl:3",
+    "what": "the agent used Bash, and the guard blocked it"
+   },
+   {
+    "seq": 239,
+    "table": "agent_steps",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/.activity.jsonl:2",
+    "what": "helper systems-connectivity used Read"
+   },
+   {
+    "seq": 238,
+    "table": "agent_steps",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/.activity.jsonl:1",
+    "what": "the agent used Bash"
+   },
+   {
+    "seq": 237,
+    "table": "agent_runs",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/agent.log.jsonl:2",
+    "what": "agent run on practice: done, 31 turns"
+   },
+   {
+    "seq": 236,
+    "table": "agent_runs",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/agent.log.jsonl:1",
+    "what": "agent run on practice: failed"
+   },
+   {
+    "seq": 235,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:20",
+    "what": "desk log: Ana Ruiz, decision, for practice"
+   },
+   {
+    "seq": 234,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:19",
+    "what": "desk log: Ana Ruiz, blocked, refused"
+   },
+   {
+    "seq": 233,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:18",
+    "what": "desk log: Ana Ruiz, blocked, for practice, refused"
+   },
+   {
+    "seq": 232,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:17",
+    "what": "desk log: Tom Baker, blocked, for practice, refused"
+   },
+   {
+    "seq": 231,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:16",
+    "what": "desk log: Ana Ruiz, blocked, for practice, refused"
+   }
+  ],
+  "page": 1,
+  "pages": 11,
+  "sealed": null,
+  "problems": []
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "method": "POST",
+ "path": "/api/drafts/decision",
+ "status": 400,
+ "sent": {
+  "day": "practice",
+  "draft": "Platform Support.md",
+  "decision": "approved",
+  "by": "",
+  "sha256": "e448fec38bda5c1698f64413a4e18b63d84b12c9a3f269bb1850b7b349d060e7"
+ },
+ "answer": {
+  "error": {
+   "code": "name_needed",
+   "message": "Type your name to record a decision. Nothing was recorded."
+  }
+ }
+}

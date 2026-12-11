@@ -1,0 +1,6 @@
+/* The one line that says how fresh a desk screen's data is. Tokens only. */
+.dx-freshness { margin: 0; color: var(--fg-body); font-size: var(--text-base); line-height: var(--lh-base); }
+.dx-freshness b { color: var(--fg); }
+
+/* "Updating…" while the morning is read again: the same type as the line, set back in the muted grey. It does not move or blink. */
+.dx-updating { color: var(--muted); font-weight: var(--weight-regular); }

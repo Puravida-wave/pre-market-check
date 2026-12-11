@@ -1,0 +1,54 @@
+{
+ "method": "GET",
+ "path": "/api/live?day=practice",
+ "status": 200,
+ "answer": {
+  "day": "practice",
+  "cursor": "c00000000.practice.0.0.0",
+  "running": [],
+  "lines": [
+   {
+    "id": "d0",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "saved who they are: Ana Ruiz, AOMC analyst",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "d178",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "was refused: Not approved yet. The agent explained away 0:XHKG. A person confirms it first. You can still reject it.",
+    "tone": "blocked",
+    "ref": "d178"
+   },
+   {
+    "id": "d434",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "was refused: The agent changed this explanation after you opened it. Read it again before you decide.",
+    "tone": "blocked",
+    "ref": "d434"
+   },
+   {
+    "id": "d675",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "confirmed the agent's explanation of 0:XHKG.",
+    "tone": "info",
+    "ref": "d675"
+   }
+  ],
+  "missed": 0,
+  "problems": []
+ }
+}

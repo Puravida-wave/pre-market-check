@@ -1,0 +1,1 @@
+.ev-pre{margin:var(--space-2) 0 0;padding:var(--space-3);border-radius:var(--radius);background:var(--inset);color:var(--fg);font:var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}.ev-path{gap:var(--space-3);flex-direction:column;display:flex}.ev-path .jp-rows{padding:0}

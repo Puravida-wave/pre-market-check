@@ -1,0 +1,57 @@
+{
+ "method": "GET",
+ "path": "/api/terminal",
+ "status": 200,
+ "answer": {
+  "allowed": [
+   {
+    "line": "python3 -m premarket steps",
+    "what": "show the 16 steps of the workflow"
+   },
+   {
+    "line": "python3 -m premarket checks",
+    "what": "list the registered checks"
+   },
+   {
+    "line": "python3 -m premarket run <day>",
+    "what": "steps 1 to 6: run all checks and write the evidence sheet"
+   },
+   {
+    "line": "python3 -m premarket cite <day>",
+    "what": "step 11: check the agent's findings.json against the inputs and the engine"
+   },
+   {
+    "line": "python3 -m premarket recheck <day>",
+    "what": "step 15: run again and report what changed; with two scenarios, compare them"
+   },
+   {
+    "line": "python3 -m premarket naive <day>",
+    "what": "the one-script alert check from the desk's notebook: unacknowledged errors, nothing else"
+   },
+   {
+    "line": "python3 -m premarket usage",
+    "what": "is the agent alive? writes runs/usage.md"
+   },
+   {
+    "line": "python3 -m premarket handover",
+    "what": "write runs/handover.md, the note for the people who would run it for real"
+   },
+   {
+    "line": "python3 -m unittest discover -s tests",
+    "what": "the test suite"
+   },
+   {
+    "line": "claude -p \"<question>\"",
+    "what": "a question to Claude, which reads and searches this folder and changes nothing"
+   }
+  ],
+  "history": [],
+  "claude": {
+   "available": true,
+   "sentence": null,
+   "model": "claude-opus-5-5",
+   "max_budget_usd": "$10.00"
+  },
+  "problems": []
+ }
+}

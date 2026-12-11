@@ -1,0 +1,6 @@
+/* The processes the App started, in the panel on the right: the list, and what a process printed. Tokens only; no border, no animation. */
+.dx-procs { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.dx-procs li { position: relative; display: flex; padding: var(--space-3) 0; }
+.dx-procs li:hover { background: var(--lane); }
+.dx-procs .dx-row-open { display: flex; flex-direction: column; gap: var(--space-1); width: 100%; font-size: var(--text-base); line-height: var(--lh-base); color: var(--fg); }
+.dx-proc-output { margin: 0; padding: var(--space-3); max-height: 360px; overflow: auto; border-radius: var(--radius-md); background: var(--inset); color: var(--fg); font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }

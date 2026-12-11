@@ -1,0 +1,28 @@
+{
+ "method": "POST",
+ "path": "/api/notes",
+ "status": 200,
+ "sent": {
+  "day": "practice",
+  "about": {
+   "kind": "item",
+   "id": "0:XHKG"
+  },
+  "text": "Ask again after the open.",
+  "by": "Ana Ruiz"
+ },
+ "answer": {
+  "ok": true,
+  "note": {
+   "id": 2,
+   "about": {
+    "kind": "item",
+    "id": "0:XHKG"
+   },
+   "text": "Ask again after the open.",
+   "by": "Ana Ruiz",
+   "role": "aomc_analyst",
+   "at": "2026-11-04T07:50:00Z"
+  }
+ }
+}

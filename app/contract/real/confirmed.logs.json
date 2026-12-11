@@ -1,0 +1,3951 @@
+{
+ "method": "GET",
+ "path": "/api/logs?day=practice",
+ "status": 200,
+ "answer": {
+  "calls": {
+   "events": [],
+   "read": 0,
+   "blocked": 0,
+   "truncated": false,
+   "bytes": 0,
+   "limit_bytes": 524288
+  },
+  "agent_runs": [],
+  "schedule": {
+   "is_example": true,
+   "timezone": "UTC",
+   "jobs": [
+    {
+     "name": "London",
+     "at": "07:00",
+     "steps": [
+      "run",
+      "agent",
+      "cite"
+     ]
+    },
+    {
+     "name": "New York",
+     "at": "13:30",
+     "steps": [
+      "recheck"
+     ]
+    }
+   ],
+   "next": [
+    {
+     "job": "New York",
+     "at": "2026-11-04T13:30:00Z",
+     "local": "Wed 4 Nov 13:30 UTC"
+    },
+    {
+     "job": "London",
+     "at": "2026-11-05T07:00:00Z",
+     "local": "Thu 5 Nov 07:00 UTC"
+    },
+    {
+     "job": "New York",
+     "at": "2026-11-05T13:30:00Z",
+     "local": "Thu 5 Nov 13:30 UTC"
+    },
+    {
+     "job": "London",
+     "at": "2026-11-06T07:00:00Z",
+     "local": "Fri 6 Nov 07:00 UTC"
+    },
+    {
+     "job": "New York",
+     "at": "2026-11-06T13:30:00Z",
+     "local": "Fri 6 Nov 13:30 UTC"
+    }
+   ],
+   "last": []
+  },
+  "schedule_problem": null,
+  "desk": {
+   "events": [
+    {
+     "ts": "2026-11-04T07:50:00Z",
+     "actor": "Ana Ruiz",
+     "kind": "decision",
+     "text": "saved who they are: Ana Ruiz, AOMC analyst",
+     "detail": null,
+     "blocked": false,
+     "day": null
+    },
+    {
+     "ts": "2026-11-04T07:50:00Z",
+     "actor": "Ana Ruiz",
+     "kind": "blocked",
+     "text": "was refused: Not approved yet. The agent explained away 0:XHKG. A person confirms it first. You can still reject it.",
+     "detail": null,
+     "blocked": true,
+     "day": "practice"
+    },
+    {
+     "ts": "2026-11-04T07:50:00Z",
+     "actor": "Ana Ruiz",
+     "kind": "blocked",
+     "text": "was refused: The agent changed this explanation after you opened it. Read it again before you decide.",
+     "detail": null,
+     "blocked": true,
+     "day": "practice"
+    },
+    {
+     "ts": "2026-11-04T07:50:00Z",
+     "actor": "Ana Ruiz",
+     "kind": "decision",
+     "text": "confirmed the agent's explanation of 0:XHKG.",
+     "detail": null,
+     "blocked": false,
+     "day": "practice"
+    }
+   ],
+   "truncated": false,
+   "full": false,
+   "bytes": 861,
+   "limit_bytes": 20971520
+  },
+  "problems": [],
+  "timeline": [
+   {
+    "n": 1,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "ran the checks for practice, every market judged at 07:45",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "ok",
+    "step": null,
+    "reference": "practice-20261104T075000Z",
+    "detail": {
+     "action": "run",
+     "target": "practice",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": null
+    },
+    "ref": null
+   },
+   {
+    "n": 2,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Trading hours and applicability: 0:XLON",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "0:XLON",
+    "detail": {
+     "action": "judged",
+     "target": "0:XLON",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "trading_hours.csv",
+       "line": 2,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XLON",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 3,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Trading hours and applicability: 0:XETR",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "0:XETR",
+    "detail": {
+     "action": "judged",
+     "target": "0:XETR",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "trading_hours.csv",
+       "line": 3,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XETR",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 4,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Trading hours and applicability: 0:XNAS",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "0:XNAS",
+    "detail": {
+     "action": "judged",
+     "target": "0:XNAS",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "trading_hours.csv",
+       "line": 4,
+       "fields": {
+        "Env": "PROD",
+        "Region": "US",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XNAS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T14:30:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T21:00:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 5,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Trading hours and applicability: 0:XTKS",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "0:XTKS",
+    "detail": {
+     "action": "judged",
+     "target": "0:XTKS",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "trading_hours.csv",
+       "line": 6,
+       "fields": {
+        "Env": "PROD",
+        "Region": "APAC",
+        "Timestamp": "2026-11-03T22:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XTKS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T00:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T06:30:00Z"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 5,
+       "fields": {
+        "Env": "PROD",
+        "Region": "APAC",
+        "Timestamp": "2026-11-02T22:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-03",
+        "Name": "XTKS",
+        "TradingHours.IsValidDay": "False",
+        "TradingHours.ContinuousOpenTimeUtc": "",
+        "TradingHours.ContinuousCloseTimeUtc": ""
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 6,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Trading hours and applicability: 0:XHKG",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "missing evidence",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "0:XHKG",
+    "detail": {
+     "action": "judged",
+     "target": "0:XHKG",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "iota_engines.csv",
+       "line": 5,
+       "fields": {
+        "engine_id": "ENG-004",
+        "exchange_ids": "XTKS;XHKG"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 7,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Trading hours and applicability: 0:XNYS",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "missing evidence",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "0:XNYS",
+    "detail": {
+     "action": "judged",
+     "target": "0:XNYS",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "iota_engines.csv",
+       "line": 4,
+       "fields": {
+        "engine_id": "ENG-003",
+        "exchange_ids": "XNAS;XNYS"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 8,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Trading hours and applicability: 0:XPAR",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "missing evidence",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "0:XPAR",
+    "detail": {
+     "action": "judged",
+     "target": "0:XPAR",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "iota_engines.csv",
+       "line": 2,
+       "fields": {
+        "engine_id": "ENG-001",
+        "exchange_ids": "XLON;XETR;XPAR"
+       }
+      },
+      {
+       "file": "iota_engines.csv",
+       "line": 3,
+       "fields": {
+        "engine_id": "ENG-002",
+        "exchange_ids": "XLON;XETR;XPAR"
+       }
+      },
+      {
+       "file": "feed_health_check.csv",
+       "line": 6,
+       "fields": {
+        "venue": "XPAR"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 9,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Close prices: 1:VOD.L",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "1:VOD.L",
+    "detail": {
+     "action": "judged",
+     "target": "1:VOD.L",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "close_price_check.csv",
+       "line": 2,
+       "fields": {
+        "id": "VOD.L",
+        "date": "2026-11-03",
+        "qtg": "72.14",
+        "bbg": "72.14",
+        "reu": "72.14"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 10,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Close prices: 1:BARC.L",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "1:BARC.L",
+    "detail": {
+     "action": "judged",
+     "target": "1:BARC.L",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "close_price_check.csv",
+       "line": 3,
+       "fields": {
+        "id": "BARC.L",
+        "date": "2026-11-03",
+        "qtg": "301.55",
+        "bbg": "301.55",
+        "reu": "301.60"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 11,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Close prices: 1:SAP.DE",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "1:SAP.DE",
+    "detail": {
+     "action": "judged",
+     "target": "1:SAP.DE",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "close_price_check.csv",
+       "line": 4,
+       "fields": {
+        "id": "SAP.DE",
+        "date": "2026-11-03",
+        "qtg": "238.40",
+        "bbg": "238.40",
+        "reu": "238.40"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 12,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Close prices: 1:AAPL.OQ",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "missing evidence",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "1:AAPL.OQ",
+    "detail": {
+     "action": "judged",
+     "target": "1:AAPL.OQ",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "close_price_check.csv",
+       "line": 5,
+       "fields": {
+        "id": "AAPL.OQ",
+        "date": "2026-11-03",
+        "qtg": "231.87",
+        "bbg": "231.87",
+        "reu": ""
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 13,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Close prices: 1:7203.T",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "known explanation",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "1:7203.T",
+    "detail": {
+     "action": "judged",
+     "target": "1:7203.T",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "close_price_check.csv",
+       "line": 6,
+       "fields": {
+        "id": "7203.T",
+        "date": "2026-11-02",
+        "qtg": "2895.5",
+        "bbg": "2895.5",
+        "reu": "2895.0"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 5,
+       "fields": {
+        "Env": "PROD",
+        "Region": "APAC",
+        "Timestamp": "2026-11-02T22:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-03",
+        "Name": "XTKS",
+        "TradingHours.IsValidDay": "False",
+        "TradingHours.ContinuousOpenTimeUtc": "",
+        "TradingHours.ContinuousCloseTimeUtc": ""
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 14,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Positions: 2:VOD.L",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "2:VOD.L",
+    "detail": {
+     "action": "judged",
+     "target": "2:VOD.L",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "position_extractor.csv",
+       "line": 2,
+       "fields": {
+        "dpfmId": "00012345",
+        "ric": "VOD.L",
+        "extractorPosition": "1250000",
+        "ExchangeCode": "XLON"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 2,
+       "fields": {
+        "dpfmId": "00012345",
+        "epsilonPosition": "1250000"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 2,
+       "fields": {
+        "ric": "VOD.L",
+        "USDprice": "0.9452",
+        "backOfficePosition": "1250000"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 15,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Positions: 2:BARC.L",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "2:BARC.L",
+    "detail": {
+     "action": "judged",
+     "target": "2:BARC.L",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "position_extractor.csv",
+       "line": 3,
+       "fields": {
+        "dpfmId": "00012346",
+        "ric": "BARC.L",
+        "extractorPosition": "-480000",
+        "ExchangeCode": "XLON"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 3,
+       "fields": {
+        "dpfmId": "00012346",
+        "epsilonPosition": "-480000"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 3,
+       "fields": {
+        "ric": "BARC.L",
+        "USDprice": "3.9503",
+        "backOfficePosition": "-480000"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 16,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Positions: 2:SAP.DE",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "2:SAP.DE",
+    "detail": {
+     "action": "judged",
+     "target": "2:SAP.DE",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "position_extractor.csv",
+       "line": 4,
+       "fields": {
+        "dpfmId": "00023401",
+        "ric": "SAP.DE",
+        "extractorPosition": "18500",
+        "ExchangeCode": "XETR"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 4,
+       "fields": {
+        "dpfmId": "00023401",
+        "epsilonPosition": "18500"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 4,
+       "fields": {
+        "ric": "SAP.DE",
+        "USDprice": "275.17",
+        "backOfficePosition": "18500"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 17,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Positions: 2:AAPL.OQ",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "discrepancy",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "2:AAPL.OQ",
+    "detail": {
+     "action": "judged",
+     "target": "2:AAPL.OQ",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "position_extractor.csv",
+       "line": 5,
+       "fields": {
+        "dpfmId": "00034567",
+        "ric": "AAPL.OQ",
+        "extractorPosition": "42000",
+        "ExchangeCode": "XNAS"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 5,
+       "fields": {
+        "dpfmId": "00034567",
+        "epsilonPosition": "41000"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 5,
+       "fields": {
+        "ric": "AAPL.OQ",
+        "USDprice": "231.87",
+        "backOfficePosition": "42000"
+       }
+      },
+      {
+       "file": "manual_trades_check.csv",
+       "line": 4,
+       "fields": {
+        "sid": "MT-0004514",
+        "dpfmId": "00034567",
+        "ric": "AAPL.OQ",
+        "q": "5000",
+        "side": "Buy",
+        "d": "2026-11-03",
+        "ca": "",
+        "book": "EQ-US-01",
+        "clr": "JPMS"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 18,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Positions: 2:7203.T",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "2:7203.T",
+    "detail": {
+     "action": "judged",
+     "target": "2:7203.T",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "position_extractor.csv",
+       "line": 6,
+       "fields": {
+        "dpfmId": "00045678",
+        "ric": "7203.T",
+        "extractorPosition": "-63000",
+        "ExchangeCode": "XTKS"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 6,
+       "fields": {
+        "dpfmId": "00045678",
+        "epsilonPosition": "-63000"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 6,
+       "fields": {
+        "ric": "7203.T",
+        "USDprice": "19.05",
+        "backOfficePosition": "-63000"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 19,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Suggested manual trades: 2b:MT-0004512",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "2b:MT-0004512",
+    "detail": {
+     "action": "judged",
+     "target": "2b:MT-0004512",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "manual_trades_check.csv",
+       "line": 2,
+       "fields": {
+        "sid": "MT-0004512",
+        "dpfmId": "00012345",
+        "ric": "VOD.L",
+        "q": "250000",
+        "side": "Buy",
+        "d": "2026-11-03",
+        "ca": "",
+        "book": "EQ-EU-01",
+        "clr": "GSCO"
+       }
+      },
+      {
+       "file": "position_extractor.csv",
+       "line": 2,
+       "fields": {
+        "dpfmId": "00012345",
+        "ric": "VOD.L",
+        "extractorPosition": "1250000",
+        "ExchangeCode": "XLON"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 2,
+       "fields": {
+        "dpfmId": "00012345",
+        "epsilonPosition": "1250000"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 2,
+       "fields": {
+        "ric": "VOD.L",
+        "USDprice": "0.9452",
+        "backOfficePosition": "1250000"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 20,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Suggested manual trades: 2b:MT-0004513",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "2b:MT-0004513",
+    "detail": {
+     "action": "judged",
+     "target": "2b:MT-0004513",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "manual_trades_check.csv",
+       "line": 3,
+       "fields": {
+        "sid": "MT-0004513",
+        "dpfmId": "00023401",
+        "ric": "SAP.DE",
+        "q": "1200",
+        "side": "Sell",
+        "d": "2026-11-03",
+        "ca": "0071",
+        "book": "EQ-EU-02",
+        "clr": "MSCO"
+       }
+      },
+      {
+       "file": "position_extractor.csv",
+       "line": 4,
+       "fields": {
+        "dpfmId": "00023401",
+        "ric": "SAP.DE",
+        "extractorPosition": "18500",
+        "ExchangeCode": "XETR"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 4,
+       "fields": {
+        "dpfmId": "00023401",
+        "epsilonPosition": "18500"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 4,
+       "fields": {
+        "ric": "SAP.DE",
+        "USDprice": "275.17",
+        "backOfficePosition": "18500"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 21,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Suggested manual trades: 2b:MT-0004514",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "discrepancy",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "2b:MT-0004514",
+    "detail": {
+     "action": "judged",
+     "target": "2b:MT-0004514",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "manual_trades_check.csv",
+       "line": 4,
+       "fields": {
+        "sid": "MT-0004514",
+        "dpfmId": "00034567",
+        "ric": "AAPL.OQ",
+        "q": "5000",
+        "side": "Buy",
+        "d": "2026-11-03",
+        "ca": "",
+        "book": "EQ-US-01",
+        "clr": "JPMS"
+       }
+      },
+      {
+       "file": "position_extractor.csv",
+       "line": 5,
+       "fields": {
+        "dpfmId": "00034567",
+        "ric": "AAPL.OQ",
+        "extractorPosition": "42000",
+        "ExchangeCode": "XNAS"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 5,
+       "fields": {
+        "dpfmId": "00034567",
+        "epsilonPosition": "41000"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 5,
+       "fields": {
+        "ric": "AAPL.OQ",
+        "USDprice": "231.87",
+        "backOfficePosition": "42000"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 22,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Suggested manual trades: 2b:MT-0004515",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "2b:MT-0004515",
+    "detail": {
+     "action": "judged",
+     "target": "2b:MT-0004515",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "manual_trades_check.csv",
+       "line": 5,
+       "fields": {
+        "sid": "MT-0004515",
+        "dpfmId": "00045678",
+        "ric": "7203.T",
+        "q": "3000",
+        "side": "Sell",
+        "d": "2026-11-02",
+        "ca": "0128",
+        "book": "EQ-APAC-01",
+        "clr": "UBSS"
+       }
+      },
+      {
+       "file": "position_extractor.csv",
+       "line": 6,
+       "fields": {
+        "dpfmId": "00045678",
+        "ric": "7203.T",
+        "extractorPosition": "-63000",
+        "ExchangeCode": "XTKS"
+       }
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 6,
+       "fields": {
+        "dpfmId": "00045678",
+        "epsilonPosition": "-63000"
+       }
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 6,
+       "fields": {
+        "ric": "7203.T",
+        "USDprice": "19.05",
+        "backOfficePosition": "-63000"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 23,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Borrow: 3:Goldman Sachs",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "missing evidence",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "3:Goldman Sachs",
+    "detail": {
+     "action": "judged",
+     "target": "3:Goldman Sachs",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "borrow_check.csv",
+       "line": 2,
+       "fields": {
+        "PrimeBrokerBankName": "Goldman Sachs",
+        "BorrowUtilisationStats.RequestedBorrowDollars": "125000000",
+        "BorrowUtilisationStats.ApprovedBorrowDollars": "118500000"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 24,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Borrow: 3:Morgan Stanley",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "3:Morgan Stanley",
+    "detail": {
+     "action": "judged",
+     "target": "3:Morgan Stanley",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "borrow_check.csv",
+       "line": 3,
+       "fields": {
+        "PrimeBrokerBankName": "Morgan Stanley",
+        "BorrowUtilisationStats.RequestedBorrowDollars": "98000000",
+        "BorrowUtilisationStats.ApprovedBorrowDollars": "98000000"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 25,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Borrow: 3:J.P. Morgan",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "missing evidence",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "3:J.P. Morgan",
+    "detail": {
+     "action": "judged",
+     "target": "3:J.P. Morgan",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "borrow_check.csv",
+       "line": 4,
+       "fields": {
+        "PrimeBrokerBankName": "J.P. Morgan",
+        "BorrowUtilisationStats.RequestedBorrowDollars": "76500000",
+        "BorrowUtilisationStats.ApprovedBorrowDollars": "61200000"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 26,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Borrow: 3:UBS",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "missing evidence",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "3:UBS",
+    "detail": {
+     "action": "judged",
+     "target": "3:UBS",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "borrow_check.csv",
+       "line": 5,
+       "fields": {
+        "PrimeBrokerBankName": "UBS",
+        "BorrowUtilisationStats.RequestedBorrowDollars": "42000000",
+        "BorrowUtilisationStats.ApprovedBorrowDollars": ""
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 27,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Borrow: 3:Barclays",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "3:Barclays",
+    "detail": {
+     "action": "judged",
+     "target": "3:Barclays",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "borrow_check.csv",
+       "line": 6,
+       "fields": {
+        "PrimeBrokerBankName": "Barclays",
+        "BorrowUtilisationStats.RequestedBorrowDollars": "15000000",
+        "BorrowUtilisationStats.ApprovedBorrowDollars": "15000000"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 28,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Order books: 4:EU_EQUITY:crossed_book",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "not applicable",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "4:EU_EQUITY:crossed_book",
+    "detail": {
+     "action": "judged",
+     "target": "4:EU_EQUITY:crossed_book",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "orderbook_check.csv",
+       "line": 2,
+       "fields": {
+        "umbrella": "EU_EQUITY",
+        "counter": "crossed_book",
+        "flagged_products": "0",
+        "assessed_products": "1842"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 29,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Order books: 4:EU_EQUITY:stale_quote",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "not applicable",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "4:EU_EQUITY:stale_quote",
+    "detail": {
+     "action": "judged",
+     "target": "4:EU_EQUITY:stale_quote",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "orderbook_check.csv",
+       "line": 3,
+       "fields": {
+        "umbrella": "EU_EQUITY",
+        "counter": "stale_quote",
+        "flagged_products": "3",
+        "assessed_products": "1842"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 30,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Order books: 4:US_EQUITY:crossed_book",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "not applicable",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "4:US_EQUITY:crossed_book",
+    "detail": {
+     "action": "judged",
+     "target": "4:US_EQUITY:crossed_book",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "orderbook_check.csv",
+       "line": 4,
+       "fields": {
+        "umbrella": "US_EQUITY",
+        "counter": "crossed_book",
+        "flagged_products": "1",
+        "assessed_products": "3215"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 31,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Order books: 4:US_EQUITY:wide_spread",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "not applicable",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "4:US_EQUITY:wide_spread",
+    "detail": {
+     "action": "judged",
+     "target": "4:US_EQUITY:wide_spread",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "orderbook_check.csv",
+       "line": 5,
+       "fields": {
+        "umbrella": "US_EQUITY",
+        "counter": "wide_spread",
+        "flagged_products": "12",
+        "assessed_products": "3215"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 32,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Order books: 4:APAC_EQUITY:stale_quote",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "not applicable",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "4:APAC_EQUITY:stale_quote",
+    "detail": {
+     "action": "judged",
+     "target": "4:APAC_EQUITY:stale_quote",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "orderbook_check.csv",
+       "line": 6,
+       "fields": {
+        "umbrella": "APAC_EQUITY",
+        "counter": "stale_quote",
+        "flagged_products": "27",
+        "assessed_products": "968"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 33,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Admiral alerts: 5:XLON_MD_Primary",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "discrepancy",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "5:XLON_MD_Primary",
+    "detail": {
+     "action": "judged",
+     "target": "5:XLON_MD_Primary",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "alerts_check.csv",
+       "line": 2,
+       "fields": {
+        "category": "Feed",
+        "level": "Critical",
+        "acknowledged": "False",
+        "alertObjectName": "XLON_MD_Primary",
+        "timestamp": "2026-11-04T07:42:18Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 34,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Admiral alerts: 5:PositionReconciler_EU",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "5:PositionReconciler_EU",
+    "detail": {
+     "action": "judged",
+     "target": "5:PositionReconciler_EU",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "alerts_check.csv",
+       "line": 3,
+       "fields": {
+        "category": "Position",
+        "level": "Warning",
+        "acknowledged": "True",
+        "alertObjectName": "PositionReconciler_EU",
+        "timestamp": "2026-11-04T06:15:03Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 35,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Admiral alerts: 5:ALPHA_REV_02",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "5:ALPHA_REV_02",
+    "detail": {
+     "action": "judged",
+     "target": "5:ALPHA_REV_02",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "alerts_check.csv",
+       "line": 4,
+       "fields": {
+        "category": "Alpha",
+        "level": "Warning",
+        "acknowledged": "False",
+        "alertObjectName": "ALPHA_REV_02",
+        "timestamp": "2026-11-04T07:05:47Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 36,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Admiral alerts: 5:RiskLimitService",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "5:RiskLimitService",
+    "detail": {
+     "action": "judged",
+     "target": "5:RiskLimitService",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "alerts_check.csv",
+       "line": 5,
+       "fields": {
+        "category": "Risk",
+        "level": "Info",
+        "acknowledged": "True",
+        "alertObjectName": "RiskLimitService",
+        "timestamp": "2026-11-04T05:58:30Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 37,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Admiral alerts: 5:ENG-003",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "not yet due",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "5:ENG-003",
+    "detail": {
+     "action": "judged",
+     "target": "5:ENG-003",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "alerts_check.csv",
+       "line": 6,
+       "fields": {
+        "category": "Engine",
+        "level": "Critical",
+        "acknowledged": "False",
+        "alertObjectName": "ENG-003",
+        "timestamp": "2026-11-04T07:28:11Z"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 4,
+       "fields": {
+        "Env": "PROD",
+        "Region": "US",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XNAS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T14:30:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T21:00:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 38,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Risk settings: 6:CHG-20261104-0001",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "6:CHG-20261104-0001",
+    "detail": {
+     "action": "judged",
+     "target": "6:CHG-20261104-0001",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "risk_settings_check.csv",
+       "line": 2,
+       "fields": {
+        "changeId": "CHG-20261104-0001",
+        "universeId": "U-EU-EQ",
+        "fieldId": "F-MAXGROSS",
+        "objectId": "00012345",
+        "objectName": "VOD.L",
+        "settingDate": "2026-11-04",
+        "value": "15000000",
+        "requestTime": "2026-11-03T16:42:10Z",
+        "jiraTicket": "RISK-1042",
+        "requestingUser": "jsmith",
+        "approvingUser": "akhan",
+        "operation": "Update",
+        "rejected": "False",
+        "approvalTime": "2026-11-03T17:05:33Z",
+        "universe": "EU Equity",
+        "regionCode": "EU",
+        "field": "MaxGrossNotional",
+        "sd": "2026-11-04"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 39,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Risk settings: 6:CHG-20261028-0117",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "6:CHG-20261028-0117",
+    "detail": {
+     "action": "judged",
+     "target": "6:CHG-20261028-0117",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "risk_settings_check.csv",
+       "line": 3,
+       "fields": {
+        "changeId": "CHG-20261028-0117",
+        "universeId": "U-EU-EQ",
+        "fieldId": "F-MAXGROSS",
+        "objectId": "00023401",
+        "objectName": "SAP.DE",
+        "settingDate": "2026-10-29",
+        "value": "8000000",
+        "requestTime": "2026-10-28T15:20:44Z",
+        "jiraTicket": "RISK-1019",
+        "requestingUser": "rpatel",
+        "approvingUser": "akhan",
+        "operation": "Update",
+        "rejected": "False",
+        "approvalTime": "2026-10-28T15:48:02Z",
+        "universe": "EU Equity",
+        "regionCode": "EU",
+        "field": "MaxGrossNotional",
+        "sd": "2026-10-29"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 40,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Risk settings: 6:CHG-20261030-0122",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "6:CHG-20261030-0122",
+    "detail": {
+     "action": "judged",
+     "target": "6:CHG-20261030-0122",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "risk_settings_check.csv",
+       "line": 4,
+       "fields": {
+        "changeId": "CHG-20261030-0122",
+        "universeId": "U-EU-EQ",
+        "fieldId": "F-ALLOWEDVENUES",
+        "objectId": "00012346",
+        "objectName": "BARC.L",
+        "settingDate": "2026-10-31",
+        "value": "XLON;BATE",
+        "requestTime": "2026-10-30T11:03:19Z",
+        "jiraTicket": "RISK-1027",
+        "requestingUser": "jsmith",
+        "approvingUser": "dchen",
+        "operation": "Insert",
+        "rejected": "False",
+        "approvalTime": "2026-10-30T12:15:40Z",
+        "universe": "EU Equity",
+        "regionCode": "EU",
+        "field": "AllowedVenues",
+        "sd": "2026-10-31"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 41,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Risk settings: 6:CHG-20261101-0130",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "6:CHG-20261101-0130",
+    "detail": {
+     "action": "judged",
+     "target": "6:CHG-20261101-0130",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "risk_settings_check.csv",
+       "line": 5,
+       "fields": {
+        "changeId": "CHG-20261101-0130",
+        "universeId": "U-APAC-EQ",
+        "fieldId": "F-MAXPART",
+        "objectId": "00045678",
+        "objectName": "7203.T",
+        "settingDate": "2026-11-02",
+        "value": "0.10",
+        "requestTime": "2026-11-01T22:40:00Z",
+        "jiraTicket": "RISK-1035",
+        "requestingUser": "tnakamura",
+        "approvingUser": "kyamada",
+        "operation": "Update",
+        "rejected": "False",
+        "approvalTime": "2026-11-01T23:10:27Z",
+        "universe": "APAC Equity",
+        "regionCode": "APAC",
+        "field": "MaxParticipationRate",
+        "sd": "2026-11-02"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 42,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Risk instructions: 6b:RI-000781",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "6b:RI-000781",
+    "detail": {
+     "action": "judged",
+     "target": "6b:RI-000781",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "risk_instructions.csv",
+       "line": 2,
+       "fields": {
+        "iid": "RI-000781",
+        "started": "2026-11-03T16:30:00Z",
+        "state": "Closed",
+        "ended": "2026-11-03T17:06:00Z",
+        "typ": "LimitChange",
+        "subject": "Raise VOD.L gross limit",
+        "details": "Increase max gross notional to 15,000,000 USD for VOD.L",
+        "effective": "2026-11-04T00:00:00Z",
+        "ref": "00451",
+        "action": "Update",
+        "shifts": "1",
+        "initiator": "jsmith",
+        "pm": "rpatel",
+        "actionee": "akhan",
+        "url": "https://jira.example.com/browse/RISK-1042",
+        "eff_d": "2026-11-04"
+       }
+      },
+      {
+       "file": "risk_instruction_changes.csv",
+       "line": 2,
+       "fields": {
+        "changeId": "CHG-20261104-0001",
+        "universeId": "U-EU-EQ",
+        "fieldId": "F-MAXGROSS",
+        "objectId": "00012345",
+        "objectName": "VOD.L",
+        "settingDate": "2026-11-04",
+        "value": "15000000",
+        "requestTime": "2026-11-03T16:42:10Z",
+        "jiraTicket": "RISK-1042",
+        "requestingUser": "jsmith",
+        "approvingUser": "akhan",
+        "operation": "Update",
+        "rejected": "False",
+        "approvalTime": "2026-11-03T17:05:33Z",
+        "universe": "EU Equity",
+        "regionCode": "EU",
+        "field": "MaxGrossNotional",
+        "sd": "2026-11-04"
+       }
+      },
+      {
+       "file": "risk_settings_check.csv",
+       "line": 2,
+       "fields": {
+        "changeId": "CHG-20261104-0001",
+        "universeId": "U-EU-EQ",
+        "fieldId": "F-MAXGROSS",
+        "objectId": "00012345",
+        "objectName": "VOD.L",
+        "settingDate": "2026-11-04",
+        "value": "15000000",
+        "requestTime": "2026-11-03T16:42:10Z",
+        "jiraTicket": "RISK-1042",
+        "requestingUser": "jsmith",
+        "approvingUser": "akhan",
+        "operation": "Update",
+        "rejected": "False",
+        "approvalTime": "2026-11-03T17:05:33Z",
+        "universe": "EU Equity",
+        "regionCode": "EU",
+        "field": "MaxGrossNotional",
+        "sd": "2026-11-04"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 43,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Risk instructions: 6b:RI-000782",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "discrepancy",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "6b:RI-000782",
+    "detail": {
+     "action": "judged",
+     "target": "6b:RI-000782",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "risk_instructions.csv",
+       "line": 3,
+       "fields": {
+        "iid": "RI-000782",
+        "started": "2026-11-03T20:05:00Z",
+        "state": "Open",
+        "ended": "",
+        "typ": "Restriction",
+        "subject": "Restrict AAPL.OQ",
+        "details": "Add AAPL.OQ to restricted list pending compliance review",
+        "effective": "2026-11-04T00:00:00Z",
+        "ref": "00452",
+        "action": "Insert",
+        "shifts": "0",
+        "initiator": "mlee",
+        "pm": "dchen",
+        "actionee": "",
+        "url": "https://jira.example.com/browse/RISK-1043",
+        "eff_d": "2026-11-04"
+       }
+      },
+      {
+       "file": "risk_instruction_changes.csv",
+       "line": 3,
+       "fields": {
+        "changeId": "CHG-20261104-0002",
+        "universeId": "U-US-EQ",
+        "fieldId": "F-RESTRICT",
+        "objectId": "00034567",
+        "objectName": "AAPL.OQ",
+        "settingDate": "2026-11-04",
+        "value": "True",
+        "requestTime": "2026-11-03T20:11:48Z",
+        "jiraTicket": "RISK-1043",
+        "requestingUser": "mlee",
+        "approvingUser": "",
+        "operation": "Insert",
+        "rejected": "False",
+        "approvalTime": "",
+        "universe": "US Equity",
+        "regionCode": "US",
+        "field": "IsRestricted",
+        "sd": "2026-11-04"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 44,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Risk instructions: 6b:RI-000783",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "known explanation",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "6b:RI-000783",
+    "detail": {
+     "action": "judged",
+     "target": "6b:RI-000783",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "risk_instructions.csv",
+       "line": 4,
+       "fields": {
+        "iid": "RI-000783",
+        "started": "2026-11-03T22:55:00Z",
+        "state": "Rejected",
+        "ended": "2026-11-03T23:30:00Z",
+        "typ": "LimitChange",
+        "subject": "Lower 7203.T participation",
+        "details": "Reduce max participation rate to 8%; rejected, conflicts with APAC policy",
+        "effective": "2026-11-04T00:00:00Z",
+        "ref": "00453",
+        "action": "Update",
+        "shifts": "2",
+        "initiator": "tnakamura",
+        "pm": "kyamada",
+        "actionee": "akhan",
+        "url": "https://jira.example.com/browse/RISK-1044",
+        "eff_d": "2026-11-04"
+       }
+      },
+      {
+       "file": "risk_instruction_changes.csv",
+       "line": 4,
+       "fields": {
+        "changeId": "CHG-20261104-0003",
+        "universeId": "U-APAC-EQ",
+        "fieldId": "F-MAXPART",
+        "objectId": "00045678",
+        "objectName": "7203.T",
+        "settingDate": "2026-11-04",
+        "value": "0.08",
+        "requestTime": "2026-11-03T23:02:15Z",
+        "jiraTicket": "RISK-1044",
+        "requestingUser": "tnakamura",
+        "approvingUser": "akhan",
+        "operation": "Update",
+        "rejected": "True",
+        "approvalTime": "2026-11-03T23:30:00Z",
+        "universe": "APAC Equity",
+        "regionCode": "APAC",
+        "field": "MaxParticipationRate",
+        "sd": "2026-11-04"
+       }
+      },
+      {
+       "file": "risk_settings_check.csv",
+       "line": 5,
+       "fields": {
+        "changeId": "CHG-20261101-0130",
+        "universeId": "U-APAC-EQ",
+        "fieldId": "F-MAXPART",
+        "objectId": "00045678",
+        "objectName": "7203.T",
+        "settingDate": "2026-11-02",
+        "value": "0.10",
+        "requestTime": "2026-11-01T22:40:00Z",
+        "jiraTicket": "RISK-1035",
+        "requestingUser": "tnakamura",
+        "approvingUser": "kyamada",
+        "operation": "Update",
+        "rejected": "False",
+        "approvalTime": "2026-11-01T23:10:27Z",
+        "universe": "APAC Equity",
+        "regionCode": "APAC",
+        "field": "MaxParticipationRate",
+        "sd": "2026-11-02"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 45,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Tyburn health: 7:XLON",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "7:XLON",
+    "detail": {
+     "action": "judged",
+     "target": "7:XLON",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "tyburn_check.csv",
+       "line": 2,
+       "fields": {
+        "venue": "XLON",
+        "silo": "EQ-EU-1",
+        "site": "LD4",
+        "ticks": "639293742000000000",
+        "captured_at_utc": "2026-11-04T07:30:00Z"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 2,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XLON",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 46,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Tyburn health: 7:XETR",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "7:XETR",
+    "detail": {
+     "action": "judged",
+     "target": "7:XETR",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "tyburn_check.csv",
+       "line": 3,
+       "fields": {
+        "venue": "XETR",
+        "silo": "EQ-EU-1",
+        "site": "FR2",
+        "ticks": "639293742050000000",
+        "captured_at_utc": "2026-11-04T07:30:05Z"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 3,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XETR",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 47,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Tyburn health: 7:XNAS",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "7:XNAS",
+    "detail": {
+     "action": "judged",
+     "target": "7:XNAS",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "tyburn_check.csv",
+       "line": 4,
+       "fields": {
+        "venue": "XNAS",
+        "silo": "EQ-US-1",
+        "site": "NY4",
+        "ticks": "639293994000000000",
+        "captured_at_utc": "2026-11-04T14:30:00Z"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 4,
+       "fields": {
+        "Env": "PROD",
+        "Region": "US",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XNAS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T14:30:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T21:00:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 48,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Tyburn health: 7:XTKS",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "7:XTKS",
+    "detail": {
+     "action": "judged",
+     "target": "7:XTKS",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "tyburn_check.csv",
+       "line": 5,
+       "fields": {
+        "venue": "XTKS",
+        "silo": "EQ-APAC-1",
+        "site": "TY3",
+        "ticks": "639293475000000000",
+        "captured_at_utc": "2026-11-04T00:05:00Z"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 6,
+       "fields": {
+        "Env": "PROD",
+        "Region": "APAC",
+        "Timestamp": "2026-11-03T22:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XTKS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T00:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T06:30:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 49,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Tyburn signals and features: 8:XLON:OpeningAuctionParticipation",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "8:XLON:OpeningAuctionParticipation",
+    "detail": {
+     "action": "judged",
+     "target": "8:XLON:OpeningAuctionParticipation",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "tfs_check.csv",
+       "line": 2,
+       "fields": {
+        "tradingFeatureName": "OpeningAuctionParticipation",
+        "changeType": "Enabled",
+        "dateTimeStampUtc": "2026-11-04T07:41:22Z",
+        "market": "XLON",
+        "session_start_utc": "2026-11-04T08:00:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 50,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Tyburn signals and features: 8:XETR:SmartOrderRouting",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "8:XETR:SmartOrderRouting",
+    "detail": {
+     "action": "judged",
+     "target": "8:XETR:SmartOrderRouting",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "tfs_check.csv",
+       "line": 3,
+       "fields": {
+        "tradingFeatureName": "SmartOrderRouting",
+        "changeType": "Modified",
+        "dateTimeStampUtc": "2026-11-04T07:12:05Z",
+        "market": "XETR",
+        "session_start_utc": "2026-11-04T08:00:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 51,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Tyburn signals and features: 8:XNAS:DarkPoolAccess",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "8:XNAS:DarkPoolAccess",
+    "detail": {
+     "action": "judged",
+     "target": "8:XNAS:DarkPoolAccess",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "tfs_check.csv",
+       "line": 4,
+       "fields": {
+        "tradingFeatureName": "DarkPoolAccess",
+        "changeType": "Disabled",
+        "dateTimeStampUtc": "2026-11-04T13:58:40Z",
+        "market": "XNAS",
+        "session_start_utc": "2026-11-04T14:30:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 52,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Tyburn signals and features: 8:XTKS:ClosingAuctionParticipation",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "8:XTKS:ClosingAuctionParticipation",
+    "detail": {
+     "action": "judged",
+     "target": "8:XTKS:ClosingAuctionParticipation",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "tfs_check.csv",
+       "line": 5,
+       "fields": {
+        "tradingFeatureName": "ClosingAuctionParticipation",
+        "changeType": "Enabled",
+        "dateTimeStampUtc": "2026-11-03T23:47:10Z",
+        "market": "XTKS",
+        "session_start_utc": "2026-11-04T00:00:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 53,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Alpha strength: 9:ALPHA_MOM_01:EU",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "9:ALPHA_MOM_01:EU",
+    "detail": {
+     "action": "judged",
+     "target": "9:ALPHA_MOM_01:EU",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 2,
+       "fields": {
+        "alpha": "ALPHA_MOM_01",
+        "region": "EU",
+        "session": "Continuous",
+        "strength": "0.82"
+       }
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 2,
+       "fields": {
+        "alpha": "ALPHA_MOM_01",
+        "region": "EU",
+        "session": "Continuous",
+        "strength": "0.79"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 54,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Alpha strength: 9:ALPHA_MOM_01:US",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "9:ALPHA_MOM_01:US",
+    "detail": {
+     "action": "judged",
+     "target": "9:ALPHA_MOM_01:US",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 3,
+       "fields": {
+        "alpha": "ALPHA_MOM_01",
+        "region": "US",
+        "session": "Continuous",
+        "strength": "0.76"
+       }
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 3,
+       "fields": {
+        "alpha": "ALPHA_MOM_01",
+        "region": "US",
+        "session": "Continuous",
+        "strength": "0.77"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 55,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Alpha strength: 9:ALPHA_REV_02:EU",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "discrepancy",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "9:ALPHA_REV_02:EU",
+    "detail": {
+     "action": "judged",
+     "target": "9:ALPHA_REV_02:EU",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 4,
+       "fields": {
+        "alpha": "ALPHA_REV_02",
+        "region": "EU",
+        "session": "Continuous",
+        "strength": "0.31"
+       }
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 4,
+       "fields": {
+        "alpha": "ALPHA_REV_02",
+        "region": "EU",
+        "session": "Continuous",
+        "strength": "0.58"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 56,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Alpha strength: 9:ALPHA_REV_02:APAC",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "9:ALPHA_REV_02:APAC",
+    "detail": {
+     "action": "judged",
+     "target": "9:ALPHA_REV_02:APAC",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 5,
+       "fields": {
+        "alpha": "ALPHA_REV_02",
+        "region": "APAC",
+        "session": "Continuous",
+        "strength": "0.44"
+       }
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 5,
+       "fields": {
+        "alpha": "ALPHA_REV_02",
+        "region": "APAC",
+        "session": "Continuous",
+        "strength": "0.45"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 57,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Alpha strength: 9:ALPHA_VOL_03:US",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "9:ALPHA_VOL_03:US",
+    "detail": {
+     "action": "judged",
+     "target": "9:ALPHA_VOL_03:US",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 6,
+       "fields": {
+        "alpha": "ALPHA_VOL_03",
+        "region": "US",
+        "session": "Continuous",
+        "strength": "0.57"
+       }
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 6,
+       "fields": {
+        "alpha": "ALPHA_VOL_03",
+        "region": "US",
+        "session": "Continuous",
+        "strength": "0.55"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 58,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Alpha strength: 9:ALPHA_CARRY_04:APAC",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "missing evidence",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "9:ALPHA_CARRY_04:APAC",
+    "detail": {
+     "action": "judged",
+     "target": "9:ALPHA_CARRY_04:APAC",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 7,
+       "fields": {
+        "alpha": "ALPHA_CARRY_04",
+        "region": "APAC",
+        "session": "Continuous",
+        "strength": ""
+       }
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 8,
+       "fields": {
+        "alpha": "ALPHA_CARRY_04",
+        "region": "APAC",
+        "session": "Continuous",
+        "strength": "0.36"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 59,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Alpha strength: 9:ALPHA_VOL_03:EU",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "missing evidence",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "9:ALPHA_VOL_03:EU",
+    "detail": {
+     "action": "judged",
+     "target": "9:ALPHA_VOL_03:EU",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 7,
+       "fields": {
+        "alpha": "ALPHA_VOL_03",
+        "region": "EU",
+        "session": "Continuous",
+        "strength": "0.49"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 60,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Iota and market access: 10:ENG-001",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "10:ENG-001",
+    "detail": {
+     "action": "judged",
+     "target": "10:ENG-001",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "iota_engines.csv",
+       "line": 2,
+       "fields": {
+        "engine_id": "ENG-001",
+        "engine": "iota-eu-primary",
+        "is_live": "True",
+        "exchange_ids": "XLON;XETR;XPAR"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 61,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Iota and market access: 10:ENG-002",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "10:ENG-002",
+    "detail": {
+     "action": "judged",
+     "target": "10:ENG-002",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "iota_engines.csv",
+       "line": 3,
+       "fields": {
+        "engine_id": "ENG-002",
+        "engine": "iota-eu-backup",
+        "is_live": "False",
+        "exchange_ids": "XLON;XETR;XPAR"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 62,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Iota and market access: 10:ENG-003",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "not yet due",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "10:ENG-003",
+    "detail": {
+     "action": "judged",
+     "target": "10:ENG-003",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "iota_engines.csv",
+       "line": 4,
+       "fields": {
+        "engine_id": "ENG-003",
+        "engine": "iota-us-primary",
+        "is_live": "True",
+        "exchange_ids": "XNAS;XNYS"
+       }
+      },
+      {
+       "file": "iota_services.csv",
+       "line": 8,
+       "fields": {
+        "engine_id": "ENG-003",
+        "service": "order-router",
+        "is_running": "False"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 4,
+       "fields": {
+        "Env": "PROD",
+        "Region": "US",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XNAS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T14:30:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T21:00:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 63,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Iota and market access: 10:ENG-004",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "10:ENG-004",
+    "detail": {
+     "action": "judged",
+     "target": "10:ENG-004",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "iota_engines.csv",
+       "line": 5,
+       "fields": {
+        "engine_id": "ENG-004",
+        "engine": "iota-apac-primary",
+        "is_live": "True",
+        "exchange_ids": "XTKS;XHKG"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 64,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Feed health: 11:XLON",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "11:XLON",
+    "detail": {
+     "action": "judged",
+     "target": "11:XLON",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "feed_health_check.csv",
+       "line": 2,
+       "fields": {
+        "venue": "XLON",
+        "silo": "EQ-EU-1",
+        "site": "LD4",
+        "heartbeat_rate": "1.00"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 2,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XLON",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 65,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Feed health: 11:XETR",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "11:XETR",
+    "detail": {
+     "action": "judged",
+     "target": "11:XETR",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "feed_health_check.csv",
+       "line": 3,
+       "fields": {
+        "venue": "XETR",
+        "silo": "EQ-EU-1",
+        "site": "FR2",
+        "heartbeat_rate": "0.98"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 3,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XETR",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 66,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Feed health: 11:XNAS",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "11:XNAS",
+    "detail": {
+     "action": "judged",
+     "target": "11:XNAS",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "feed_health_check.csv",
+       "line": 4,
+       "fields": {
+        "venue": "XNAS",
+        "silo": "EQ-US-1",
+        "site": "NY4",
+        "heartbeat_rate": "1.00"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 4,
+       "fields": {
+        "Env": "PROD",
+        "Region": "US",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XNAS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T14:30:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T21:00:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 67,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Feed health: 11:XTKS",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "discrepancy",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "11:XTKS",
+    "detail": {
+     "action": "judged",
+     "target": "11:XTKS",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "feed_health_check.csv",
+       "line": 5,
+       "fields": {
+        "venue": "XTKS",
+        "silo": "EQ-APAC-1",
+        "site": "TY3",
+        "heartbeat_rate": "0.62"
+       }
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 6,
+       "fields": {
+        "Env": "PROD",
+        "Region": "APAC",
+        "Timestamp": "2026-11-03T22:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XTKS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T00:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T06:30:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 68,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Feed health: 11:XPAR",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "missing evidence",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "11:XPAR",
+    "detail": {
+     "action": "judged",
+     "target": "11:XPAR",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "feed_health_check.csv",
+       "line": 6,
+       "fields": {
+        "venue": "XPAR",
+        "silo": "EQ-EU-2",
+        "site": "LD4",
+        "heartbeat_rate": "0.00"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 69,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Desires and forecasts: 12:EU",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "12:EU",
+    "detail": {
+     "action": "judged",
+     "target": "12:EU",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "forecast_desire_check.csv",
+       "line": 2,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T07:45:00Z",
+        "Cycle": "3",
+        "TradingDate": "2026-11-04",
+        "VanillaForecastStats.GoodPercentage": "98.7",
+        "ForecastValidityStats.MissingForecast": "2",
+        "ForecastValidityStats.ProportionOfAlphasWithBadForecasts": "0.012",
+        "VanillaForecastStats.GoodPercentageThreshold": "95.0",
+        "ForecastValidityStats.MaxAllowedMissingForecast": "10",
+        "ForecastValidityStats.MaxAllowedProportionOfAlphasWithBadForecasts": "0.05",
+        "ForecastRisk": "0.0143",
+        "ForecastTotalReturn": "0.0021",
+        "TodaysForecastContribution": "0.00034"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 70,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Desires and forecasts: 12:US",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "12:US",
+    "detail": {
+     "action": "judged",
+     "target": "12:US",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "forecast_desire_check.csv",
+       "line": 3,
+       "fields": {
+        "Env": "PROD",
+        "Region": "US",
+        "Timestamp": "2026-11-04T07:45:00Z",
+        "Cycle": "3",
+        "TradingDate": "2026-11-04",
+        "VanillaForecastStats.GoodPercentage": "96.2",
+        "ForecastValidityStats.MissingForecast": "7",
+        "ForecastValidityStats.ProportionOfAlphasWithBadForecasts": "0.031",
+        "VanillaForecastStats.GoodPercentageThreshold": "95.0",
+        "ForecastValidityStats.MaxAllowedMissingForecast": "10",
+        "ForecastValidityStats.MaxAllowedProportionOfAlphasWithBadForecasts": "0.05",
+        "ForecastRisk": "0.0168",
+        "ForecastTotalReturn": "0.0017",
+        "TodaysForecastContribution": "0.00029"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 71,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Desires and forecasts: 12:APAC",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "discrepancy",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "12:APAC",
+    "detail": {
+     "action": "judged",
+     "target": "12:APAC",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "forecast_desire_check.csv",
+       "line": 4,
+       "fields": {
+        "Env": "PROD",
+        "Region": "APAC",
+        "Timestamp": "2026-11-04T07:45:00Z",
+        "Cycle": "3",
+        "TradingDate": "2026-11-04",
+        "VanillaForecastStats.GoodPercentage": "91.4",
+        "ForecastValidityStats.MissingForecast": "14",
+        "ForecastValidityStats.ProportionOfAlphasWithBadForecasts": "0.068",
+        "VanillaForecastStats.GoodPercentageThreshold": "95.0",
+        "ForecastValidityStats.MaxAllowedMissingForecast": "10",
+        "ForecastValidityStats.MaxAllowedProportionOfAlphasWithBadForecasts": "0.05",
+        "ForecastRisk": "0.0121",
+        "ForecastTotalReturn": "-0.0008",
+        "TodaysForecastContribution": "-0.00011"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 72,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Alpha status: 13:ALPHA_MOM_01",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "13:ALPHA_MOM_01",
+    "detail": {
+     "action": "judged",
+     "target": "13:ALPHA_MOM_01",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "alpha_status_check.csv",
+       "line": 2,
+       "fields": {
+        "AlphaName": "ALPHA_MOM_01",
+        "AlphaStrength": "0.82",
+        "StalenessInfo.Status": "Fresh"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 73,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Alpha status: 13:ALPHA_REV_02",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "discrepancy",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "13:ALPHA_REV_02",
+    "detail": {
+     "action": "judged",
+     "target": "13:ALPHA_REV_02",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "alpha_status_check.csv",
+       "line": 3,
+       "fields": {
+        "AlphaName": "ALPHA_REV_02",
+        "AlphaStrength": "0.31",
+        "StalenessInfo.Status": "Stale"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 74,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Alpha status: 13:ALPHA_VOL_03",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "completed",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "13:ALPHA_VOL_03",
+    "detail": {
+     "action": "judged",
+     "target": "13:ALPHA_VOL_03",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "alpha_status_check.csv",
+       "line": 4,
+       "fields": {
+        "AlphaName": "ALPHA_VOL_03",
+        "AlphaStrength": "0.57",
+        "StalenessInfo.Status": "Fresh"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 75,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Alpha status: 13:ALPHA_CARRY_04",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "missing evidence",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "13:ALPHA_CARRY_04",
+    "detail": {
+     "action": "judged",
+     "target": "13:ALPHA_CARRY_04",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "alpha_status_check.csv",
+       "line": 5,
+       "fields": {
+        "AlphaName": "ALPHA_CARRY_04",
+        "AlphaStrength": "",
+        "StalenessInfo.Status": "Unknown"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 76,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Post-open optimiser: 14:XLON",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "not yet due",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "14:XLON",
+    "detail": {
+     "action": "judged",
+     "target": "14:XLON",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "trading_hours.csv",
+       "line": 2,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XLON",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 77,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Post-open optimiser: 14:XETR",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "not yet due",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "14:XETR",
+    "detail": {
+     "action": "judged",
+     "target": "14:XETR",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "trading_hours.csv",
+       "line": 3,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XETR",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 78,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Post-open optimiser: 14:XNAS",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "not yet due",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "14:XNAS",
+    "detail": {
+     "action": "judged",
+     "target": "14:XNAS",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "trading_hours.csv",
+       "line": 4,
+       "fields": {
+        "Env": "PROD",
+        "Region": "US",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XNAS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T14:30:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T21:00:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 79,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "Post-open optimiser: 14:XTKS",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "missing evidence",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "14:XTKS",
+    "detail": {
+     "action": "judged",
+     "target": "14:XTKS",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "trading_hours.csv",
+       "line": 6,
+       "fields": {
+        "Env": "PROD",
+        "Region": "APAC",
+        "Timestamp": "2026-11-03T22:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XTKS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T00:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T06:30:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 80,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "T0 desired trades: 16:XLON",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "not yet due",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "16:XLON",
+    "detail": {
+     "action": "judged",
+     "target": "16:XLON",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "trading_hours.csv",
+       "line": 2,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XLON",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 81,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "T0 desired trades: 16:XETR",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "not yet due",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "16:XETR",
+    "detail": {
+     "action": "judged",
+     "target": "16:XETR",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "trading_hours.csv",
+       "line": 3,
+       "fields": {
+        "Env": "PROD",
+        "Region": "EU",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XETR",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T08:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T16:30:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 82,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "T0 desired trades: 16:XNAS",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "not yet due",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "16:XNAS",
+    "detail": {
+     "action": "judged",
+     "target": "16:XNAS",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "trading_hours.csv",
+       "line": 4,
+       "fields": {
+        "Env": "PROD",
+        "Region": "US",
+        "Timestamp": "2026-11-04T05:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XNAS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T14:30:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T21:00:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 83,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "checks",
+    "who": "engine",
+    "text": "T0 desired trades: 16:XTKS",
+    "kind": "code",
+    "group": "checks",
+    "blocked": false,
+    "result": "missing evidence",
+    "step": {
+     "n": 4,
+     "name": "Run the checks"
+    },
+    "reference": "16:XTKS",
+    "detail": {
+     "action": "judged",
+     "target": "16:XTKS",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": [
+      {
+       "file": "trading_hours.csv",
+       "line": 6,
+       "fields": {
+        "Env": "PROD",
+        "Region": "APAC",
+        "Timestamp": "2026-11-03T22:00:00Z",
+        "Cycle": "1",
+        "TradingDate": "2026-11-04",
+        "Name": "XTKS",
+        "TradingHours.IsValidDay": "True",
+        "TradingHours.ContinuousOpenTimeUtc": "2026-11-04T00:00:00Z",
+        "TradingHours.ContinuousCloseTimeUtc": "2026-11-04T06:30:00Z"
+       }
+      }
+     ]
+    },
+    "ref": null
+   },
+   {
+    "n": 84,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "was refused: Not approved yet. The agent explained away 0:XHKG. A person confirms it first. You can still reject it.",
+    "kind": "person",
+    "group": "people",
+    "blocked": true,
+    "result": "blocked",
+    "step": null,
+    "reference": null,
+    "detail": {
+     "action": "blocked",
+     "target": "practice",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": null
+    },
+    "ref": "d178"
+   },
+   {
+    "n": 85,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "was refused: The agent changed this explanation after you opened it. Read it again before you decide.",
+    "kind": "person",
+    "group": "people",
+    "blocked": true,
+    "result": "blocked",
+    "step": null,
+    "reference": null,
+    "detail": {
+     "action": "blocked",
+     "target": "practice",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": null
+    },
+    "ref": "d434"
+   },
+   {
+    "n": 86,
+    "at": "2026-11-04T07:50:00Z",
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "confirmed the agent's explanation of 0:XHKG.",
+    "kind": "person",
+    "group": "people",
+    "blocked": false,
+    "result": "ok",
+    "step": null,
+    "reference": null,
+    "detail": {
+     "action": "decision",
+     "target": "practice",
+     "guard": null,
+     "receipt": null,
+     "used_in": null,
+     "read": null
+    },
+    "ref": "d675"
+   }
+  ]
+ }
+}

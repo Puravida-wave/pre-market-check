@@ -1,0 +1,98 @@
+{
+ "method": "GET",
+ "path": "/api/processes?day=practice",
+ "status": 200,
+ "answer": {
+  "processes": [
+   {
+    "id": "p2",
+    "kind": "checks",
+    "title": "Run the checks",
+    "day": "practice",
+    "by": "Ana Ruiz",
+    "started_at": "2026-11-04T07:50:00Z",
+    "ended_at": "2026-11-04T07:50:00Z",
+    "seconds": 0,
+    "state": "done",
+    "sentence": "The checks ran, steps 1 to 6.",
+    "steps": [
+     {
+      "n": 1,
+      "name": "Start",
+      "state": "done",
+      "summary": "auto-phase run for practice, trading date 2026-11-04, every market judged at 07:45 UTC"
+     },
+     {
+      "n": 2,
+      "name": "Market clocks",
+      "state": "done",
+      "summary": "4 markets: 3 pre-open, 1 post-close; 1 not due for connections yet"
+     },
+     {
+      "n": 3,
+      "name": "Read the data",
+      "state": "done",
+      "summary": "22 files, 105 rows, identifiers kept as text"
+     },
+     {
+      "n": 4,
+      "name": "Run the checks",
+      "state": "done",
+      "summary": "18 checks ran in code"
+     },
+     {
+      "n": 5,
+      "name": "Give each item an outcome",
+      "state": "done",
+      "summary": "82 items: 46 completed, 8 discrepancy, 13 missing evidence, 2 known explanation, 8 not yet due, 5 not applicable"
+     },
+     {
+      "n": 6,
+      "name": "Set each status",
+      "state": "done",
+      "summary": "23 flags with file and line, 5 candidate threads -> runs/practice/evidence.md"
+     }
+    ],
+    "output_tail": [
+     "  10  Iota and market access           NOT_YET_DUE        1 of 4 items need attention",
+     "  11  Feed health                      DISCREPANCY        2 of 5 items need attention",
+     "  12  Desires and forecasts            DISCREPANCY        1 of 3 items need attention",
+     "  13  Alpha status                     DISCREPANCY        2 of 4 items need attention",
+     "  14  Post-open optimiser              MISSING_EVIDENCE   4 of 4 items need attention",
+     "  16  T0 desired trades                MISSING_EVIDENCE   4 of 4 items need attention",
+     "",
+     "Totals",
+     "  checks: 3 completed, 8 discrepancy, 1 not_yet_due, 1 not_applicable, 5 missing_evidence",
+     "  items:  82 (46 completed, 8 discrepancy, 2 known_explanation, 8 not_yet_due, 5 not_applicable, 13 missing_evidence)",
+     "  37 items need attention, 6 flagged for agent review",
+     "",
+     "Files written",
+     "  runs/practice/evidence.json",
+     "  runs/practice/evidence.md",
+     "  runs/practice/evidence/systems-connectivity.json",
+     "  runs/practice/evidence/prices-positions.json",
+     "  runs/practice/evidence/risk-changes.json",
+     "  runs/practice/evidence/forecasts-alphas.json",
+     "  runs/practice/run.json"
+    ],
+    "truncated": true
+   },
+   {
+    "id": "p1",
+    "kind": "saved_run",
+    "title": "Load the saved run",
+    "day": "practice",
+    "by": null,
+    "started_at": "2026-11-04T07:50:00Z",
+    "ended_at": "2026-11-04T07:50:00Z",
+    "seconds": 0,
+    "state": "failed",
+    "sentence": "There is no saved run for practice. Nothing was loaded.",
+    "steps": null,
+    "output_tail": [],
+    "truncated": false
+   }
+  ],
+  "problems": []
+ }
+}

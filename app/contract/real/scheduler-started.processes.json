@@ -1,0 +1,55 @@
+{
+ "method": "GET",
+ "path": "/api/processes?day=practice",
+ "status": 200,
+ "answer": {
+  "processes": [
+   {
+    "id": "p3",
+    "kind": "scheduler",
+    "title": "Scheduler",
+    "day": null,
+    "by": "Ana Ruiz",
+    "started_at": "2026-11-04T07:50:00Z",
+    "ended_at": null,
+    "seconds": 0,
+    "state": "running",
+    "sentence": "The scheduler is running: it starts each job of the schedule at its time.",
+    "steps": null,
+    "output_tail": [],
+    "truncated": false
+   },
+   {
+    "id": "p2",
+    "kind": "recheck",
+    "title": "Recheck",
+    "day": "practice",
+    "by": "Ana Ruiz",
+    "started_at": "2026-11-04T07:50:00Z",
+    "ended_at": "2026-11-04T07:50:00Z",
+    "seconds": 0,
+    "state": "stopped",
+    "sentence": "Ana Ruiz stopped it.",
+    "steps": null,
+    "output_tail": [],
+    "truncated": false
+   },
+   {
+    "id": "p1",
+    "kind": "agents",
+    "title": "Run of the agents",
+    "day": "practice",
+    "by": "Ana Ruiz",
+    "started_at": "2026-11-04T07:50:00Z",
+    "ended_at": "2026-11-04T07:50:00Z",
+    "seconds": 0,
+    "state": "stopped",
+    "sentence": "Ana Ruiz stopped it.",
+    "steps": null,
+    "output_tail": [],
+    "truncated": false
+   }
+  ],
+  "problems": []
+ }
+}

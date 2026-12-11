@@ -1,6 +1,6 @@
 """A stand-in for the judge's model, so the tests never touch the network.
 
-As a program it is the "command" backend of premarket/judge.py:
+As a program it is the "command" backend of premarket/judge/judge.py:
 
     python3 tests/fake_judge.py --state <folder> [--lenient | --strict]
 

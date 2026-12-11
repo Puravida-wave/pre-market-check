@@ -1,0 +1,15 @@
+{
+ "method": "POST",
+ "path": "/api/agents",
+ "status": 409,
+ "sent": {
+  "day": "practice",
+  "by": "Ana Ruiz"
+ },
+ "answer": {
+  "error": {
+   "code": "no_run",
+   "message": "There is no run for practice yet. Run the checks first, then start the agents. Nothing was run."
+  }
+ }
+}

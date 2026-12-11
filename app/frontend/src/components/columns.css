@@ -1,0 +1,11 @@
+/* The two columns of a screen: the middle, and a right column of 400px beside it; one under the other when the page is narrow. Tokens only. */
+.dx-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: var(--space-5); align-items: start; }
+.dx-middle, .dx-right { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+.dx-middle > .dx-part { padding: 20px var(--space-5) var(--space-4); }
+.dx-right > .dx-part { gap: var(--space-1); padding: 18px 20px; }
+.dx-right .dx-part h2 { font-size: var(--text-title); line-height: var(--lh-title); }
+.dx-right .dx-part > .dx-note { padding-bottom: var(--space-2); font-size: var(--text-md); }
+
+@media (max-width: 1100px) {
+  .dx-columns { grid-template-columns: minmax(0, 1fr); }
+}

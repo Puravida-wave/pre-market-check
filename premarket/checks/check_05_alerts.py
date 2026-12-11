@@ -11,9 +11,9 @@ judge the same engine and feed. Any other alert has no market and is judged as i
 from __future__ import annotations
 
 from premarket.checks.market_due import exchanges_of, incident_note, market_waited_for, not_yet_due_note
-from premarket.items import key_of, make_item, scope
-from premarket.states import Facts
-from premarket.timeutil import hhmm
+from premarket.core.items import key_of, make_item, scope
+from premarket.core.states import Facts
+from premarket.core.timeutil import hhmm
 
 CHECK_ID = "5"
 NAME = "Admiral alerts"

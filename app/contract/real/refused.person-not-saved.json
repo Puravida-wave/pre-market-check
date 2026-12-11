@@ -1,0 +1,18 @@
+{
+ "method": "POST",
+ "path": "/api/explanations/decision",
+ "status": 403,
+ "sent": {
+  "day": "practice",
+  "item_id": "0:XHKG",
+  "decision": "confirmed",
+  "by": "Nia Okoro",
+  "digest": "3320eb5504d9cdc96caeca8b7ba25a43dc3eb1da674b2ae981490c1542ebe217"
+ },
+ "answer": {
+  "error": {
+   "code": "person_not_saved",
+   "message": "Nia Okoro is not saved at the desk, so no role can go on the record. Say who you are first: click your name in the top bar. Nothing was recorded."
+  }
+ }
+}

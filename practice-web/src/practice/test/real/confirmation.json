@@ -1,0 +1,15 @@
+{
+ "ok": true,
+ "record": {
+  "item_id": "9:ALPHA_VOL_03:EU",
+  "finding_id": "F-14",
+  "engine_state": "missing_evidence",
+  "digest": "c08b310d6c91044b5f6d8cc7d3062999a7b9fd83747ca3438a4c48b7d916e324",
+  "decision": "confirmed",
+  "by": "Ana Ruiz",
+  "role": "aomc_analyst",
+  "at": "2026-12-10T16:38:13Z",
+  "note": "The source says so",
+  "story_at": "07:54"
+ }
+}

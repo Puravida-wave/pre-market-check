@@ -1,0 +1,86 @@
+{
+ "method": "GET",
+ "path": "/api/logs?day=practice",
+ "status": 200,
+ "answer": {
+  "calls": {
+   "events": [],
+   "read": 0,
+   "blocked": 0,
+   "truncated": false,
+   "bytes": 0,
+   "limit_bytes": 524288
+  },
+  "agent_runs": [],
+  "schedule": {
+   "is_example": true,
+   "timezone": "UTC",
+   "jobs": [
+    {
+     "name": "London",
+     "at": "07:00",
+     "steps": [
+      "run",
+      "agent",
+      "cite"
+     ]
+    },
+    {
+     "name": "New York",
+     "at": "13:30",
+     "steps": [
+      "recheck"
+     ]
+    }
+   ],
+   "next": [
+    {
+     "job": "New York",
+     "at": "2026-11-04T13:30:00Z",
+     "local": "Wed 4 Nov 13:30 UTC"
+    },
+    {
+     "job": "London",
+     "at": "2026-11-05T07:00:00Z",
+     "local": "Thu 5 Nov 07:00 UTC"
+    },
+    {
+     "job": "New York",
+     "at": "2026-11-05T13:30:00Z",
+     "local": "Thu 5 Nov 13:30 UTC"
+    },
+    {
+     "job": "London",
+     "at": "2026-11-06T07:00:00Z",
+     "local": "Fri 6 Nov 07:00 UTC"
+    },
+    {
+     "job": "New York",
+     "at": "2026-11-06T13:30:00Z",
+     "local": "Fri 6 Nov 13:30 UTC"
+    }
+   ],
+   "last": []
+  },
+  "schedule_problem": null,
+  "desk": {
+   "events": [
+    {
+     "ts": "2026-11-04T07:50:00Z",
+     "actor": "Ana Ruiz",
+     "kind": "command",
+     "text": "made the sandbox again from the repo: what was decided in the old copy is gone",
+     "detail": null,
+     "blocked": false,
+     "day": null
+    }
+   ],
+   "truncated": false,
+   "full": false,
+   "bytes": 213,
+   "limit_bytes": 20971520
+  },
+  "problems": [],
+  "timeline": []
+ }
+}

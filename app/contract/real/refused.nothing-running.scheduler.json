@@ -1,0 +1,14 @@
+{
+ "method": "POST",
+ "path": "/api/scheduler/stop",
+ "status": 409,
+ "sent": {
+  "by": "Ana Ruiz"
+ },
+ "answer": {
+  "error": {
+   "code": "nothing_running",
+   "message": "No scheduler runs for this folder, so there is nothing to stop. Nothing was changed."
+  }
+ }
+}

@@ -1,0 +1,1 @@
+.dx-versions{gap:var(--space-3);grid-template-columns:1fr 1fr;display:grid}.dx-versions pre{padding:var(--space-3);border-radius:var(--radius);background:var(--page);white-space:pre-wrap;overflow-wrap:anywhere;font:var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-mono);margin:0}.dx-edited{color:var(--accent-text);font-weight:var(--weight-semibold)}

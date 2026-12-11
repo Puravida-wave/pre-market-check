@@ -1,0 +1,18 @@
+{
+ "method": "POST",
+ "path": "/api/board/decision",
+ "status": 403,
+ "sent": {
+  "day": "practice",
+  "market": "XLON",
+  "decision": "hold",
+  "by": "Ana Ruiz",
+  "digest": "bc4dacc10503bf4e03f439225420289f7324a53ca5fe33191a0e18d2c0bacddf"
+ },
+ "answer": {
+  "error": {
+   "code": "role_not_allowed",
+   "message": "Only Execution trader may decide hold or trade, and Ana Ruiz is saved as AOMC analyst. Nothing was recorded."
+  }
+ }
+}

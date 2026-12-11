@@ -1,0 +1,1 @@
+import{t as e}from"./vendor-react-YQh7oD7z.js";var t=e();function n({text:e,word:n=`missing`}){return e===null||e===``?(0,t.jsx)(`span`,{className:`empty-cell`,children:n}):(0,t.jsx)(t.Fragment,{children:e})}export{n as t};

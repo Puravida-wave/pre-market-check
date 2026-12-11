@@ -1,0 +1,16 @@
+{
+ "method": "PUT",
+ "path": "/api/desk",
+ "status": 403,
+ "sent": {
+  "name": "Tom Baker",
+  "role": "execution_trader",
+  "by": "Ana Ruiz"
+ },
+ "answer": {
+  "error": {
+   "code": "only_your_own_role",
+   "message": "A role is saved by the person it is about: Ana Ruiz cannot save a role for Tom Baker. Nothing was changed."
+  }
+ }
+}

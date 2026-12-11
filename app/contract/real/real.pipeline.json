@@ -1,0 +1,246 @@
+{
+ "method": "GET",
+ "path": "/api/pipeline?day=practice",
+ "status": 200,
+ "answer": {
+  "day": "practice",
+  "one_line": "Code computes. The agent investigates. A person approves.",
+  "blocks": [
+   {
+    "id": 1,
+    "name": "Code finds what is wrong",
+    "steps": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "message": "No AI in this phase. By the end of step 6 every check has a state chosen by code and evidence a person can open. Nothing the AI says can change that state."
+   },
+   {
+    "id": 2,
+    "name": "The AI explains, code checks the AI",
+    "steps": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "message": "The AI takes only what code flagged, and investigates with read-only tools. Code finds every number in what it wrote in its source again, and the judges mark how the drafts read. If the AI is down, phase 1 still runs and the board still fills, and the items are marked not looked into yet."
+   },
+   {
+    "id": 3,
+    "name": "People decide, code remembers",
+    "steps": [
+     13,
+     14,
+     15,
+     16
+    ],
+    "message": "A person approves the words and a person decides hold or trade, each by name. Late news reruns the checks. Each decision is kept, and the AI never reads what the desk said about it."
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "key": "trigger",
+    "name": "Start",
+    "who": "code",
+    "status": "idle",
+    "summary": "",
+    "block": 1,
+    "plain": "The scheduler starts the run before each open, or a named person does.",
+    "production": "A scheduler entry per market, about 60 minutes before each open, and one after it.",
+    "dies_without": "It runs only when someone remembers to open it. After a week nobody does."
+   },
+   {
+    "n": 2,
+    "key": "context",
+    "name": "Market clocks",
+    "who": "code",
+    "status": "idle",
+    "summary": "",
+    "block": 1,
+    "plain": "Works out each market's phase on its own calendar.",
+    "production": "Exchange calendars and session times from the calendar service, not from a file.",
+    "dies_without": "It raises alarms about markets that are shut or not yet due, and people stop reading it."
+   },
+   {
+    "n": 3,
+    "key": "load",
+    "name": "Read the data",
+    "who": "code",
+    "status": "idle",
+    "summary": "",
+    "block": 1,
+    "plain": "Reads your tables as of 07:45 and keeps a receipt, not a copy: the file, its row count and its sha256.",
+    "production": "The 22 live extracts in place of CSV files, each with a named owner and an arrival time.",
+    "dies_without": "One wrong identifier or one blank read as zero, and its numbers cannot be trusted."
+   },
+   {
+    "n": 4,
+    "key": "checks",
+    "name": "Run the checks",
+    "who": "code",
+    "status": "idle",
+    "summary": "",
+    "block": 1,
+    "plain": "Counts, compares and sums.",
+    "production": "Desk-approved thresholds with their sources, and the checks reviewed against the desk's notebook.",
+    "dies_without": "The model does the arithmetic, gets it nearly right, and nobody can say when it is wrong."
+   },
+   {
+    "n": 5,
+    "key": "classify",
+    "name": "Give each item an outcome",
+    "who": "code",
+    "status": "idle",
+    "summary": "",
+    "block": 1,
+    "plain": "Blocker, discrepancy, missing evidence, not yet due.",
+    "production": "The desk's agreement on what each of the seven states means for each check.",
+    "dies_without": "Everything is green or red. Not checked yet and could not check hide inside green."
+   },
+   {
+    "n": 6,
+    "key": "findings",
+    "name": "Set each status",
+    "who": "code",
+    "status": "idle",
+    "summary": "",
+    "block": 1,
+    "plain": "From the desk's blocking list. The AI never sets it. Code also joins items on shared IDs here, the candidate threads.",
+    "production": "A place to keep each run's evidence that the desk can open and audit.",
+    "dies_without": "Nobody can verify what it says, so they redo the work by hand."
+   },
+   {
+    "n": 7,
+    "key": "chief",
+    "name": "Lead agent",
+    "who": "agent",
+    "status": "idle",
+    "summary": "Run the checks first.",
+    "block": 2,
+    "plain": "Takes only what code flagged, and picks a skill for each.",
+    "production": "Claude Code access for the desk in the production environment, with the same rules and permissions.",
+    "dies_without": "It is a prompt in someone's chat window. It behaves differently for every person who tries it."
+   },
+   {
+    "n": 8,
+    "key": "investigate",
+    "name": "Helpers investigate",
+    "who": "agent",
+    "status": "idle",
+    "summary": "",
+    "block": 2,
+    "plain": "Read-only. Every fact with its row, guesses labelled.",
+    "production": "Read access for the specialists to the handover notes, release list and tickets.",
+    "dies_without": "It reports numbers and leaves the looking-into to you, which was the slow part."
+   },
+   {
+    "n": 9,
+    "key": "correlate",
+    "name": "Link the findings",
+    "who": "agent",
+    "status": "idle",
+    "summary": "",
+    "block": 2,
+    "plain": "Flags that share one cause become one thread, on the links code made at step 6.",
+    "production": "The desk's own dependency map in place of the placeholder one.",
+    "dies_without": "Five alerts for one outage. The desk mutes it."
+   },
+   {
+    "n": 10,
+    "key": "drafts",
+    "name": "Draft the message",
+    "who": "agent",
+    "status": "idle",
+    "summary": "",
+    "block": 2,
+    "plain": "Writes to the owner the routing table names.",
+    "production": "The real escalation routes and contacts in the routing table.",
+    "dies_without": "The right finding goes to the wrong person, or to nobody."
+   },
+   {
+    "n": 11,
+    "key": "cite",
+    "name": "Number check",
+    "who": "code",
+    "status": "idle",
+    "summary": "",
+    "block": 2,
+    "plain": "Finds every number in the draft again in its source.",
+    "production": "Nothing new. The number check runs as it is.",
+    "dies_without": "It invents one citation, someone notices, and trust is gone for good."
+   },
+   {
+    "n": 12,
+    "key": "judge",
+    "name": "Judges",
+    "who": "agent",
+    "status": "idle",
+    "summary": "",
+    "block": 2,
+    "plain": "Each judge asks one thing of a draft: sourced, labelled, right person, clear. The marks are advice: the judge never grades numbers, states or owners.",
+    "production": "A judge step after the number check in each morning job, a rubric the desk owns, and a calibration against the desk's own labels before the marks are trusted.",
+    "dies_without": "A guess written as a fact, or a vague ask, reaches a person with nothing to warn them. The number check cannot see that."
+   },
+   {
+    "n": 13,
+    "key": "approval",
+    "name": "Approve the words",
+    "who": "person",
+    "status": "idle",
+    "summary": "",
+    "block": 3,
+    "plain": "AOMC approves or rejects, by name.",
+    "production": "The desk's approval step in the tool they already use, with the record kept.",
+    "dies_without": "Nobody will let it near anything outward, so it never leaves the sandbox."
+   },
+   {
+    "n": 14,
+    "key": "hold_or_trade",
+    "name": "Hold or trade",
+    "who": "person",
+    "status": "idle",
+    "summary": "",
+    "block": 3,
+    "plain": "The execution lead decides hold or trade for each due market, by name.",
+    "production": "The execution desk's own tool for the decision, with the name and the time kept on record.",
+    "dies_without": "The board says which market is ready and nobody owns the call, so it is made in a chat and leaves no record."
+   },
+   {
+    "n": 15,
+    "key": "recheck",
+    "name": "Recheck",
+    "who": "code",
+    "status": "idle",
+    "summary": "",
+    "block": 3,
+    "plain": "Late news reruns the checks. Only what changed goes on.",
+    "production": "A rerun whenever a late file or a new alert arrives, and the previous run kept.",
+    "dies_without": "Its answer is stale by the time the market opens, so it gets ignored."
+   },
+   {
+    "n": 16,
+    "key": "remember",
+    "name": "Remember",
+    "who": "code",
+    "status": "done",
+    "summary": "1 labelled case kept, which the AI never reads.",
+    "block": 3,
+    "plain": "Each decision is kept as a labelled case, which the AI never reads. An open issue a person approves goes to memory, which the AI reads tomorrow and never writes.",
+    "production": "A place the desk owns for its cases and approved open issues, where the AI may read memory and nothing else.",
+    "dies_without": "It makes the same mistake every morning, because what the desk said about yesterday's drafts goes nowhere."
+   }
+  ],
+  "where": "Step 1 of 16, Start, has not run.",
+  "totals": null,
+  "files": [],
+  "history": []
+ }
+}

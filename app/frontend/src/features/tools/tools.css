@@ -1,0 +1,16 @@
+/* What a tool asks and says: the form in its dialog, the card of a day with no run, and the block in a card that says what the last tool is doing or did.
+   Tokens only. A refusal is told by its words ("Refused: ...") and by its tint, never by colour alone. */
+.dx-tool-form { display: flex; flex-direction: column; gap: var(--space-3); }
+.dx-tool-form p { margin: 0; }
+.dx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; }
+/* The block of a card that holds tool buttons: what the last tool is doing or did, in the card, as a light inset. Tokens only. A refusal is told by its words
+   ("Refused: ...") and by its tint, never by colour alone. */
+.dx-progress { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--inset); color: var(--fg); font-size: var(--text-base); line-height: var(--lh-base); }
+.dx-progress[data-tone="error"] { background: var(--danger-bg); color: var(--danger-fg); }
+.dx-progress p { margin: 0; }
+.dx-progress-own { white-space: pre-line; overflow-wrap: anywhere; }
+.dx-progress-made { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+/* A process that is done, in one line: its sentence, and the one plain button for its steps beside it, wrapping under it when the card is narrow. */
+.dx-progress-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-3); }
+.dx-progress-line p { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+.dx-progress-run { color: var(--muted); }

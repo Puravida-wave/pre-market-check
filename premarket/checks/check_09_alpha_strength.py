@@ -1,8 +1,8 @@
 """Check 9: alpha strength, current against previous. SOP step 9: never blocks trading."""
 from __future__ import annotations
 
-from premarket.items import make_item, scope
-from premarket.states import Facts
+from premarket.core.items import make_item, scope
+from premarket.core.states import Facts
 
 CHECK_ID = "9"
 NAME = "Alpha strength"

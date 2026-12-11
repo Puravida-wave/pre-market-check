@@ -1,0 +1,46 @@
+{
+ "method": "GET",
+ "path": "/api/live?day=practice",
+ "status": 200,
+ "answer": {
+  "day": "practice",
+  "cursor": "c00000000.practice.0.0.0",
+  "running": [
+   {
+    "process": "p1",
+    "kind": "agents",
+    "title": "Run of the agents",
+    "by": "Ana Ruiz",
+    "started_at": "2026-11-04T07:50:00Z",
+    "seconds": 0,
+    "step": null,
+    "sentence": "The agents are working on practice.",
+    "can_stop": true
+   }
+  ],
+  "lines": [
+   {
+    "id": "d0",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "started the agents for practice",
+    "tone": "info",
+    "ref": "d0"
+   },
+   {
+    "id": "p1.m1",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p1",
+    "source": "process",
+    "who": "Ana Ruiz",
+    "text": "Run of the agents: started by Ana Ruiz.",
+    "tone": "info",
+    "ref": null
+   }
+  ],
+  "missed": 0,
+  "problems": []
+ }
+}

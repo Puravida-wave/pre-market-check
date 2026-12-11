@@ -1,0 +1,4 @@
+{
+  "_about": "EXAMPLE. Copy this file to config/dashboard.json to change which day the desk dashboard opens on. `python3 -m premarket dashboard --day D` overrides it. A day is a folder under inputs/. To move to real data, write the morning's extracts to inputs/live/ and put \"live\" here (docs/dashboard/contract.md).",
+  "day": "practice"
+}

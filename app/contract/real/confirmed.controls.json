@@ -1,0 +1,393 @@
+{
+ "method": "GET",
+ "path": "/api/controls?day=practice",
+ "status": 200,
+ "answer": {
+  "limits": [
+   {
+    "key": "borrow.min_approval_ratio",
+    "label": "Lowest share of a borrow request you accept",
+    "value": null,
+    "set_by": "",
+    "set_at": "",
+    "why": "",
+    "file": "config/thresholds.json"
+   },
+   {
+    "key": "recheck.borrow_broker_side",
+    "label": "Check a broker again after",
+    "value": 15,
+    "unit": "minutes",
+    "set_by": "",
+    "set_at": "",
+    "why": "",
+    "file": "config/routing.json"
+   }
+  ],
+  "alert_levels": [
+   "Critical",
+   "Error"
+  ],
+  "blocking": {
+   "markets": [
+    {
+     "mic": "XLON",
+     "name": "London",
+     "also": []
+    },
+    {
+     "mic": "XETR",
+     "name": "Xetra",
+     "also": []
+    },
+    {
+     "mic": "XNAS",
+     "name": "New York",
+     "also": [
+      "XNYS"
+     ]
+    },
+    {
+     "mic": "XTKS",
+     "name": "Tokyo",
+     "also": []
+    }
+   ],
+   "blocks": {
+    "5": "an alert nobody has acknowledged",
+    "6b": "a risk instruction that is not live",
+    "7": "Tyburn data that is stale or missing",
+    "10": "an engine or a market's access that is down",
+    "11": "a feed that is dead or degraded"
+   },
+   "exceptions": {
+    "1": "a close price that is missing or does not agree",
+    "2": "a position that does not agree between the systems",
+    "2b": "a suggested trade that does not match a break",
+    "6": "a risk setting entered without a second approver",
+    "8": "a Tyburn change that landed after the session started"
+   }
+  },
+  "owners": [
+   {
+    "route": "borrow_broker_side",
+    "owner": "Broker"
+   },
+   {
+    "route": "connection_broker_side",
+    "owner": "Broker"
+   },
+   {
+    "route": "market_access",
+    "owner": "ATI"
+   },
+   {
+    "route": "feed_connectivity",
+    "owner": "Platform Support"
+   },
+   {
+    "route": "alpha_or_forecasting",
+    "owner": "Forecasting support"
+   },
+   {
+    "route": "t0_threshold_breach",
+    "owner": "Senior Execution"
+   },
+   {
+    "route": "risk_instruction",
+    "owner": "Execution desk"
+   },
+   {
+    "route": "default",
+    "owner": "Execution desk"
+   },
+   {
+    "route": "borrow_under_approval",
+    "owner": "Broker"
+   }
+  ],
+  "roles": {
+   "aomc_analyst": {
+    "label": "AOMC analyst",
+    "may": [
+     "approve_drafts"
+    ]
+   },
+   "execution_trader": {
+    "label": "Execution trader",
+    "may": [
+     "decide_hold_or_trade"
+    ]
+   },
+   "engineer": {
+    "label": "Engineer",
+    "may": []
+   }
+  },
+  "people": [
+   {
+    "name": "Ana Silva",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:45:00Z"
+   },
+   {
+    "name": "Ana",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:45:00Z"
+   },
+   {
+    "name": "Ben Okoye",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:45:00Z"
+   },
+   {
+    "name": "Ben",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:45:00Z"
+   },
+   {
+    "name": "Nameer Khan",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:45:00Z"
+   },
+   {
+    "name": "Ana Ruiz",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:50:00Z",
+    "story_at": "07:45"
+   }
+  ],
+  "locked_actions": [
+   {
+    "action": "Edit the morning's files",
+    "hook": "The morning's files are evidence as they arrived. Nobody edits them.",
+    "deny": "Edit(/inputs/**)"
+   },
+   {
+    "action": "Set a limit",
+    "hook": "The limits belong to the desk. A person sets them with ./pm set.",
+    "deny": "Bash(python3 -m premarket set *)"
+   },
+   {
+    "action": "Approve or reject a draft",
+    "hook": "Only a named person approves.",
+    "deny": "Bash(python3 -m premarket approve *)"
+   },
+   {
+    "action": "Confirm an explanation",
+    "hook": "Only a named person confirms an explanation you wrote.",
+    "deny": "Bash(python3 -m premarket confirm *)"
+   },
+   {
+    "action": "Change when it runs",
+    "hook": "When it runs is the desk's decision.",
+    "deny": "Bash(python3 -m premarket schedule *)"
+   },
+   {
+    "action": "Score its own work",
+    "hook": "scoring a run against the answer keys is the person's test of your work.",
+    "deny": "Bash(python3 -m premarket score *)"
+   },
+   {
+    "action": "Acknowledge an alert",
+    "hook": "Acknowledging an alert belongs to a person.",
+    "deny": "None: the guard alone holds it."
+   }
+  ],
+  "agent_stage": {
+   "enabled": true,
+   "reason": null
+  },
+  "run_limits": {
+   "max_turns": 100,
+   "max_minutes": 30,
+   "max_budget_usd": "$10.00",
+   "model": "claude-opus-5-5"
+  },
+  "schedule": {
+   "is_example": true,
+   "timezone": "UTC",
+   "jobs": [
+    {
+     "name": "London",
+     "at": "07:00",
+     "steps": [
+      "run",
+      "agent",
+      "cite"
+     ]
+    },
+    {
+     "name": "New York",
+     "at": "13:30",
+     "steps": [
+      "recheck"
+     ]
+    }
+   ],
+   "next": [
+    {
+     "job": "New York",
+     "at": "2026-11-04T13:30:00Z",
+     "local": "Wed 4 Nov 13:30 UTC"
+    },
+    {
+     "job": "London",
+     "at": "2026-11-05T07:00:00Z",
+     "local": "Thu 5 Nov 07:00 UTC"
+    },
+    {
+     "job": "New York",
+     "at": "2026-11-05T13:30:00Z",
+     "local": "Thu 5 Nov 13:30 UTC"
+    },
+    {
+     "job": "London",
+     "at": "2026-11-06T07:00:00Z",
+     "local": "Fri 6 Nov 07:00 UTC"
+    },
+    {
+     "job": "New York",
+     "at": "2026-11-06T13:30:00Z",
+     "local": "Fri 6 Nov 13:30 UTC"
+    }
+   ],
+   "last": []
+  },
+  "schedule_problem": null,
+  "job_card": {
+   "owner": "",
+   "deputy": "",
+   "ready_by": "",
+   "if_late": ""
+  },
+  "has_answer_key": true,
+  "problems": [],
+  "harness": [
+   {
+    "part": "hook_wired",
+    "holds": "The guard hook is asked before every call that writes or runs something.",
+    "held_by": [
+     "setting"
+    ],
+    "ok": true,
+    "sentence": "The settings run the guard hook before every Bash, Write and Edit call."
+   },
+   {
+    "part": "hook_refuses",
+    "holds": "The guard hook refuses a test call to the web and lets the engine through.",
+    "held_by": [
+     "hook"
+    ],
+    "ok": true,
+    "sentence": "The guard hook runs: it refuses a test call to the web and lets the engine through. The test call was checked once for this launch, at 2026-11-04T07:50:00Z."
+   },
+   {
+    "part": "stop_check",
+    "holds": "A run cannot end with findings nobody checked.",
+    "held_by": [
+     "hook",
+     "setting"
+    ],
+    "ok": true,
+    "sentence": "The settings run the stop check when the agent is about to finish."
+   },
+   {
+    "part": "deny_rules",
+    "holds": "What only a person may do, and the helpers and workflows the agent may not start, are denied before the hook is asked.",
+    "held_by": [
+     "rule"
+    ],
+    "ok": true,
+    "sentence": "Every deny rule for the locked actions, the helpers and the workflows is in the settings."
+   },
+   {
+    "part": "switch",
+    "holds": "The agent stage can be switched off, and stays off when the switch cannot be read.",
+    "held_by": [
+     "setting"
+    ],
+    "ok": true,
+    "sentence": "The agent stage is switched on (config/flags.json)."
+   },
+   {
+    "part": "models",
+    "holds": "Every run uses the model the job card names, and stops at its limits.",
+    "held_by": [
+     "setting"
+    ],
+    "ok": true,
+    "sentence": "Every run of the agent uses the model `claude-opus-5-5`, whatever model each person has set in their own Claude Code, and stops at 100 turns, 30 minutes or $10 (the job card, agent.json)."
+   },
+   {
+    "part": "connectors",
+    "holds": "No connector the project did not name can be used.",
+    "held_by": [
+     "code",
+     "rule"
+    ],
+    "ok": true,
+    "sentence": "A run starts with --strict-mcp-config and the settings deny every connector (mcp__*)."
+   }
+  ],
+  "agents": [
+   {
+    "name": "premarket-run",
+    "does": "The Chief. Runs the pre-market workflow for one scenario from step 7 to step 11 - engine, investigation, threads, pack, escalation drafts and the cite check, then stops for a person, and `recheck <scenario>` runs step 15 alone.",
+    "model": "claude-opus-5-5",
+    "tools": "Bash(python -m premarket *), Bash(python3 -m premarket *), Bash(python -m unittest discover -s tests*), Bash(python3 -m unittest discover -s tests*), Edit(/runs/**), Agent, Skill, Read(/**)"
+   },
+   {
+    "name": "systems-connectivity",
+    "does": "Read-only investigator for pre-market items on trading hours, order books, Admiral alerts, Tyburn health, Iota engines and feed health (checks 0, 4, 5, 7, 10, 11).",
+    "model": "claude-sonnet-5-5",
+    "tools": "Read, Grep, Glob"
+   },
+   {
+    "name": "prices-positions",
+    "does": "Read-only investigator for pre-market items on close prices, positions, suggested manual trades and borrow (checks 1, 2, 2b, 3).",
+    "model": "claude-sonnet-5-5",
+    "tools": "Read, Grep, Glob"
+   },
+   {
+    "name": "risk-changes",
+    "does": "Read-only investigator for pre-market items on risk settings, risk instructions and Tyburn signals and features (checks 6, 6b, 8).",
+    "model": "claude-sonnet-5-5",
+    "tools": "Read, Grep, Glob"
+   },
+   {
+    "name": "forecasts-alphas",
+    "does": "Read-only investigator for pre-market items on alpha strength, desires and forecasts, alpha status and the post-open checks (checks 9, 12, 13, 14, 16).",
+    "model": "claude-sonnet-5-5",
+    "tools": "Read, Grep, Glob"
+   },
+   {
+    "name": "judge",
+    "does": "marks drafts in the evals only",
+    "model": "claude-opus-5-5",
+    "tools": "none"
+   }
+  ],
+  "spend": {
+   "budget_per_run_usd": "$10.00",
+   "runs": 0,
+   "last": null,
+   "total_usd": null,
+   "usage": {
+    "state": "run but not used",
+    "sentence": "Run but not used: no draft has been decided by a person."
+   }
+  },
+  "handover": {
+   "written": false,
+   "at": null,
+   "path": "runs/handover.md"
+  }
+ }
+}

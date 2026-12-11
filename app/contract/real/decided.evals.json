@@ -1,0 +1,90 @@
+{
+ "method": "GET",
+ "path": "/api/evals?day=practice",
+ "status": 200,
+ "answer": {
+  "day": "practice",
+  "has_answer_key": true,
+  "score": null,
+  "path": null,
+  "judge": null,
+  "number_check": {
+   "status": "pass",
+   "sentence": "0 of 0 citations hold.",
+   "failures": []
+  },
+  "cases": [
+   {
+    "day": "best_case",
+    "about": "A clean morning. The agent has almost nothing to do",
+    "has_run": false,
+    "at": null,
+    "has_answer_key": true,
+    "score_lines": null,
+    "item_counts": {}
+   },
+   {
+    "day": "held_out",
+    "about": "A day nobody has tuned against, for scoring",
+    "has_run": false,
+    "at": null,
+    "has_answer_key": true,
+    "score_lines": null,
+    "item_counts": {}
+   },
+   {
+    "day": "lab_day",
+    "about": null,
+    "has_run": false,
+    "at": null,
+    "has_answer_key": false,
+    "score_lines": null,
+    "item_counts": {}
+   },
+   {
+    "day": "practice",
+    "about": "The practice morning: the 22 sample files as they arrived, every market judged at one time",
+    "has_run": true,
+    "at": "07:45",
+    "has_answer_key": true,
+    "score_lines": null,
+    "item_counts": {
+     "completed": 46,
+     "missing_evidence": 13,
+     "known_explanation": 2,
+     "discrepancy": 8,
+     "not_applicable": 5,
+     "not_yet_due": 8
+    }
+   },
+   {
+    "day": "sample_day",
+    "about": "The 22 sample files exactly as received",
+    "has_run": false,
+    "at": null,
+    "has_answer_key": true,
+    "score_lines": null,
+    "item_counts": {}
+   },
+   {
+    "day": "worst_case",
+    "about": "The same morning gone wrong: every check has something",
+    "has_run": false,
+    "at": null,
+    "has_answer_key": true,
+    "score_lines": null,
+    "item_counts": {}
+   },
+   {
+    "day": "worst_case_t2",
+    "about": "The worst case one capture later, for the recheck",
+    "has_run": false,
+    "at": null,
+    "has_answer_key": true,
+    "score_lines": null,
+    "item_counts": {}
+   }
+  ],
+  "problems": []
+ }
+}

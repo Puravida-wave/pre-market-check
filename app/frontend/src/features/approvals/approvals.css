@@ -1,0 +1,22 @@
+/* Approvals: each draft and explanation in full, as a light card inside its part, with the text it is decided on set apart in the page's grey. Tokens only. */
+.dx-draft { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4) 18px; border-radius: var(--radius-md); background: var(--page); }
+.dx-draft p, .dx-draft pre { margin: 0; }
+.dx-draft pre { padding: var(--space-3) var(--space-4); border-radius: var(--radius); background: var(--panel); color: var(--fg-cell); font: var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.dx-cards { display: flex; flex-direction: column; gap: var(--space-3); }
+.dx-card-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font: var(--weight-semibold) var(--text-lg)/var(--lh-lg) var(--font-sans); color: var(--fg); }
+.dx-pill { display: inline-flex; align-items: center; gap: var(--space-1); margin: 0; padding: 3px var(--space-2); border-radius: var(--radius); background: var(--line-soft); color: var(--fg-body); font: var(--weight-semibold) var(--text-sm)/1.2 var(--font-sans); white-space: nowrap; }
+.dx-pill[data-state="waiting"] { background: var(--accent-soft); color: var(--accent-text); }
+.dx-pill[data-state="changed"] { background: var(--warn-bg); color: var(--warn-fg); }
+.dx-pill[data-state="approved"] { background: var(--ok-bg); color: var(--st-completed-fg); }
+.dx-pill[data-state="rejected"] { background: var(--danger-bg); color: var(--danger-fg); }
+
+@media (max-width: 900px) {
+  .dx-draft { padding: var(--space-3); }
+}
+
+/* The role, said plainly where a decision is off for it: the line and the button that changes who you are, side by side. */
+.dx-role-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.dx-role-line p { margin: 0; }
+.dx-draft-edit { width: 100%; font: var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-mono); }
+.dx-draft-text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+.dx-draft-text .field { align-self: stretch; }

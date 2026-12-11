@@ -1,0 +1,15 @@
+{
+ "method": "POST",
+ "path": "/api/agents/stop",
+ "status": 409,
+ "sent": {
+  "day": "practice",
+  "by": "Ana Ruiz"
+ },
+ "answer": {
+  "error": {
+   "code": "nothing_running",
+   "message": "No run of the agents that this App started works on practice, so there is nothing to stop here. Nothing was changed."
+  }
+ }
+}

@@ -1,0 +1,10 @@
+/* A part of a screen: one card, white on the page, with its heading and the line that says what it holds. Tokens only. */
+.dx-part { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; padding: 18px var(--space-5); border-radius: var(--radius-lg); background: var(--panel); box-shadow: var(--shadow-card); }
+.dx-part h2 { margin: 0; font: var(--weight-semibold) var(--text-xl)/var(--lh-xl) var(--font-sans); color: var(--fg-strong); }
+.dx-part p { margin: 0; }
+.dx-part-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-4); }
+.dx-note, .dx-meta, .dx-none { color: var(--muted); font-size: var(--text-base); line-height: var(--lh-base); }
+
+@media (max-width: 900px) {
+  .dx-part { padding: var(--space-4); }
+}

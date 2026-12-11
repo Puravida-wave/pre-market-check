@@ -1,0 +1,11 @@
+{
+ "method": "GET",
+ "path": "/api/processes/p0",
+ "status": 404,
+ "answer": {
+  "error": {
+   "code": "not_found",
+   "message": "The App knows no process by this id. It keeps the newest 50 it started since it started."
+  }
+ }
+}

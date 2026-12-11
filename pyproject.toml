@@ -13,4 +13,7 @@ dependencies = []
 sdk = ["claude-agent-sdk>=0.2.140; python_version >= '3.10'"]
 
 [tool.setuptools]
-packages = ["premarket", "premarket.checks", "premarket.server"]
+packages = ["premarket", "premarket.core", "premarket.checks", "premarket.skills", "premarket.agent", "premarket.pipeline", "premarket.review", "premarket.days", "premarket.launch", "premarket.judge", "premarket.ledger", "premarket.schedule", "premarket.practice", "premarket.cli"]
+
+[tool.setuptools.package-data]
+"premarket.ledger" = ["schema.sql"]

@@ -1,0 +1,8 @@
+{
+  "session_id": "sample-session",
+  "permission_mode": "default",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Read",
+  "tool_input": {"file_path": "inputs/practice/alerts_check.csv"},
+  "tool_use_id": "toolu_sample_read"
+}

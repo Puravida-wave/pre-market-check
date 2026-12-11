@@ -1,0 +1,16 @@
+{
+ "method": "PUT",
+ "path": "/api/desk",
+ "status": 400,
+ "sent": {
+  "name": "Tom Baker",
+  "role": "nobody",
+  "by": "Tom Baker"
+ },
+ "answer": {
+  "error": {
+   "code": "bad_desk",
+   "message": "The role must be one of: aomc_analyst, engineer, execution_trader. Nothing was changed."
+  }
+ }
+}

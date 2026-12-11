@@ -1,23 +1,23 @@
 """SAMPLE check, not registered: an alpha's strength must sit between 0 and full strength.
 
-Copy it as the pattern for a new check (the steps are in docs/code-patterns.md; the rules are in docs/code-standards.md).
+Copy it as the pattern for a new check (the steps and the rules are in docs/code-standards.md, section 2).
 Every check works the same way:
   * the file is read as text, and the check asks a cell for the type its rule needs (row.number, row.flag);
   * an empty cell is None: missing evidence, never zero;
   * the check reports what it found as Facts (what is missing, what is wrong, what explains it) and never picks a state:
-    the one ordered classifier in premarket/states.py gives every row read one of the seven states, with no model call;
+    the one ordered classifier in premarket/core/states.py gives every row read one of the seven states, with no model call;
   * the limit comes from config/thresholds.json, and the item says where it comes from;
   * `observed` copies the cells as the file writes them, and the item cites its row.
 A cell that is not a number raises BadCell. The engine then marks this check technical_failure and runs the others.
 That is on purpose: a guess would hide a broken file.
 
-tests/test_examples.py runs this file on the real days, so it is known to work before you copy it.
+tests/unit/checks/test_examples.py runs this file on the real days, so it is known to work before you copy it.
 """
 from __future__ import annotations
 
-from premarket.context import Context
-from premarket.items import Item, key_of, make_item, scope
-from premarket.states import Facts
+from premarket.core.context import Context
+from premarket.core.items import Item, key_of, make_item, scope
+from premarket.core.states import Facts
 
 CHECK_ID = "17"                      # a new id, not used by any other check
 NAME = "Alpha strength range (sample)"

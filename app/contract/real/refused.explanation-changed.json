@@ -1,0 +1,18 @@
+{
+ "method": "POST",
+ "path": "/api/explanations/decision",
+ "status": 409,
+ "sent": {
+  "day": "practice",
+  "item_id": "0:XHKG",
+  "decision": "confirmed",
+  "by": "Ana Ruiz",
+  "digest": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ "answer": {
+  "error": {
+   "code": "explanation_changed",
+   "message": "The agent changed this explanation after you opened it. Read it again before you decide. Nothing was recorded."
+  }
+ }
+}

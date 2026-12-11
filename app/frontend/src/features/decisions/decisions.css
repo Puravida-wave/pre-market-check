@@ -1,0 +1,7 @@
+/* Record: an approval made with the person's changes, opened: their version and the agent's original side by side, in the page's grey. Tokens only. */
+.dx-versions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.dx-versions pre {
+  margin: 0; padding: var(--space-3); border-radius: var(--radius); background: var(--page); white-space: pre-wrap; overflow-wrap: anywhere;
+  font: var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-mono);
+}
+.dx-edited { color: var(--accent-text); font-weight: var(--weight-semibold); }

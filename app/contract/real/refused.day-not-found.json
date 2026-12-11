@@ -1,0 +1,11 @@
+{
+ "method": "GET",
+ "path": "/api/morning?day=nowhere",
+ "status": 404,
+ "answer": {
+  "error": {
+   "code": "day_not_found",
+   "message": "There is no day called nowhere."
+  }
+ }
+}

@@ -1,5 +1,7 @@
 # Pre-market checks agent
 
+To get it, install it, start it and run its tests on your own machine, read `docs/run-guide.md`.
+
 People build a lot of agents. Most are shown once and never used again. This repo builds a system
 that keeps being used: one that runs every morning by itself, with the pre-market checks as the
 worked example. It starts on a schedule before each open. Code runs every check. The agent
@@ -11,7 +13,7 @@ In the workshop, two hours, online, everyone on their own, you build, set up and
 that system on one practice morning, built from the client's own 22 sample files, in eight chapters.
 In each chapter you press buttons in the app and send prompts to Claude Code from the page: it runs
 in the terminal under the exercise, and you watch it work there. Claude Code is the tool you build and test with. It is never the daily screen.
-The 13 steps of the workflow below are what the chapters are made of: each is one thing a system that
+The 16 steps of the workflow below, in three phases, are what the chapters are made of: each is one thing a system that
 is used every morning needs. Each team shares one repo to review each other's work.
 
 Dummy data. Runs locally. The agent reads, investigates and drafts. It cannot act and cannot send.
@@ -23,7 +25,7 @@ Dummy data. Runs locally. The agent reads, investigates and drafts. It cannot ac
 ```
 WHAT THE DESK OWNS
   agent.json               the job card
-  workflow.json            the 13 steps, each marked code, agent or person
+  workflow.json            the 16 steps in three phases, each marked code, agent or person
   config/                  limits, routing, the dependency map, judge, scheduler and path settings
   inputs/<day>/            the morning's files; practice is the workshop's morning
   evals/                   the right answers (hidden from the agent) and the judge's rubric
@@ -39,11 +41,13 @@ THE AGENT
 
 THE CODE
   premarket/checks/        the calculations
-  premarket/verify.py      the number check
-  premarket/gate.py        the approval gate
-  premarket/score.py, judge.py, path.py    the three levels of evals
-  premarket/server/, webapp/               the app, started with ./pm app
-  premarket/shortcuts.py, commands.py, schedule.py    ./pm, the real commands behind it, and the scheduler
+  premarket/review/verify.py      the number check
+  premarket/review/gate.py        the approval gate
+  premarket/days/score.py, premarket/judge/judge.py, premarket/review/path.py    the three levels of evals
+  premarket/practice/, practice-web/       the app, started with ./pm app
+  app/backend/, app/frontend/              the desk App (FastAPI and React), started with ./pm dashboard (app/README.md)
+  premarket/cli/shortcuts.py, premarket/launch/commands.py, premarket/schedule/schedule.py    ./pm, the real commands behind it, and the scheduler
+  premarket/core/, pipeline/, agent/, days/, ledger/, ...    the rest of the engine, one package per layer (tests/unit/ mirrors it)
 
 WHAT A RUN WRITES
   runs/<day>/              evidence, findings, drafts, approvals, scores
@@ -61,12 +65,12 @@ LEARNING AND TOOLS
 
 | Chapter | Where it lives |
 |---|---|
-| 1 The all-clear that wasn't | `premarket/naive.py` (the one-script check), `premarket/checks/check_05_alerts.py` (the system's alert check) |
-| 2 Read the morning as it arrived | `inputs/practice/`, `premarket/csvio.py`, `premarket/context.py` |
-| 3 Sums and the desk's limit | `premarket/checks/check_03_borrow.py`, `config/thresholds.json`, `premarket/settings.py` (`./pm set`) |
+| 1 The all-clear that wasn't | `premarket/core/naive.py` (the one-script check), `premarket/checks/check_05_alerts.py` (the system's alert check) |
+| 2 Read the morning as it arrived | `inputs/practice/`, `premarket/core/csvio.py`, `premarket/core/context.py` |
+| 3 Sums and the desk's limit | `premarket/checks/check_03_borrow.py`, `config/thresholds.json`, `premarket/core/settings.py` (`./pm set`) |
 | 4 The agents read | `CLAUDE.md`, `.claude/skills/`, `.claude/agents/` |
 | 5 Limits it cannot break | `.claude/settings.json`, `.claude/hooks/guard.py`, `runs/.activity.jsonl`, and the answer key in `evals/golden/` |
-| 6 Check, route, decide | `premarket/verify.py`, `premarket/gate.py`, `config/routing.json`, `runs/<day>/approvals.json` |
+| 6 Check, route, decide | `premarket/review/verify.py`, `premarket/review/gate.py`, `config/routing.json`, `runs/<day>/approvals.json` |
 | 7 Right every time | `evals/`, `./pm score`, `./pm judge`, `./pm path` |
 | 8 To production | `agent.json`, `config/schedule.json` (`./pm schedule`), `runs/handover.md` |
 
@@ -85,37 +89,36 @@ procedure as the worked example, and the map becomes the agent's workflow:
 ```mermaid
 flowchart TD
   P0["The job card: whose job, who reads it, who owns it"]
-  subgraph B1["Block 1 · Code computes"]
+  subgraph B1["Phase 1 · Code finds what is wrong (no AI)"]
     direction LR
-    S1["1 Trigger"] --> S2["2 Context"] --> S3["3 Load inputs"] --> S4["4 Run checks"] --> S5["5 Classify"] --> S6["6 Findings"]
+    S1["1 Start"] --> S2["2 Market clocks"] --> S3["3 Read the data"] --> S4["4 Run the checks"] --> S5["5 Give each item an outcome"] --> S6["6 Set each status"]
   end
-  subgraph B2["Block 2 · The Chief"]
-    S7["7 The Chief"]
-  end
-  subgraph B3["Block 3 · Investigate"]
+  subgraph B2["Phase 2 · The AI explains, code checks the AI"]
     direction LR
-    S8["8 Investigate"] --> S9["9 Correlate"] --> S10["10 Cite check"]
+    S7["7 Lead agent"] --> S8["8 Helpers investigate"] --> S9["9 Link the findings"] --> S10["10 Draft the message"] --> S11["11 Number check"] --> S12["12 Judges"]
   end
-  subgraph B4["Block 4 · Exceptions"]
+  subgraph B3["Phase 3 · People decide, code remembers"]
     direction LR
-    S11["11 Draft escalations"] --> S12["12 Wait for approval"] --> S13["13 Recheck"]
+    S13["13 Approve the words"] --> S14["14 Hold or trade"] --> S15["15 Recheck"] --> S16["16 Remember"]
   end
-  P14["Right every time: score it on a day it has not seen"]
-  P15["To production: is it used, who does what next"]
+  P17["Right every time: score it on a day it has not seen"]
+  P18["To production: is it used, who does what next"]
   P0 --> S1
-  S6 --> S7 --> S8
-  S10 --> S11
-  S13 -. new evidence .-> S3
-  S13 --> P14 --> P15
+  S6 --> S7
+  S12 --> S13
+  S15 -. new evidence .-> S3
+  S16 --> P17 --> P18
 ```
 
-Steps 1 to 6, 10 and 13 are code. Steps 7, 8, 9 and 11 are the agent. Step 12 is a person.
+Steps 1 to 6, 11, 15 and 16 are code. Steps 7 to 10 and 12 are the agent. Steps 13 and 14 are a person. Step 1 is started by the scheduler before
+each open, or by a named person. A named person approves the words at step 13 and the execution lead decides hold or trade at step 14. The judges at
+step 12 give advice and decide nothing. If the agent is down, phase 1 still runs and the board still fills; its items are marked "not looked into yet".
 
 ## The chapters
 
 The workshop is Step 0 plus eight chapters, taught in the app (`./pm app`). For each chapter,
 `docs/learning-map.md` gives the lesson, the data with its file and line, the tasks, the prompts and the
-expected output, each verified by a real run. The 13 workflow steps are in `workflow.json`.
+expected output, each verified by a real run. The 16 workflow steps are in `workflow.json`.
 
 ## The app
 
@@ -160,10 +163,55 @@ itself. Approving a draft is done in the app, by a person, with their name. The 
 
 `docs/app.md` describes the server, what it reads and writes, and its security model.
 
+## Practice or App
+
+```bash
+./pm start
+```
+
+One command, and one page that asks where you want to work. **Practice** is the app above: the chapters, the
+terminal and the code samples. **App** is the desk dashboard below. They are two apps, started together and
+stopped together, and both are built from one shared set of parts: `docs/dashboard/contract.md`, One source of truth.
+
+## The desk dashboard
+
+The app above teaches the workshop. The desk dashboard is what the desk opens each morning after it.
+
+```bash
+./pm dashboard
+```
+
+It runs `python3 -m premarket dashboard`, which starts the App (`python3 -m desk`, from `app/backend`), and opens at
+`http://127.0.0.1:8800`. It starts in
+**sandbox mode**: a throwaway copy of the repo, where you can run the checks, load a saved run and
+decide drafts, and nothing in the repo changes. `./pm dashboard --real` reads and writes the repo
+itself, and what a person decides there is on record under their name.
+
+| Screen | What it answers |
+|---|---|
+| Markets | Can I trade this market, what is stopping it, and who has it. Each market on its own clock. |
+| Waiting for you | The drafts to approve or reject and the explanations to confirm, through the same approval gate as `./pm approve`. |
+| Pipeline | The 16 steps of the run, each marked Code, Agent or Person, and where the run stands. |
+| Controls | How the desk controls the system: the limits and who set them, what stops a market, who gets what, what the agents can never do, the switch, and when it runs. |
+| The desk's feedback | What people decided, held or traded, and noted, and the files in `feedback/`. |
+| Logs | Every call the agents made, the ones the guard blocked, and what people did here. |
+| Evals | The score, the path check and the AI grader's marks, and the cases. |
+
+It reads one day's folder, `practice` unless you name another. The team switches it to real data by
+putting the morning's files in a day folder and naming that day: `docs/dashboard/contract.md` has the steps,
+the API and the security model. The agent cannot start the dashboard. The guard hook and the
+settings both refuse it.
+
+The App needs Python 3.11 or later and its own packages, once: `python3 -m pip install -e "app/backend"`
+(`"app/backend[dev]"` adds its test tools and ruff, for `python3 scripts/check_dashboard.py`). Its page is
+committed, built, in `app/frontend/dist`: `npm ci` in `app/frontend` is needed only to build the page
+again. `app/README.md` has the rest.
+
 ## Start
 
 In the workshop you work in your own DevPod: a remote dev environment you open in VS Code. You need
-Claude Code and Python 3.9 or later in it. Nothing else to install. The AI judge
+Claude Code and Python 3.9 or later in it. Nothing else to install for the workshop (the desk dashboard
+needs its own packages, as its section says). The AI judge
 (`python3 -m premarket judge`, a person's tool for marking how the drafts read) runs on the same Claude Code you are signed
 in to, so it needs no key and no package. The engine stays standard library only and makes no network calls of its own.
 
@@ -247,7 +295,7 @@ review it. `docs/team-review.md` has the steps and the checklist.
 The 15 minutes after, and on your own afterwards in the app. How the system learns over time works
 through three feedback loops:
 
-- **Within a run** (built, step 10): the cite check reopens every quoted number, and the agent
+- **Within a run** (built, step 11): the cite check reopens every quoted number, and the agent
   fixes or drops what failed, so a person sees only verified findings.
 - **Every decision**: a person approves each draft, or rejects it with a reason. Code records the
   reason, the quotes that failed, the owners the agent had to choose and the files that came late,
@@ -284,11 +332,11 @@ and the bigger days are for demos and homework.
 | What happens | What answers it |
 |---|---|
 | Nobody was waiting for its output | The job card: a task someone does today, a reader, a decision |
-| It runs only when someone remembers | Step 1, the trigger: a run record every trading day |
-| The first wrong number ends the trust | Steps 4 to 6 and 10: code decides, every fact cites a row, a script re-opens it |
+| It runs only when someone remembers | Step 1, the start: a run record every trading day |
+| The first wrong number ends the trust | Steps 4 to 6 and 11: code decides, every fact cites a row, a script re-opens it |
 | It is a prompt in one person's chat window | Step 7, the Chief: rules, a skill, permissions and the last run, all in files |
-| It cannot be allowed near anything real | Steps 7 and 12: a wall it cannot edit, and a person approves the exact text |
-| It floods people, so they stop reading | Steps 9, 11 and 13: one thread, one draft per owner, only what changed |
+| It cannot be allowed near anything real | Steps 7 and 13: a wall it cannot edit, and a person approves the exact text |
+| It floods people, so they stop reading | Steps 9, 10 and 15: one thread, one draft per owner, only what changed |
 | Nobody can say whether a change made it better | Chapter 7: an answer key and a score |
 | The builder moved on | The job card and the handover note: an owner, a deputy |
 | Nobody knows whether it is used | `python3 -m premarket usage` says alive, dormant or never used |
@@ -339,7 +387,7 @@ changes, with the reason.
 ## Guides
 
 - `/extend-agent`, in Claude Code: the house rules for extending this agent and building the next one, applied with you.
-- `docs/code-patterns.md`: how code is written here: a check, a limit, an owner, a test, a helper, a skill and a right answer, each with its sample, plus best practices for working with a coding agent. Coding agents follow `.claude/rules/coding.md`.
+- `docs/code-standards.md`: how code is written here: the folder structure and its import rules, a check with its limit and owner, types, words, one place for each thing, errors, tests, the App's screens and data hooks, security and working with a coding agent, each with an example, and the review checklist. Coding agents follow `.claude/rules/coding.md`.
 - `examples/`: tested samples to copy: a check, a limit, a route, a helper, a skill and an answer key entry.
 - `docs/participant-guide.md`: the session, chapter by chapter, for everyone who builds.
 - `docs/team-review.md`: how a team shares one repo, reviews each other's branches, and hands one agent to Engineering.
@@ -347,7 +395,9 @@ changes, with the reason.
 - `docs/agents.md`: who the agents are (the Chief, four read-only helpers, the judge), the seven skills, what stops them skipping a step or inventing a result, and how they learn.
 - `docs/sdk.md`: the agent started from Python through the Claude Agent SDK, and the read-only data SDK (`./pm export`) that lets desk tools and other agents pull the morning.
 - `docs/facilitator-guide.md`: timings, answers and what to expect.
-- `docs/production-guide.md`: from this repo to a production app on your platform, in four phases with the conditions between them.
+- `docs/production-guide.md`: the plan for continuing the App on your own data: what to reshape and where it lives, what to decide before real use, and the phases from taking the repo over to go-live, with the conditions between them.
 - `docs/engine.md`: how the code steps work and how to add a check.
 - `docs/app.md`: the local application: how to start it, its API and its security model.
+- `docs/dashboard/contract.md`: the desk dashboard: sandbox mode and real mode, its screens, how to switch it to real data, its API and its security model.
+- `docs/dashboard/principles.md`: every lesson of the workshop, where the dashboard keeps it, and the test that proves it.
 - `docs/example-runs/`: a complete run to read: `practice`, a hand-written example of a good run for the workshop's morning, which `lab example practice` loads.

@@ -1,0 +1,14 @@
+{
+ "method": "POST",
+ "path": "/api/sandbox/saved-run",
+ "status": 404,
+ "sent": {
+  "day": "practice"
+ },
+ "answer": {
+  "error": {
+   "code": "no_saved_run",
+   "message": "There is no saved run for practice. Nothing was loaded."
+  }
+ }
+}

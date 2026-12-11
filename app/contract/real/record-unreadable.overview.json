@@ -1,0 +1,2123 @@
+{
+ "method": "GET",
+ "path": "/api/overview?day=practice",
+ "status": 200,
+ "answer": {
+  "day": "practice",
+  "sentence": "On Wednesday 4 November 2026 every check in the procedure was read for every region as of 07:45: code sets each outcome, the AI explains and a named person decides.",
+  "at": "07:45",
+  "as_of": "07:45",
+  "next_opens": "London, Xetra 08:00 · New York 14:30",
+  "regions": [
+   {
+    "region": "EU",
+    "markets": [
+     {
+      "mic": "XLON",
+      "name": "London",
+      "open_utc": "2026-11-04T08:00:00Z",
+      "close_utc": "2026-11-04T16:30:00Z",
+      "status": "not_ready"
+     },
+     {
+      "mic": "XETR",
+      "name": "Xetra",
+      "open_utc": "2026-11-04T08:00:00Z",
+      "close_utc": "2026-11-04T16:30:00Z",
+      "status": "ready_with_exceptions"
+     }
+    ],
+    "counts": [
+     {
+      "state": "completed",
+      "count": 24
+     },
+     {
+      "state": "discrepancy",
+      "count": 2
+     },
+     {
+      "state": "known_explanation",
+      "count": 0
+     },
+     {
+      "state": "not_yet_due",
+      "count": 4
+     },
+     {
+      "state": "not_applicable",
+      "count": 2
+     },
+     {
+      "state": "missing_evidence",
+      "count": 2
+     },
+     {
+      "state": "technical_failure",
+      "count": 0
+     }
+    ],
+    "sentence": "London is not ready: Critical alert (Feed), not acknowledged, raised 2026-11-04T07:42:18Z."
+   },
+   {
+    "region": "US",
+    "markets": [
+     {
+      "mic": "XNAS",
+      "name": "New York",
+      "open_utc": "2026-11-04T14:30:00Z",
+      "close_utc": "2026-11-04T21:00:00Z",
+      "status": "not_due_yet"
+     }
+    ],
+    "counts": [
+     {
+      "state": "completed",
+      "count": 7
+     },
+     {
+      "state": "discrepancy",
+      "count": 3
+     },
+     {
+      "state": "known_explanation",
+      "count": 0
+     },
+     {
+      "state": "not_yet_due",
+      "count": 4
+     },
+     {
+      "state": "not_applicable",
+      "count": 2
+     },
+     {
+      "state": "missing_evidence",
+      "count": 2
+     },
+     {
+      "state": "technical_failure",
+      "count": 0
+     }
+    ],
+    "sentence": "Nothing blocks a market of US."
+   },
+   {
+    "region": "APAC",
+    "markets": [
+     {
+      "mic": "XTKS",
+      "name": "Tokyo",
+      "open_utc": "2026-11-04T00:00:00Z",
+      "close_utc": "2026-11-04T06:30:00Z",
+      "status": "closed"
+     }
+    ],
+    "counts": [
+     {
+      "state": "completed",
+      "count": 8
+     },
+     {
+      "state": "discrepancy",
+      "count": 2
+     },
+     {
+      "state": "known_explanation",
+      "count": 2
+     },
+     {
+      "state": "not_yet_due",
+      "count": 0
+     },
+     {
+      "state": "not_applicable",
+      "count": 1
+     },
+     {
+      "state": "missing_evidence",
+      "count": 4
+     },
+     {
+      "state": "technical_failure",
+      "count": 0
+     }
+    ],
+    "sentence": "Nothing blocks a market of APAC."
+   }
+  ],
+  "clock": {
+   "from": "2026-11-04T00:00:00Z",
+   "to": "2026-11-04T21:00:00Z",
+   "now": "2026-11-04T07:45:00Z",
+   "as_of": "2026-11-04T07:45:00Z",
+   "now_minute": 465.0,
+   "as_of_minute": 465.0,
+   "hours": [
+    {
+     "at": "2026-11-04T00:00:00Z",
+     "label": "00:00",
+     "minute": 0.0
+    },
+    {
+     "at": "2026-11-04T01:00:00Z",
+     "label": "01:00",
+     "minute": 60.0
+    },
+    {
+     "at": "2026-11-04T02:00:00Z",
+     "label": "02:00",
+     "minute": 120.0
+    },
+    {
+     "at": "2026-11-04T03:00:00Z",
+     "label": "03:00",
+     "minute": 180.0
+    },
+    {
+     "at": "2026-11-04T04:00:00Z",
+     "label": "04:00",
+     "minute": 240.0
+    },
+    {
+     "at": "2026-11-04T05:00:00Z",
+     "label": "05:00",
+     "minute": 300.0
+    },
+    {
+     "at": "2026-11-04T06:00:00Z",
+     "label": "06:00",
+     "minute": 360.0
+    },
+    {
+     "at": "2026-11-04T07:00:00Z",
+     "label": "07:00",
+     "minute": 420.0
+    },
+    {
+     "at": "2026-11-04T08:00:00Z",
+     "label": "08:00",
+     "minute": 480.0
+    },
+    {
+     "at": "2026-11-04T09:00:00Z",
+     "label": "09:00",
+     "minute": 540.0
+    },
+    {
+     "at": "2026-11-04T10:00:00Z",
+     "label": "10:00",
+     "minute": 600.0
+    },
+    {
+     "at": "2026-11-04T11:00:00Z",
+     "label": "11:00",
+     "minute": 660.0
+    },
+    {
+     "at": "2026-11-04T12:00:00Z",
+     "label": "12:00",
+     "minute": 720.0
+    },
+    {
+     "at": "2026-11-04T13:00:00Z",
+     "label": "13:00",
+     "minute": 780.0
+    },
+    {
+     "at": "2026-11-04T14:00:00Z",
+     "label": "14:00",
+     "minute": 840.0
+    },
+    {
+     "at": "2026-11-04T15:00:00Z",
+     "label": "15:00",
+     "minute": 900.0
+    },
+    {
+     "at": "2026-11-04T16:00:00Z",
+     "label": "16:00",
+     "minute": 960.0
+    },
+    {
+     "at": "2026-11-04T17:00:00Z",
+     "label": "17:00",
+     "minute": 1020.0
+    },
+    {
+     "at": "2026-11-04T18:00:00Z",
+     "label": "18:00",
+     "minute": 1080.0
+    },
+    {
+     "at": "2026-11-04T19:00:00Z",
+     "label": "19:00",
+     "minute": 1140.0
+    },
+    {
+     "at": "2026-11-04T20:00:00Z",
+     "label": "20:00",
+     "minute": 1200.0
+    },
+    {
+     "at": "2026-11-04T21:00:00Z",
+     "label": "21:00",
+     "minute": 1260.0
+    }
+   ],
+   "lanes": [
+    {
+     "region": "EU",
+     "sessions": [
+      {
+       "mic": "XLON",
+       "open_utc": "2026-11-04T08:00:00Z",
+       "close_utc": "2026-11-04T16:30:00Z",
+       "open_minute": 480.0,
+       "close_minute": 990.0
+      },
+      {
+       "mic": "XETR",
+       "open_utc": "2026-11-04T08:00:00Z",
+       "close_utc": "2026-11-04T16:30:00Z",
+       "open_minute": 480.0,
+       "close_minute": 990.0
+      }
+     ],
+     "captures": [
+      {
+       "mic": "XLON",
+       "at": "2026-11-04T07:45:00Z",
+       "due_from": "2026-11-04T07:00:00Z",
+       "at_minute": 465.0,
+       "due_minute": 420.0
+      },
+      {
+       "mic": "XETR",
+       "at": "2026-11-04T07:45:00Z",
+       "due_from": "2026-11-04T07:00:00Z",
+       "at_minute": 465.0,
+       "due_minute": 420.0
+      }
+     ]
+    },
+    {
+     "region": "US",
+     "sessions": [
+      {
+       "mic": "XNAS",
+       "open_utc": "2026-11-04T14:30:00Z",
+       "close_utc": "2026-11-04T21:00:00Z",
+       "open_minute": 870.0,
+       "close_minute": 1260.0
+      }
+     ],
+     "captures": [
+      {
+       "mic": "XNAS",
+       "at": "2026-11-04T07:45:00Z",
+       "due_from": "2026-11-04T13:30:00Z",
+       "at_minute": 465.0,
+       "due_minute": 810.0
+      }
+     ]
+    },
+    {
+     "region": "APAC",
+     "sessions": [
+      {
+       "mic": "XTKS",
+       "open_utc": "2026-11-04T00:00:00Z",
+       "close_utc": "2026-11-04T06:30:00Z",
+       "open_minute": 0.0,
+       "close_minute": 390.0
+      }
+     ],
+     "captures": [
+      {
+       "mic": "XTKS",
+       "at": "2026-11-04T07:45:00Z",
+       "due_from": "2026-11-03T23:00:00Z",
+       "at_minute": 465.0,
+       "due_minute": -60.0
+      }
+     ]
+    }
+   ],
+   "markets": [
+    {
+     "mic": "XLON",
+     "state": "matches",
+     "sentence": "XLON opens 08:00 and closes 16:30 on its own clock (Europe/London), as trading_hours.csv line 2 says."
+    },
+    {
+     "mic": "XETR",
+     "state": "matches",
+     "sentence": "XETR opens 09:00 and closes 17:30 on its own clock (Europe/Berlin), as trading_hours.csv line 3 says."
+    },
+    {
+     "mic": "XNAS",
+     "state": "matches",
+     "sentence": "XNAS opens 09:30 and closes 16:00 on its own clock (America/New_York), as trading_hours.csv line 4 says."
+    },
+    {
+     "mic": "XTKS",
+     "state": "matches",
+     "sentence": "XTKS opens 09:00 and closes 15:30 on its own clock (Asia/Tokyo), as trading_hours.csv line 6 says."
+    }
+   ],
+   "unzoned": [],
+   "unzoned_total": 0
+  },
+  "matrix": {
+   "totals": "18 checks · 3 regions · 39 completed, 7 discrepancy, 2 known explanation, 8 not yet due, 5 not applicable, 8 missing evidence",
+   "regions": [
+    "EU",
+    "US",
+    "APAC"
+   ],
+   "rows": [
+    {
+     "check": "0",
+     "name": "Trading hours and applicability",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 2
+        },
+        {
+         "state": "missing_evidence",
+         "count": 1
+        }
+       ],
+       "line": "no session row for XPAR on 2026-11-04, timing cannot be judged",
+       "item_ids": [
+        "0:XLON",
+        "0:XETR",
+        "0:XPAR"
+       ],
+       "items": [
+        {
+         "item_id": "0:XLON",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "0:XETR",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "0:XPAR",
+         "draft": "Execution desk.md",
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "US",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 1
+        },
+        {
+         "state": "missing_evidence",
+         "count": 1
+        }
+       ],
+       "line": "no session row for XNYS on 2026-11-04, timing cannot be judged",
+       "item_ids": [
+        "0:XNAS",
+        "0:XNYS"
+       ],
+       "items": [
+        {
+         "item_id": "0:XNAS",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "0:XNYS",
+         "draft": "Execution desk.md",
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "APAC",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 1
+        },
+        {
+         "state": "missing_evidence",
+         "count": 1
+        }
+       ],
+       "line": "no session row for XHKG on 2026-11-04, timing cannot be judged",
+       "item_ids": [
+        "0:XTKS",
+        "0:XHKG"
+       ],
+       "items": [
+        {
+         "item_id": "0:XTKS",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "0:XHKG",
+         "draft": "Execution desk.md",
+         "blocker": null
+        }
+       ],
+       "stops": []
+      }
+     ]
+    },
+    {
+     "check": "1",
+     "name": "Close prices",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 3
+        }
+       ],
+       "line": "qtg 72.14, bbg 72.14 (0.0 bps), reu 72.14 (0.0 bps), date 2026-11-03 (expected 2026-11-03)",
+       "item_ids": [
+        "1:VOD.L",
+        "1:BARC.L",
+        "1:SAP.DE"
+       ],
+       "items": [
+        {
+         "item_id": "1:VOD.L",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "1:BARC.L",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "1:SAP.DE",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "US",
+       "counts": [
+        {
+         "state": "missing_evidence",
+         "count": 1
+        }
+       ],
+       "line": "qtg 231.87, bbg 231.87 (0.0 bps), reu missing (empty), date 2026-11-03 (expected 2026-11-03)",
+       "item_ids": [
+        "1:AAPL.OQ"
+       ],
+       "items": [
+        {
+         "item_id": "1:AAPL.OQ",
+         "draft": "Execution desk.md",
+         "blocker": {
+          "item": "1:AAPL.OQ",
+          "text": "qtg 231.87, bbg 231.87 (0.0 bps), reu missing (empty), date 2026-11-03 (expected 2026-11-03)",
+          "file": "close_price_check.csv",
+          "line": 5,
+          "owner": "Execution desk",
+          "next_step": "Execution desk looks into it and checks again in 15 minutes.",
+          "agent_note": "qtg 231.87, bbg 231.87 (0.0 bps), reu missing (empty), date 2026-11-03 (expected 2026-11-03) Look into it.",
+          "note_checked": true,
+          "note_held": null,
+          "looked_into": true,
+          "blocks": false
+         }
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "APAC",
+       "counts": [
+        {
+         "state": "known_explanation",
+         "count": 1
+        }
+       ],
+       "line": "qtg 2895.5, bbg 2895.5 (0.0 bps), reu 2895.0 (1.7 bps), date 2026-11-02 (expected 2026-11-02)",
+       "item_ids": [
+        "1:7203.T"
+       ],
+       "items": [
+        {
+         "item_id": "1:7203.T",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      }
+     ]
+    },
+    {
+     "check": "2",
+     "name": "Positions",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 3
+        }
+       ],
+       "line": "bookings - epsilon = +0 shares, extractor - epsilon = +0 shares",
+       "item_ids": [
+        "2:VOD.L",
+        "2:BARC.L",
+        "2:SAP.DE"
+       ],
+       "items": [
+        {
+         "item_id": "2:VOD.L",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "2:BARC.L",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "2:SAP.DE",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "US",
+       "counts": [
+        {
+         "state": "discrepancy",
+         "count": 1
+        }
+       ],
+       "line": "bookings - epsilon = +1000 shares, extractor - epsilon = +1000 shares, break notional USD 231,870",
+       "item_ids": [
+        "2:AAPL.OQ"
+       ],
+       "items": [
+        {
+         "item_id": "2:AAPL.OQ",
+         "draft": "Execution desk.md",
+         "blocker": {
+          "item": "2:AAPL.OQ",
+          "text": "bookings - epsilon = +1000 shares, extractor - epsilon = +1000 shares, break notional USD 231,870",
+          "file": "position_extractor.csv",
+          "line": 5,
+          "owner": "Execution desk",
+          "next_step": "Execution desk looks into it and checks again in 15 minutes.",
+          "agent_note": "bookings - epsilon = +1000 shares, extractor - epsilon = +1000 shares, break notional USD 231,870 Look into it.",
+          "note_checked": true,
+          "note_held": null,
+          "looked_into": true,
+          "blocks": false
+         }
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "APAC",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 1
+        }
+       ],
+       "line": "bookings - epsilon = +0 shares, extractor - epsilon = +0 shares",
+       "item_ids": [
+        "2:7203.T"
+       ],
+       "items": [
+        {
+         "item_id": "2:7203.T",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      }
+     ]
+    },
+    {
+     "check": "2b",
+     "name": "Suggested manual trades",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 2
+        }
+       ],
+       "line": "VOD.L Buy 250000 (signed +250000), no CA reference",
+       "item_ids": [
+        "2b:MT-0004512",
+        "2b:MT-0004513"
+       ],
+       "items": [
+        {
+         "item_id": "2b:MT-0004512",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "2b:MT-0004513",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "US",
+       "counts": [
+        {
+         "state": "discrepancy",
+         "count": 1
+        }
+       ],
+       "line": "AAPL.OQ Buy 5000 (signed +5000), no CA reference",
+       "item_ids": [
+        "2b:MT-0004514"
+       ],
+       "items": [
+        {
+         "item_id": "2b:MT-0004514",
+         "draft": "Execution desk.md",
+         "blocker": {
+          "item": "2b:MT-0004514",
+          "text": "AAPL.OQ Buy 5000 (signed +5000), no CA reference",
+          "file": "manual_trades_check.csv",
+          "line": 4,
+          "owner": "Execution desk",
+          "next_step": "Execution desk looks into it and checks again in 15 minutes.",
+          "agent_note": "AAPL.OQ Buy 5000 (signed +5000), no CA reference Look into it.",
+          "note_checked": true,
+          "note_held": null,
+          "looked_into": true,
+          "blocks": false
+         }
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "APAC",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 1
+        }
+       ],
+       "line": "7203.T Sell 3000 (signed -3000), CA reference 0128",
+       "item_ids": [
+        "2b:MT-0004515"
+       ],
+       "items": [
+        {
+         "item_id": "2b:MT-0004515",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      }
+     ]
+    },
+    {
+     "check": "3",
+     "name": "Borrow",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [],
+       "line": null,
+       "item_ids": [],
+       "items": [],
+       "stops": []
+      },
+      {
+       "region": "US",
+       "counts": [],
+       "line": null,
+       "item_ids": [],
+       "items": [],
+       "stops": []
+      },
+      {
+       "region": "APAC",
+       "counts": [],
+       "line": null,
+       "item_ids": [],
+       "items": [],
+       "stops": []
+      }
+     ]
+    },
+    {
+     "check": "4",
+     "name": "Order books",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [
+        {
+         "state": "not_applicable",
+         "count": 2
+        }
+       ],
+       "line": "0 flagged of 1842 assessed",
+       "item_ids": [
+        "4:EU_EQUITY:crossed_book",
+        "4:EU_EQUITY:stale_quote"
+       ],
+       "items": [
+        {
+         "item_id": "4:EU_EQUITY:crossed_book",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "4:EU_EQUITY:stale_quote",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "US",
+       "counts": [
+        {
+         "state": "not_applicable",
+         "count": 2
+        }
+       ],
+       "line": "1 flagged of 3215 assessed",
+       "item_ids": [
+        "4:US_EQUITY:crossed_book",
+        "4:US_EQUITY:wide_spread"
+       ],
+       "items": [
+        {
+         "item_id": "4:US_EQUITY:crossed_book",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "4:US_EQUITY:wide_spread",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "APAC",
+       "counts": [
+        {
+         "state": "not_applicable",
+         "count": 1
+        }
+       ],
+       "line": "27 flagged of 968 assessed",
+       "item_ids": [
+        "4:APAC_EQUITY:stale_quote"
+       ],
+       "items": [
+        {
+         "item_id": "4:APAC_EQUITY:stale_quote",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      }
+     ]
+    },
+    {
+     "check": "5",
+     "name": "Admiral alerts",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [
+        {
+         "state": "discrepancy",
+         "count": 1
+        }
+       ],
+       "line": "Critical alert (Feed), not acknowledged, raised 2026-11-04T07:42:18Z",
+       "item_ids": [
+        "5:XLON_MD_Primary"
+       ],
+       "items": [
+        {
+         "item_id": "5:XLON_MD_Primary",
+         "draft": "Platform Support.md",
+         "blocker": {
+          "item": "5:XLON_MD_Primary",
+          "text": "Critical alert (Feed), not acknowledged, raised 2026-11-04T07:42:18Z",
+          "file": "alerts_check.csv",
+          "line": 2,
+          "owner": "Platform Support",
+          "next_step": "Platform Support looks into it and checks again in 15 minutes.",
+          "agent_note": "Critical alert (Feed), not acknowledged, raised 2026-11-04T07:42:18Z Look into it.",
+          "note_checked": true,
+          "note_held": null,
+          "looked_into": true,
+          "blocks": true
+         }
+        }
+       ],
+       "stops": [
+        "XLON"
+       ]
+      },
+      {
+       "region": "US",
+       "counts": [
+        {
+         "state": "not_yet_due",
+         "count": 1
+        }
+       ],
+       "line": "Critical alert (Engine), not acknowledged, raised 2026-11-04T07:28:11Z",
+       "item_ids": [
+        "5:ENG-003"
+       ],
+       "items": [
+        {
+         "item_id": "5:ENG-003",
+         "draft": null,
+         "blocker": {
+          "item": "5:ENG-003",
+          "text": "Critical alert (Engine), not acknowledged, raised 2026-11-04T07:28:11Z",
+          "file": "alerts_check.csv",
+          "line": 6,
+          "owner": "ATI",
+          "next_step": "XNAS opens at 14:30Z and its connections are due from 13:30Z. Check again before it opens.",
+          "agent_note": null,
+          "note_checked": true,
+          "note_held": null,
+          "looked_into": false,
+          "blocks": true
+         }
+        }
+       ],
+       "stops": [
+        "XNAS"
+       ]
+      },
+      {
+       "region": "APAC",
+       "counts": [],
+       "line": null,
+       "item_ids": [],
+       "items": [],
+       "stops": []
+      }
+     ]
+    },
+    {
+     "check": "6",
+     "name": "Risk settings",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 3
+        }
+       ],
+       "line": "MaxGrossNotional = 15000000 for VOD.L (00012345), requested by jsmith, approved by akhan, rejected False",
+       "item_ids": [
+        "6:CHG-20261104-0001",
+        "6:CHG-20261028-0117",
+        "6:CHG-20261030-0122"
+       ],
+       "items": [
+        {
+         "item_id": "6:CHG-20261104-0001",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "6:CHG-20261028-0117",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "6:CHG-20261030-0122",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "US",
+       "counts": [],
+       "line": null,
+       "item_ids": [],
+       "items": [],
+       "stops": []
+      },
+      {
+       "region": "APAC",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 1
+        }
+       ],
+       "line": "MaxParticipationRate = 0.10 for 7203.T (00045678), requested by tnakamura, approved by kyamada, rejected False",
+       "item_ids": [
+        "6:CHG-20261101-0130"
+       ],
+       "items": [
+        {
+         "item_id": "6:CHG-20261101-0130",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      }
+     ]
+    },
+    {
+     "check": "6b",
+     "name": "Risk instructions",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 1
+        }
+       ],
+       "line": "instruction RI-000781 (Closed, ticket RISK-1042): \"Increase max gross notional to 15,000,000 USD for VOD.L\" | entered: MaxGrossNotional = 15000000 for VOD.L (00012345), change CHG-20261104-0001 approved by akhan",
+       "item_ids": [
+        "6b:RI-000781"
+       ],
+       "items": [
+        {
+         "item_id": "6b:RI-000781",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "US",
+       "counts": [
+        {
+         "state": "discrepancy",
+         "count": 1
+        }
+       ],
+       "line": "instruction RI-000782 (Open, ticket RISK-1043): \"Add AAPL.OQ to restricted list pending compliance review\"; CHG-20261104-0002 is not approved (no approving user); CHG-20261104-0002 is not in risk_settings_check (not entered)",
+       "item_ids": [
+        "6b:RI-000782"
+       ],
+       "items": [
+        {
+         "item_id": "6b:RI-000782",
+         "draft": "Execution desk.md",
+         "blocker": {
+          "item": "6b:RI-000782",
+          "text": "instruction RI-000782 (Open, ticket RISK-1043): \"Add AAPL.OQ to restricted list pending compliance review\"; CHG-20261104-0002 is not approved (no approving user); CHG-20261104-0002 is not in risk_settings_check (not entered)",
+          "file": "risk_instructions.csv",
+          "line": 3,
+          "owner": "Execution desk",
+          "next_step": "Execution desk looks into it and checks again in 15 minutes.",
+          "agent_note": "instruction RI-000782 (Open, ticket RISK-1043): \"Add AAPL.OQ to restricted list pending compliance review\"; CHG-20261104-0002 is not approved (no approving user); CHG-20261104-0002 is not in risk_settings_check (not entered) Look into it.",
+          "note_checked": true,
+          "note_held": null,
+          "looked_into": true,
+          "blocks": true
+         }
+        }
+       ],
+       "stops": [
+        "XNAS"
+       ]
+      },
+      {
+       "region": "APAC",
+       "counts": [
+        {
+         "state": "known_explanation",
+         "count": 1
+        }
+       ],
+       "line": "instruction RI-000783 (Rejected, ticket RISK-1044): \"Reduce max participation rate to 8%; rejected, conflicts with APAC policy\"; linked change(s) rejected: CHG-20261104-0003",
+       "item_ids": [
+        "6b:RI-000783"
+       ],
+       "items": [
+        {
+         "item_id": "6b:RI-000783",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      }
+     ]
+    },
+    {
+     "check": "7",
+     "name": "Tyburn health",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 2
+        }
+       ],
+       "line": "tick age 0 s at capture 07:30Z (limit 600 s)",
+       "item_ids": [
+        "7:XLON",
+        "7:XETR"
+       ],
+       "items": [
+        {
+         "item_id": "7:XLON",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "7:XETR",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "US",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 1
+        }
+       ],
+       "line": "tick age 0 s at capture 14:30Z (limit 600 s)",
+       "item_ids": [
+        "7:XNAS"
+       ],
+       "items": [
+        {
+         "item_id": "7:XNAS",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "APAC",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 1
+        }
+       ],
+       "line": "tick age 0 s at capture 00:05Z (limit 600 s)",
+       "item_ids": [
+        "7:XTKS"
+       ],
+       "items": [
+        {
+         "item_id": "7:XTKS",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      }
+     ]
+    },
+    {
+     "check": "8",
+     "name": "Tyburn signals and features",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 2
+        }
+       ],
+       "line": "OpeningAuctionParticipation Enabled landed 07:41Z, 1118 s before session start 08:00Z",
+       "item_ids": [
+        "8:XLON:OpeningAuctionParticipation",
+        "8:XETR:SmartOrderRouting"
+       ],
+       "items": [
+        {
+         "item_id": "8:XLON:OpeningAuctionParticipation",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "8:XETR:SmartOrderRouting",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "US",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 1
+        }
+       ],
+       "line": "DarkPoolAccess Disabled landed 13:58Z, 1880 s before session start 14:30Z",
+       "item_ids": [
+        "8:XNAS:DarkPoolAccess"
+       ],
+       "items": [
+        {
+         "item_id": "8:XNAS:DarkPoolAccess",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "APAC",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 1
+        }
+       ],
+       "line": "ClosingAuctionParticipation Enabled landed 23:47Z, 770 s before session start 00:00Z",
+       "item_ids": [
+        "8:XTKS:ClosingAuctionParticipation"
+       ],
+       "items": [
+        {
+         "item_id": "8:XTKS:ClosingAuctionParticipation",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      }
+     ]
+    },
+    {
+     "check": "9",
+     "name": "Alpha strength",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 1
+        },
+        {
+         "state": "discrepancy",
+         "count": 1
+        },
+        {
+         "state": "missing_evidence",
+         "count": 1
+        }
+       ],
+       "line": "current 0.31, previous 0.58, change 0.27",
+       "item_ids": [
+        "9:ALPHA_MOM_01:EU",
+        "9:ALPHA_REV_02:EU",
+        "9:ALPHA_VOL_03:EU"
+       ],
+       "items": [
+        {
+         "item_id": "9:ALPHA_MOM_01:EU",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "9:ALPHA_REV_02:EU",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "9:ALPHA_VOL_03:EU",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "US",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 2
+        }
+       ],
+       "line": "current 0.76, previous 0.77, change 0.01",
+       "item_ids": [
+        "9:ALPHA_MOM_01:US",
+        "9:ALPHA_VOL_03:US"
+       ],
+       "items": [
+        {
+         "item_id": "9:ALPHA_MOM_01:US",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "9:ALPHA_VOL_03:US",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "APAC",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 1
+        },
+        {
+         "state": "missing_evidence",
+         "count": 1
+        }
+       ],
+       "line": "current strength is empty (previous 0.36)",
+       "item_ids": [
+        "9:ALPHA_REV_02:APAC",
+        "9:ALPHA_CARRY_04:APAC"
+       ],
+       "items": [
+        {
+         "item_id": "9:ALPHA_REV_02:APAC",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "9:ALPHA_CARRY_04:APAC",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      }
+     ]
+    },
+    {
+     "check": "10",
+     "name": "Iota and market access",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 2
+        }
+       ],
+       "line": "live, all 3 services running",
+       "item_ids": [
+        "10:ENG-001",
+        "10:ENG-002"
+       ],
+       "items": [
+        {
+         "item_id": "10:ENG-001",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "10:ENG-002",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "US",
+       "counts": [
+        {
+         "state": "not_yet_due",
+         "count": 1
+        }
+       ],
+       "line": "live, not running: order-router; exchanges: XNAS pre_open, 405 min to open; XNYS unknown",
+       "item_ids": [
+        "10:ENG-003"
+       ],
+       "items": [
+        {
+         "item_id": "10:ENG-003",
+         "draft": null,
+         "blocker": {
+          "item": "10:ENG-003",
+          "text": "live, not running: order-router; exchanges: XNAS pre_open, 405 min to open; XNYS unknown",
+          "file": "iota_engines.csv",
+          "line": 4,
+          "owner": "ATI",
+          "next_step": "XNAS opens at 14:30Z and its connections are due from 13:30Z. Check again before it opens.",
+          "agent_note": null,
+          "note_checked": true,
+          "note_held": null,
+          "looked_into": false,
+          "blocks": true
+         }
+        }
+       ],
+       "stops": [
+        "XNAS"
+       ]
+      },
+      {
+       "region": "APAC",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 1
+        }
+       ],
+       "line": "live, all 2 services running",
+       "item_ids": [
+        "10:ENG-004"
+       ],
+       "items": [
+        {
+         "item_id": "10:ENG-004",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      }
+     ]
+    },
+    {
+     "check": "11",
+     "name": "Feed health",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 2
+        }
+       ],
+       "line": "heartbeat 1.00, pre_open, 15 min to open",
+       "item_ids": [
+        "11:XLON",
+        "11:XETR"
+       ],
+       "items": [
+        {
+         "item_id": "11:XLON",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "11:XETR",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "US",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 1
+        }
+       ],
+       "line": "heartbeat 1.00, pre_open, 405 min to open",
+       "item_ids": [
+        "11:XNAS"
+       ],
+       "items": [
+        {
+         "item_id": "11:XNAS",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "APAC",
+       "counts": [
+        {
+         "state": "discrepancy",
+         "count": 1
+        }
+       ],
+       "line": "heartbeat 0.62, post_close, opened 465 min before capture",
+       "item_ids": [
+        "11:XTKS"
+       ],
+       "items": [
+        {
+         "item_id": "11:XTKS",
+         "draft": "Platform Support.md",
+         "blocker": null
+        }
+       ],
+       "stops": []
+      }
+     ]
+    },
+    {
+     "check": "12",
+     "name": "Desires and forecasts",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 1
+        }
+       ],
+       "line": "GoodPercentage 98.7, MissingForecast 2, bad-forecast proportion 0.012, all within limits",
+       "item_ids": [
+        "12:EU"
+       ],
+       "items": [
+        {
+         "item_id": "12:EU",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "US",
+       "counts": [
+        {
+         "state": "completed",
+         "count": 1
+        }
+       ],
+       "line": "GoodPercentage 96.2, MissingForecast 7, bad-forecast proportion 0.031, all within limits",
+       "item_ids": [
+        "12:US"
+       ],
+       "items": [
+        {
+         "item_id": "12:US",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "APAC",
+       "counts": [
+        {
+         "state": "discrepancy",
+         "count": 1
+        }
+       ],
+       "line": "GoodPercentage 91.4 is below 95.0; MissingForecast 14 is above 10; ProportionOfAlphasWithBadForecasts 0.068 is above 0.05",
+       "item_ids": [
+        "12:APAC"
+       ],
+       "items": [
+        {
+         "item_id": "12:APAC",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      }
+     ]
+    },
+    {
+     "check": "13",
+     "name": "Alpha status",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [],
+       "line": null,
+       "item_ids": [],
+       "items": [],
+       "stops": []
+      },
+      {
+       "region": "US",
+       "counts": [],
+       "line": null,
+       "item_ids": [],
+       "items": [],
+       "stops": []
+      },
+      {
+       "region": "APAC",
+       "counts": [],
+       "line": null,
+       "item_ids": [],
+       "items": [],
+       "stops": []
+      }
+     ]
+    },
+    {
+     "check": "14",
+     "name": "Post-open optimiser",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [
+        {
+         "state": "not_yet_due",
+         "count": 2
+        }
+       ],
+       "line": "XLON: pre_open, 15 min to open",
+       "item_ids": [
+        "14:XLON",
+        "14:XETR"
+       ],
+       "items": [
+        {
+         "item_id": "14:XLON",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "14:XETR",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "US",
+       "counts": [
+        {
+         "state": "not_yet_due",
+         "count": 1
+        }
+       ],
+       "line": "XNAS: pre_open, 405 min to open",
+       "item_ids": [
+        "14:XNAS"
+       ],
+       "items": [
+        {
+         "item_id": "14:XNAS",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "APAC",
+       "counts": [
+        {
+         "state": "missing_evidence",
+         "count": 1
+        }
+       ],
+       "line": "XTKS: post_close, opened 465 min before capture",
+       "item_ids": [
+        "14:XTKS"
+       ],
+       "items": [
+        {
+         "item_id": "14:XTKS",
+         "draft": "Execution desk.md",
+         "blocker": null
+        }
+       ],
+       "stops": []
+      }
+     ]
+    },
+    {
+     "check": "16",
+     "name": "T0 desired trades",
+     "cells": [
+      {
+       "region": "EU",
+       "counts": [
+        {
+         "state": "not_yet_due",
+         "count": 2
+        }
+       ],
+       "line": "XLON: pre_open, 15 min to open",
+       "item_ids": [
+        "16:XLON",
+        "16:XETR"
+       ],
+       "items": [
+        {
+         "item_id": "16:XLON",
+         "draft": null,
+         "blocker": null
+        },
+        {
+         "item_id": "16:XETR",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "US",
+       "counts": [
+        {
+         "state": "not_yet_due",
+         "count": 1
+        }
+       ],
+       "line": "XNAS: pre_open, 405 min to open",
+       "item_ids": [
+        "16:XNAS"
+       ],
+       "items": [
+        {
+         "item_id": "16:XNAS",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      },
+      {
+       "region": "APAC",
+       "counts": [
+        {
+         "state": "missing_evidence",
+         "count": 1
+        }
+       ],
+       "line": "XTKS: post_close, opened 465 min before capture",
+       "item_ids": [
+        "16:XTKS"
+       ],
+       "items": [
+        {
+         "item_id": "16:XTKS",
+         "draft": null,
+         "blocker": null
+        }
+       ],
+       "stops": []
+      }
+     ]
+    }
+   ]
+  },
+  "borrow": [
+   {
+    "bank": "Goldman Sachs",
+    "state": "missing_evidence",
+    "requested": "125000000",
+    "approved": "118500000",
+    "share": 0.948,
+    "limit": null,
+    "text": "approved 118500000 of requested 125000000 (ratio 0.948). No limit set, no verdict."
+   },
+   {
+    "bank": "Morgan Stanley",
+    "state": "completed",
+    "requested": "98000000",
+    "approved": "98000000",
+    "share": 1.0,
+    "limit": null,
+    "text": "approved 98000000 of requested 98000000 (ratio 1.000)"
+   },
+   {
+    "bank": "J.P. Morgan",
+    "state": "missing_evidence",
+    "requested": "76500000",
+    "approved": "61200000",
+    "share": 0.8,
+    "limit": null,
+    "text": "approved 61200000 of requested 76500000 (ratio 0.800). No limit set, no verdict."
+   },
+   {
+    "bank": "UBS",
+    "state": "missing_evidence",
+    "requested": "42000000",
+    "approved": null,
+    "share": null,
+    "limit": null,
+    "text": "requested 42000000, approved is empty (no response)"
+   },
+   {
+    "bank": "Barclays",
+    "state": "completed",
+    "requested": "15000000",
+    "approved": "15000000",
+    "share": 1.0,
+    "limit": null,
+    "text": "approved 15000000 of requested 15000000 (ratio 1.000)"
+   }
+  ],
+  "run": {
+   "where": "Step 12 of 16 failed.",
+   "steps": [
+    {
+     "n": 1,
+     "name": "Start",
+     "who": "code",
+     "status": "done"
+    },
+    {
+     "n": 2,
+     "name": "Market clocks",
+     "who": "code",
+     "status": "done"
+    },
+    {
+     "n": 3,
+     "name": "Read the data",
+     "who": "code",
+     "status": "done"
+    },
+    {
+     "n": 4,
+     "name": "Run the checks",
+     "who": "code",
+     "status": "done"
+    },
+    {
+     "n": 5,
+     "name": "Give each item an outcome",
+     "who": "code",
+     "status": "done"
+    },
+    {
+     "n": 6,
+     "name": "Set each status",
+     "who": "code",
+     "status": "done"
+    },
+    {
+     "n": 7,
+     "name": "Lead agent",
+     "who": "agent",
+     "status": "done"
+    },
+    {
+     "n": 8,
+     "name": "Helpers investigate",
+     "who": "agent",
+     "status": "done"
+    },
+    {
+     "n": 9,
+     "name": "Link the findings",
+     "who": "agent",
+     "status": "done"
+    },
+    {
+     "n": 10,
+     "name": "Draft the message",
+     "who": "agent",
+     "status": "done"
+    },
+    {
+     "n": 11,
+     "name": "Number check",
+     "who": "code",
+     "status": "done"
+    },
+    {
+     "n": 12,
+     "name": "Judges",
+     "who": "agent",
+     "status": "failed"
+    },
+    {
+     "n": 13,
+     "name": "Approve the words",
+     "who": "person",
+     "status": "waiting"
+    },
+    {
+     "n": 14,
+     "name": "Hold or trade",
+     "who": "person",
+     "status": "failed"
+    },
+    {
+     "n": 15,
+     "name": "Recheck",
+     "who": "code",
+     "status": "idle"
+    },
+    {
+     "n": 16,
+     "name": "Remember",
+     "who": "code",
+     "status": "done"
+    }
+   ],
+   "done": 12,
+   "working": 0,
+   "waiting": 1,
+   "failed": 2,
+   "out_of_date": 0,
+   "to_come": 1
+  },
+  "waiting": null,
+  "sources": [
+   {
+    "file": "alerts_check.csv",
+    "rows": 5,
+    "fingerprint": "ae8b1c183cf6",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "alpha_status_check.csv",
+    "rows": 4,
+    "fingerprint": "c2361a3c269c",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "alpha_strength_current.csv",
+    "rows": 6,
+    "fingerprint": "40681b18318c",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "alpha_strength_previous.csv",
+    "rows": 7,
+    "fingerprint": "e6ff909e1d19",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "borrow_check.csv",
+    "rows": 5,
+    "fingerprint": "abb476627491",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "close_price_check.csv",
+    "rows": 5,
+    "fingerprint": "edb4a5a5e0fe",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "feed_health_check.csv",
+    "rows": 5,
+    "fingerprint": "9c5c7ebf3a5d",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "forecast_desire_check.csv",
+    "rows": 4,
+    "fingerprint": "ae47ab2cc0e2",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "iota_engines.csv",
+    "rows": 4,
+    "fingerprint": "404ba63c3cbc",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "iota_services.csv",
+    "rows": 9,
+    "fingerprint": "02dab999f154",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "manual_trades_check.csv",
+    "rows": 4,
+    "fingerprint": "aa53615e0210",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "orderbook_check.csv",
+    "rows": 5,
+    "fingerprint": "fadea12ed6d3",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "position_bookings.csv",
+    "rows": 5,
+    "fingerprint": "35c510a248b1",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "position_epsilon.csv",
+    "rows": 5,
+    "fingerprint": "5711b85dfd23",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "position_extractor.csv",
+    "rows": 5,
+    "fingerprint": "744be61c5ef7",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "premarket_sample_sources.csv",
+    "rows": 4,
+    "fingerprint": "117cf07b782d",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "risk_instruction_changes.csv",
+    "rows": 3,
+    "fingerprint": "82767c5120a8",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "risk_instructions.csv",
+    "rows": 3,
+    "fingerprint": "73e31f8043ee",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "risk_settings_check.csv",
+    "rows": 4,
+    "fingerprint": "b7f19ee5853b",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "tfs_check.csv",
+    "rows": 4,
+    "fingerprint": "60c9761d043c",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "trading_hours.csv",
+    "rows": 5,
+    "fingerprint": "773aa5e58a24",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   },
+   {
+    "file": "tyburn_check.csv",
+    "rows": 4,
+    "fingerprint": "77883b1ee3cc",
+    "read_as": "snapshot",
+    "as_of": "07:45",
+    "arrived_at": null
+   }
+  ],
+  "decisions": null,
+  "problems": [
+   {
+    "part": "waiting",
+    "sentence": "approvals.json cannot be read, so the decisions are not shown."
+   },
+   {
+    "part": "waiting",
+    "sentence": "board_decisions.json cannot be read, so the holds and trades are not shown."
+   },
+   {
+    "part": "decisions",
+    "sentence": "approvals.json cannot be read, so the decisions on drafts are not shown."
+   }
+  ]
+ }
+}

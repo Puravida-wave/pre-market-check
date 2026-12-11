@@ -1,0 +1,18 @@
+{
+ "method": "POST",
+ "path": "/api/drafts/decision",
+ "status": 409,
+ "sent": {
+  "day": "practice",
+  "draft": "Platform Support.md",
+  "decision": "approved",
+  "by": "Ana Ruiz",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ "answer": {
+  "error": {
+   "code": "draft_changed",
+   "message": "The draft changed after you opened it. Read it again before you decide. Nothing was recorded."
+  }
+ }
+}

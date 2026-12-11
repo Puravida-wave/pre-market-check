@@ -1,0 +1,14 @@
+/* Who is at the page: the bar's button, and the form where a person says who they are, whose role is a row of choices. Tokens only. */
+.dx-me { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--btn-h-sm); padding: 0 var(--space-1); border: none; border-radius: var(--radius); background: transparent; color: var(--bar-fg); font: var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-sans); cursor: pointer; }
+.dx-me:hover { background: var(--bar-here); }
+.dx-initials { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--radius-full); background: var(--bar-avatar); color: var(--bar-fg); font: var(--weight-semibold) var(--text-sm)/1 var(--font-sans); }
+
+.dx-role-choice { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; border: none; }
+.dx-role-choice legend { padding: 0; margin-bottom: var(--space-2); font-weight: var(--weight-semibold); }
+.dx-role-option { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); border-radius: var(--radius); background: var(--inset); cursor: pointer; }
+.dx-role-option:has(input:checked) { background: var(--accent-soft); color: var(--accent-text); font-weight: var(--weight-semibold); }
+
+/* The box of a name that a form asks for, and what the desk says of the name under it. */
+.dx-name-ask { display: flex; flex-direction: column; gap: var(--space-2); }
+.dx-name-ask .notice p { margin: 0; }
+.dx-name-ask .dx-actions { margin-top: var(--space-2); }

@@ -1,6 +1,6 @@
 # Samples to copy
 
-Copy a sample; don't let Claude invent the shape. How to use each one is in `docs/code-patterns.md`, and the rules a reviewer holds every change to are in `docs/code-standards.md`. `tests/test_examples.py` runs the sample check on the real days and checks the shape of the other samples, so each one works before you copy it. None of them is switched on: each does nothing until a person puts it in place.
+Copy a sample; don't let Claude invent the shape. How to use each one, and the rules a reviewer holds every change to, are in `docs/code-standards.md`. `tests/unit/checks/test_examples.py` runs the sample check on the real days and checks the shape of the other samples, so each one works before you copy it. None of them is switched on: each does nothing until a person puts it in place.
 
 | Sample | What it shows | Goes to | Who puts it there |
 |---|---|---|---|

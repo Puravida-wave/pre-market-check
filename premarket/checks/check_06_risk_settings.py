@@ -1,8 +1,8 @@
 """Check 6: risk settings. Every entered change must be approved by someone else and not rejected."""
 from __future__ import annotations
 
-from premarket.items import key_of, make_item, scope
-from premarket.states import Facts
+from premarket.core.items import key_of, make_item, scope
+from premarket.core.states import Facts
 
 CHECK_ID = "6"
 NAME = "Risk settings"

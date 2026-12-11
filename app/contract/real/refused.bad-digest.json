@@ -1,0 +1,17 @@
+{
+ "method": "POST",
+ "path": "/api/explanations/decision",
+ "status": 400,
+ "sent": {
+  "day": "practice",
+  "item_id": "0:XHKG",
+  "decision": "confirmed",
+  "by": "Ana Ruiz"
+ },
+ "answer": {
+  "error": {
+   "code": "bad_digest",
+   "message": "Say which explanation you read, with its digest (`digest`). Nothing was recorded."
+  }
+ }
+}

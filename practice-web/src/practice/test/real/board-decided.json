@@ -1,0 +1,154 @@
+{
+ "at": "07:55",
+ "markets": [
+  {
+   "mic": "XLON",
+   "name": "London",
+   "status": "not_ready",
+   "blockers": [
+    {
+     "item": "5:XLON_MD_Primary",
+     "text": "Critical alert (Feed), not acknowledged, raised 2026-11-04T07:42:18Z",
+     "file": "alerts_check.csv",
+     "line": 2,
+     "owner": "Platform Support",
+     "next_step": "Platform Support looks into it and checks again in 15 minutes.",
+     "agent_note": "XLON_MD_Primary critical feed alert unacknowledged — 18 min before EU open Platform Support to investigate the XLON_MD_Primary critical alert root cause and acknowledge it",
+     "note_checked": true,
+     "note_held": null,
+     "looked_into": true,
+     "blocks": true
+    }
+   ]
+  },
+  {
+   "mic": "XETR",
+   "name": "Xetra",
+   "status": "ready_with_exceptions",
+   "blockers": []
+  },
+  {
+   "mic": "XNAS",
+   "name": "New York",
+   "status": "not_due_yet",
+   "blockers": [
+    {
+     "item": "5:ENG-003",
+     "text": "Critical alert (Engine), not acknowledged, raised 2026-11-04T07:28:11Z",
+     "file": "alerts_check.csv",
+     "line": 6,
+     "owner": "ATI",
+     "next_step": "XNAS opens at 14:30Z and its connections are due from 13:30Z. Check again before it opens.",
+     "agent_note": "ENG-003 critical alert unacknowledged since 07:28: not yet due, New York opens at 14:30 ATI to acknowledge the alert once the order-router is back, with the cause. Check again before 14:30Z: if it is still unacknowledged then, it blocks US trading.",
+     "note_checked": true,
+     "note_held": null,
+     "looked_into": true,
+     "blocks": true
+    },
+    {
+     "item": "6b:RI-000782",
+     "text": "instruction RI-000782 (Open, ticket RISK-1043): \"Add AAPL.OQ to restricted list pending compliance review\"; CHG-20261104-0002 is not approved (no approving user); CHG-20261104-0002 is not in risk_settings_check (not entered)",
+     "file": "risk_instructions.csv",
+     "line": 3,
+     "owner": "Execution desk",
+     "next_step": "Execution desk looks into it and checks again in 15 minutes.",
+     "agent_note": "RI-000782: AAPL.OQ restriction not approved or entered — compliance risk Escalate to compliance (dchen, listed as pm) to approve or close the instruction before the session. AAPL.OQ is currently unrestricted.",
+     "note_checked": true,
+     "note_held": null,
+     "looked_into": true,
+     "blocks": true
+    },
+    {
+     "item": "10:ENG-003",
+     "text": "live, not running: order-router; exchanges: XNAS pre_open, 405 min to open; XNYS unknown",
+     "file": "iota_engines.csv",
+     "line": 4,
+     "owner": "ATI",
+     "next_step": "XNAS opens at 14:30Z and its connections are due from 13:30Z. Check again before it opens.",
+     "agent_note": "ENG-003 order router is down: not yet due, New York opens at 14:30 ATI to restore the ENG-003 order-router before New York opens. Check again before 14:30Z: if it is still down then, it blocks US trading.",
+     "note_checked": true,
+     "note_held": null,
+     "looked_into": true,
+     "blocks": true
+    },
+    {
+     "item": "1:AAPL.OQ",
+     "text": "qtg 231.87, bbg 231.87 (0.0 bps), reu missing (empty), date 2026-11-03 (expected 2026-11-03)",
+     "file": "close_price_check.csv",
+     "line": 5,
+     "owner": "Execution desk",
+     "next_step": "Execution desk looks into it and checks again in 15 minutes.",
+     "agent_note": "AAPL.OQ Reuters close price missing Confirm Reuters feed status for AAPL.OQ",
+     "note_checked": true,
+     "note_held": null,
+     "looked_into": true,
+     "blocks": false
+    },
+    {
+     "item": "2:AAPL.OQ",
+     "text": "bookings - epsilon = +1000 shares, extractor - epsilon = +1000 shares, break notional USD 231,870",
+     "file": "position_extractor.csv",
+     "line": 5,
+     "owner": "Execution desk",
+     "next_step": "Execution desk looks into it and checks again in 15 minutes.",
+     "agent_note": "AAPL.OQ position break +1000 shares with unexplained manual trade Execution desk to investigate the 1000-share epsilon shortfall for dpfmId 00034567. The manual trade does not explain the break.",
+     "note_checked": true,
+     "note_held": null,
+     "looked_into": true,
+     "blocks": false
+    },
+    {
+     "item": "2b:MT-0004514",
+     "text": "AAPL.OQ Buy 5000 (signed +5000), no CA reference",
+     "file": "manual_trades_check.csv",
+     "line": 4,
+     "owner": "Execution desk",
+     "next_step": "Execution desk looks into it and checks again in 15 minutes.",
+     "agent_note": "AAPL.OQ position break +1000 shares with unexplained manual trade Execution desk to investigate the 1000-share epsilon shortfall for dpfmId 00034567. The manual trade does not explain the break.",
+     "note_checked": true,
+     "note_held": null,
+     "looked_into": true,
+     "blocks": false
+    }
+   ]
+  },
+  {
+   "mic": "XTKS",
+   "name": "Tokyo",
+   "status": "closed",
+   "blockers": []
+  }
+ ],
+ "borrow": [
+  {
+   "bank": "Goldman Sachs",
+   "state": "missing_evidence",
+   "text": "approved 118500000 of requested 125000000 (ratio 0.948). No limit set, no verdict."
+  },
+  {
+   "bank": "J.P. Morgan",
+   "state": "missing_evidence",
+   "text": "approved 61200000 of requested 76500000 (ratio 0.800). No limit set, no verdict."
+  },
+  {
+   "bank": "UBS",
+   "state": "missing_evidence",
+   "text": "requested 42000000, approved is empty (no response)"
+  }
+ ],
+ "agent": {
+  "state": "ran",
+  "reason": "These notes are from the saved run: the agents did not run on this machine.",
+  "at": "2026-12-10T16:38:05Z",
+  "saved": true
+ },
+ "decisions": [
+  {
+   "market": "XLON",
+   "decision": "hold",
+   "by": "Tom Baker",
+   "at": "07:55",
+   "recorded_at": "2026-12-10T16:38:09Z"
+  }
+ ]
+}

@@ -1,0 +1,2435 @@
+{
+ "method": "GET",
+ "path": "/api/morning?day=practice",
+ "status": 200,
+ "answer": {
+  "day": "practice",
+  "version": "000000000000",
+  "morning": {
+   "day": "practice",
+   "has_run": true,
+   "run_id": "practice-20261104T075000Z",
+   "phase": "auto",
+   "trading_date": "2026-11-04",
+   "markets": [
+    {
+     "mic": "XLON",
+     "region": "EU",
+     "phase": "pre_open",
+     "minutes_to_open": 15.0,
+     "open_utc": "2026-11-04T08:00:00Z",
+     "close_utc": "2026-11-04T16:30:00Z",
+     "captured_at_utc": "2026-11-04T07:45:00Z",
+     "connectivity_due": true,
+     "is_valid_day": true
+    },
+    {
+     "mic": "XETR",
+     "region": "EU",
+     "phase": "pre_open",
+     "minutes_to_open": 15.0,
+     "open_utc": "2026-11-04T08:00:00Z",
+     "close_utc": "2026-11-04T16:30:00Z",
+     "captured_at_utc": "2026-11-04T07:45:00Z",
+     "connectivity_due": true,
+     "is_valid_day": true
+    },
+    {
+     "mic": "XNAS",
+     "region": "US",
+     "phase": "pre_open",
+     "minutes_to_open": 405.0,
+     "open_utc": "2026-11-04T14:30:00Z",
+     "close_utc": "2026-11-04T21:00:00Z",
+     "captured_at_utc": "2026-11-04T07:45:00Z",
+     "connectivity_due": false,
+     "is_valid_day": true
+    },
+    {
+     "mic": "XTKS",
+     "region": "APAC",
+     "phase": "post_close",
+     "minutes_to_open": -465.0,
+     "open_utc": "2026-11-04T00:00:00Z",
+     "close_utc": "2026-11-04T06:30:00Z",
+     "captured_at_utc": "2026-11-04T07:45:00Z",
+     "connectivity_due": true,
+     "is_valid_day": true
+    }
+   ],
+   "items": [
+    {
+     "item_id": "0:XLON",
+     "check_id": "0",
+     "check": "Trading hours and applicability",
+     "stream": "systems-connectivity",
+     "state": "completed",
+     "observed": "valid day, open 08:00Z, close 16:30Z, captured 07:45Z, pre_open, 15 min to open",
+     "expected": "open time before close time on a valid day",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "trading_hours.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "0:XETR",
+     "check_id": "0",
+     "check": "Trading hours and applicability",
+     "stream": "systems-connectivity",
+     "state": "completed",
+     "observed": "valid day, open 08:00Z, close 16:30Z, captured 07:45Z, pre_open, 15 min to open",
+     "expected": "open time before close time on a valid day",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "trading_hours.csv",
+       "line": 3
+      }
+     ]
+    },
+    {
+     "item_id": "0:XNAS",
+     "check_id": "0",
+     "check": "Trading hours and applicability",
+     "stream": "systems-connectivity",
+     "state": "completed",
+     "observed": "valid day, open 14:30Z, close 21:00Z, captured 07:45Z, pre_open, 405 min to open",
+     "expected": "open time before close time on a valid day",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "trading_hours.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "0:XTKS",
+     "check_id": "0",
+     "check": "Trading hours and applicability",
+     "stream": "systems-connectivity",
+     "state": "completed",
+     "observed": "valid day, open 00:00Z, close 06:30Z, captured 07:45Z, post_close, opened 465 min before capture",
+     "expected": "open time before close time on a valid day",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "trading_hours.csv",
+       "line": 6
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 5
+      }
+     ]
+    },
+    {
+     "item_id": "0:XHKG",
+     "check_id": "0",
+     "check": "Trading hours and applicability",
+     "stream": "systems-connectivity",
+     "state": "missing_evidence",
+     "observed": "no session row for XHKG on 2026-11-04, timing cannot be judged",
+     "expected": "a trading_hours row for every exchange the run uses",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "iota_engines.csv",
+       "line": 5
+      }
+     ]
+    },
+    {
+     "item_id": "0:XNYS",
+     "check_id": "0",
+     "check": "Trading hours and applicability",
+     "stream": "systems-connectivity",
+     "state": "missing_evidence",
+     "observed": "no session row for XNYS on 2026-11-04, timing cannot be judged",
+     "expected": "a trading_hours row for every exchange the run uses",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "iota_engines.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "0:XPAR",
+     "check_id": "0",
+     "check": "Trading hours and applicability",
+     "stream": "systems-connectivity",
+     "state": "missing_evidence",
+     "observed": "no session row for XPAR on 2026-11-04, timing cannot be judged",
+     "expected": "a trading_hours row for every exchange the run uses",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "iota_engines.csv",
+       "line": 2
+      },
+      {
+       "file": "iota_engines.csv",
+       "line": 3
+      },
+      {
+       "file": "feed_health_check.csv",
+       "line": 6
+      }
+     ]
+    },
+    {
+     "item_id": "1:VOD.L",
+     "check_id": "1",
+     "check": "Close prices",
+     "stream": "prices-positions",
+     "state": "completed",
+     "observed": "qtg 72.14, bbg 72.14 (0.0 bps), reu 72.14 (0.0 bps), date 2026-11-03 (expected 2026-11-03)",
+     "expected": "QTG within 5 bps of Bloomberg and Reuters, dated the previous valid session",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "close_price_check.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "1:BARC.L",
+     "check_id": "1",
+     "check": "Close prices",
+     "stream": "prices-positions",
+     "state": "completed",
+     "observed": "qtg 301.55, bbg 301.55 (0.0 bps), reu 301.60 (1.7 bps), date 2026-11-03 (expected 2026-11-03)",
+     "expected": "QTG within 5 bps of Bloomberg and Reuters, dated the previous valid session",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "close_price_check.csv",
+       "line": 3
+      }
+     ]
+    },
+    {
+     "item_id": "1:SAP.DE",
+     "check_id": "1",
+     "check": "Close prices",
+     "stream": "prices-positions",
+     "state": "completed",
+     "observed": "qtg 238.40, bbg 238.40 (0.0 bps), reu 238.40 (0.0 bps), date 2026-11-03 (expected 2026-11-03)",
+     "expected": "QTG within 5 bps of Bloomberg and Reuters, dated the previous valid session",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "close_price_check.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "1:AAPL.OQ",
+     "check_id": "1",
+     "check": "Close prices",
+     "stream": "prices-positions",
+     "state": "missing_evidence",
+     "observed": "qtg 231.87, bbg 231.87 (0.0 bps), reu missing (empty), date 2026-11-03 (expected 2026-11-03)",
+     "expected": "QTG within 5 bps of Bloomberg and Reuters, dated the previous valid session",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "close_price_check.csv",
+       "line": 5
+      }
+     ]
+    },
+    {
+     "item_id": "1:7203.T",
+     "check_id": "1",
+     "check": "Close prices",
+     "stream": "prices-positions",
+     "state": "known_explanation",
+     "observed": "qtg 2895.5, bbg 2895.5 (0.0 bps), reu 2895.0 (1.7 bps), date 2026-11-02 (expected 2026-11-02)",
+     "expected": "QTG within 5 bps of Bloomberg and Reuters, dated the previous valid session",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "close_price_check.csv",
+       "line": 6
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 5
+      }
+     ]
+    },
+    {
+     "item_id": "2:VOD.L",
+     "check_id": "2",
+     "check": "Positions",
+     "stream": "prices-positions",
+     "state": "completed",
+     "observed": "bookings - epsilon = +0 shares, extractor - epsilon = +0 shares",
+     "expected": "bookings, epsilon and extractor positions match, or the difference has an identified explanation",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "position_extractor.csv",
+       "line": 2
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 2
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "2:BARC.L",
+     "check_id": "2",
+     "check": "Positions",
+     "stream": "prices-positions",
+     "state": "completed",
+     "observed": "bookings - epsilon = +0 shares, extractor - epsilon = +0 shares",
+     "expected": "bookings, epsilon and extractor positions match, or the difference has an identified explanation",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "position_extractor.csv",
+       "line": 3
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 3
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 3
+      }
+     ]
+    },
+    {
+     "item_id": "2:SAP.DE",
+     "check_id": "2",
+     "check": "Positions",
+     "stream": "prices-positions",
+     "state": "completed",
+     "observed": "bookings - epsilon = +0 shares, extractor - epsilon = +0 shares",
+     "expected": "bookings, epsilon and extractor positions match, or the difference has an identified explanation",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "position_extractor.csv",
+       "line": 4
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 4
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "2:AAPL.OQ",
+     "check_id": "2",
+     "check": "Positions",
+     "stream": "prices-positions",
+     "state": "discrepancy",
+     "observed": "bookings - epsilon = +1000 shares, extractor - epsilon = +1000 shares, break notional USD 231,870",
+     "expected": "bookings, epsilon and extractor positions match, or the difference has an identified explanation",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "position_extractor.csv",
+       "line": 5
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 5
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 5
+      },
+      {
+       "file": "manual_trades_check.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "2:7203.T",
+     "check_id": "2",
+     "check": "Positions",
+     "stream": "prices-positions",
+     "state": "completed",
+     "observed": "bookings - epsilon = +0 shares, extractor - epsilon = +0 shares",
+     "expected": "bookings, epsilon and extractor positions match, or the difference has an identified explanation",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "position_extractor.csv",
+       "line": 6
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 6
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 6
+      }
+     ]
+    },
+    {
+     "item_id": "2b:MT-0004512",
+     "check_id": "2b",
+     "check": "Suggested manual trades",
+     "stream": "prices-positions",
+     "state": "completed",
+     "observed": "VOD.L Buy 250000 (signed +250000), no CA reference",
+     "expected": "a manual trade with a corporate-action reference matches a position break; one without a reference does not sit on an unexplained break",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "manual_trades_check.csv",
+       "line": 2
+      },
+      {
+       "file": "position_extractor.csv",
+       "line": 2
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 2
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "2b:MT-0004513",
+     "check_id": "2b",
+     "check": "Suggested manual trades",
+     "stream": "prices-positions",
+     "state": "completed",
+     "observed": "SAP.DE Sell 1200 (signed -1200), CA reference 0071",
+     "expected": "a manual trade with a corporate-action reference matches a position break; one without a reference does not sit on an unexplained break",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "manual_trades_check.csv",
+       "line": 3
+      },
+      {
+       "file": "position_extractor.csv",
+       "line": 4
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 4
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "2b:MT-0004514",
+     "check_id": "2b",
+     "check": "Suggested manual trades",
+     "stream": "prices-positions",
+     "state": "discrepancy",
+     "observed": "AAPL.OQ Buy 5000 (signed +5000), no CA reference",
+     "expected": "a manual trade with a corporate-action reference matches a position break; one without a reference does not sit on an unexplained break",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "manual_trades_check.csv",
+       "line": 4
+      },
+      {
+       "file": "position_extractor.csv",
+       "line": 5
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 5
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 5
+      }
+     ]
+    },
+    {
+     "item_id": "2b:MT-0004515",
+     "check_id": "2b",
+     "check": "Suggested manual trades",
+     "stream": "prices-positions",
+     "state": "completed",
+     "observed": "7203.T Sell 3000 (signed -3000), CA reference 0128",
+     "expected": "a manual trade with a corporate-action reference matches a position break; one without a reference does not sit on an unexplained break",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "manual_trades_check.csv",
+       "line": 5
+      },
+      {
+       "file": "position_extractor.csv",
+       "line": 6
+      },
+      {
+       "file": "position_epsilon.csv",
+       "line": 6
+      },
+      {
+       "file": "position_bookings.csv",
+       "line": 6
+      }
+     ]
+    },
+    {
+     "item_id": "3:Goldman Sachs",
+     "check_id": "3",
+     "check": "Borrow",
+     "stream": "prices-positions",
+     "state": "missing_evidence",
+     "observed": "approved 118500000 of requested 125000000 (ratio 0.948)",
+     "expected": "approved borrow of at least the desk's limit of requested (no limit is set yet)",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "borrow_check.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "3:Morgan Stanley",
+     "check_id": "3",
+     "check": "Borrow",
+     "stream": "prices-positions",
+     "state": "completed",
+     "observed": "approved 98000000 of requested 98000000 (ratio 1.000)",
+     "expected": "approved borrow of at least the desk's limit of requested (no limit is set yet)",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "borrow_check.csv",
+       "line": 3
+      }
+     ]
+    },
+    {
+     "item_id": "3:J.P. Morgan",
+     "check_id": "3",
+     "check": "Borrow",
+     "stream": "prices-positions",
+     "state": "missing_evidence",
+     "observed": "approved 61200000 of requested 76500000 (ratio 0.800)",
+     "expected": "approved borrow of at least the desk's limit of requested (no limit is set yet)",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "borrow_check.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "3:UBS",
+     "check_id": "3",
+     "check": "Borrow",
+     "stream": "prices-positions",
+     "state": "missing_evidence",
+     "observed": "requested 42000000, approved is empty (no response)",
+     "expected": "approved borrow of at least the desk's limit of requested (no limit is set yet)",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "borrow_check.csv",
+       "line": 5
+      }
+     ]
+    },
+    {
+     "item_id": "3:Barclays",
+     "check_id": "3",
+     "check": "Borrow",
+     "stream": "prices-positions",
+     "state": "completed",
+     "observed": "approved 15000000 of requested 15000000 (ratio 1.000)",
+     "expected": "approved borrow of at least the desk's limit of requested (no limit is set yet)",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "borrow_check.csv",
+       "line": 6
+      }
+     ]
+    },
+    {
+     "item_id": "4:EU_EQUITY:crossed_book",
+     "check_id": "4",
+     "check": "Order books",
+     "stream": "systems-connectivity",
+     "state": "not_applicable",
+     "observed": "0 flagged of 1842 assessed",
+     "expected": "no flagged products where the check is required",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "orderbook_check.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "4:EU_EQUITY:stale_quote",
+     "check_id": "4",
+     "check": "Order books",
+     "stream": "systems-connectivity",
+     "state": "not_applicable",
+     "observed": "3 flagged of 1842 assessed",
+     "expected": "no flagged products where the check is required",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "orderbook_check.csv",
+       "line": 3
+      }
+     ]
+    },
+    {
+     "item_id": "4:US_EQUITY:crossed_book",
+     "check_id": "4",
+     "check": "Order books",
+     "stream": "systems-connectivity",
+     "state": "not_applicable",
+     "observed": "1 flagged of 3215 assessed",
+     "expected": "no flagged products where the check is required",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "orderbook_check.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "4:US_EQUITY:wide_spread",
+     "check_id": "4",
+     "check": "Order books",
+     "stream": "systems-connectivity",
+     "state": "not_applicable",
+     "observed": "12 flagged of 3215 assessed",
+     "expected": "no flagged products where the check is required",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "orderbook_check.csv",
+       "line": 5
+      }
+     ]
+    },
+    {
+     "item_id": "4:APAC_EQUITY:stale_quote",
+     "check_id": "4",
+     "check": "Order books",
+     "stream": "systems-connectivity",
+     "state": "not_applicable",
+     "observed": "27 flagged of 968 assessed",
+     "expected": "no flagged products where the check is required",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "orderbook_check.csv",
+       "line": 6
+      }
+     ]
+    },
+    {
+     "item_id": "5:XLON_MD_Primary",
+     "check_id": "5",
+     "check": "Admiral alerts",
+     "stream": "systems-connectivity",
+     "state": "discrepancy",
+     "observed": "Critical alert (Feed), not acknowledged, raised 2026-11-04T07:42:18Z",
+     "expected": "no red alert left unacknowledged (red levels: Critical, Error)",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "alerts_check.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "5:PositionReconciler_EU",
+     "check_id": "5",
+     "check": "Admiral alerts",
+     "stream": "systems-connectivity",
+     "state": "completed",
+     "observed": "Warning alert (Position), acknowledged, raised 2026-11-04T06:15:03Z",
+     "expected": "no red alert left unacknowledged (red levels: Critical, Error)",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "alerts_check.csv",
+       "line": 3
+      }
+     ]
+    },
+    {
+     "item_id": "5:ALPHA_REV_02",
+     "check_id": "5",
+     "check": "Admiral alerts",
+     "stream": "systems-connectivity",
+     "state": "completed",
+     "observed": "Warning alert (Alpha), not acknowledged, raised 2026-11-04T07:05:47Z",
+     "expected": "no red alert left unacknowledged (red levels: Critical, Error)",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": true,
+     "sources": [
+      {
+       "file": "alerts_check.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "5:RiskLimitService",
+     "check_id": "5",
+     "check": "Admiral alerts",
+     "stream": "systems-connectivity",
+     "state": "completed",
+     "observed": "Info alert (Risk), acknowledged, raised 2026-11-04T05:58:30Z",
+     "expected": "no red alert left unacknowledged (red levels: Critical, Error)",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "alerts_check.csv",
+       "line": 5
+      }
+     ]
+    },
+    {
+     "item_id": "5:ENG-003",
+     "check_id": "5",
+     "check": "Admiral alerts",
+     "stream": "systems-connectivity",
+     "state": "not_yet_due",
+     "observed": "Critical alert (Engine), not acknowledged, raised 2026-11-04T07:28:11Z",
+     "expected": "no red alert left unacknowledged (red levels: Critical, Error)",
+     "owner": "ATI",
+     "route_hint": "market_access",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "alerts_check.csv",
+       "line": 6
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "6:CHG-20261104-0001",
+     "check_id": "6",
+     "check": "Risk settings",
+     "stream": "risk-changes",
+     "state": "completed",
+     "observed": "MaxGrossNotional = 15000000 for VOD.L (00012345), requested by jsmith, approved by akhan, rejected False",
+     "expected": "approved by a different user and not rejected",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "risk_settings_check.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "6:CHG-20261028-0117",
+     "check_id": "6",
+     "check": "Risk settings",
+     "stream": "risk-changes",
+     "state": "completed",
+     "observed": "MaxGrossNotional = 8000000 for SAP.DE (00023401), requested by rpatel, approved by akhan, rejected False",
+     "expected": "approved by a different user and not rejected",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "risk_settings_check.csv",
+       "line": 3
+      }
+     ]
+    },
+    {
+     "item_id": "6:CHG-20261030-0122",
+     "check_id": "6",
+     "check": "Risk settings",
+     "stream": "risk-changes",
+     "state": "completed",
+     "observed": "AllowedVenues = XLON;BATE for BARC.L (00012346), requested by jsmith, approved by dchen, rejected False",
+     "expected": "approved by a different user and not rejected",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "risk_settings_check.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "6:CHG-20261101-0130",
+     "check_id": "6",
+     "check": "Risk settings",
+     "stream": "risk-changes",
+     "state": "completed",
+     "observed": "MaxParticipationRate = 0.10 for 7203.T (00045678), requested by tnakamura, approved by kyamada, rejected False",
+     "expected": "approved by a different user and not rejected",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "risk_settings_check.csv",
+       "line": 5
+      }
+     ]
+    },
+    {
+     "item_id": "6b:RI-000781",
+     "check_id": "6b",
+     "check": "Risk instructions",
+     "stream": "risk-changes",
+     "state": "completed",
+     "observed": "instruction RI-000781 (Closed, ticket RISK-1042): \"Increase max gross notional to 15,000,000 USD for VOD.L\" | entered: MaxGrossNotional = 15000000 for VOD.L (00012345), change CHG-20261104-0001 approved by akhan",
+     "expected": "each instruction effective today has an approved change that was entered, and each entered change has an instruction",
+     "owner": "Execution desk",
+     "route_hint": "risk_instruction",
+     "blocking": null,
+     "needs_agent_review": true,
+     "sources": [
+      {
+       "file": "risk_instructions.csv",
+       "line": 2
+      },
+      {
+       "file": "risk_instruction_changes.csv",
+       "line": 2
+      },
+      {
+       "file": "risk_settings_check.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "6b:RI-000782",
+     "check_id": "6b",
+     "check": "Risk instructions",
+     "stream": "risk-changes",
+     "state": "discrepancy",
+     "observed": "instruction RI-000782 (Open, ticket RISK-1043): \"Add AAPL.OQ to restricted list pending compliance review\"; CHG-20261104-0002 is not approved (no approving user); CHG-20261104-0002 is not in risk_settings_check (not entered)",
+     "expected": "each instruction effective today has an approved change that was entered, and each entered change has an instruction",
+     "owner": "Execution desk",
+     "route_hint": "risk_instruction",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "risk_instructions.csv",
+       "line": 3
+      },
+      {
+       "file": "risk_instruction_changes.csv",
+       "line": 3
+      }
+     ]
+    },
+    {
+     "item_id": "6b:RI-000783",
+     "check_id": "6b",
+     "check": "Risk instructions",
+     "stream": "risk-changes",
+     "state": "known_explanation",
+     "observed": "instruction RI-000783 (Rejected, ticket RISK-1044): \"Reduce max participation rate to 8%; rejected, conflicts with APAC policy\"; linked change(s) rejected: CHG-20261104-0003",
+     "expected": "each instruction effective today has an approved change that was entered, and each entered change has an instruction",
+     "owner": "Execution desk",
+     "route_hint": "risk_instruction",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "risk_instructions.csv",
+       "line": 4
+      },
+      {
+       "file": "risk_instruction_changes.csv",
+       "line": 4
+      },
+      {
+       "file": "risk_settings_check.csv",
+       "line": 5
+      }
+     ]
+    },
+    {
+     "item_id": "7:XLON",
+     "check_id": "7",
+     "check": "Tyburn health",
+     "stream": "systems-connectivity",
+     "state": "completed",
+     "observed": "tick age 0 s at capture 07:30Z (limit 600 s)",
+     "expected": "latest tick no older than 600 seconds at capture",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "tyburn_check.csv",
+       "line": 2
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "7:XETR",
+     "check_id": "7",
+     "check": "Tyburn health",
+     "stream": "systems-connectivity",
+     "state": "completed",
+     "observed": "tick age 0 s at capture 07:30Z (limit 600 s)",
+     "expected": "latest tick no older than 600 seconds at capture",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "tyburn_check.csv",
+       "line": 3
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 3
+      }
+     ]
+    },
+    {
+     "item_id": "7:XNAS",
+     "check_id": "7",
+     "check": "Tyburn health",
+     "stream": "systems-connectivity",
+     "state": "completed",
+     "observed": "tick age 0 s at capture 14:30Z (limit 600 s)",
+     "expected": "latest tick no older than 600 seconds at capture",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "tyburn_check.csv",
+       "line": 4
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "7:XTKS",
+     "check_id": "7",
+     "check": "Tyburn health",
+     "stream": "systems-connectivity",
+     "state": "completed",
+     "observed": "tick age 0 s at capture 00:05Z (limit 600 s)",
+     "expected": "latest tick no older than 600 seconds at capture",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "tyburn_check.csv",
+       "line": 5
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 6
+      }
+     ]
+    },
+    {
+     "item_id": "8:XLON:OpeningAuctionParticipation",
+     "check_id": "8",
+     "check": "Tyburn signals and features",
+     "stream": "risk-changes",
+     "state": "completed",
+     "observed": "OpeningAuctionParticipation Enabled landed 07:41Z, 1118 s before session start 08:00Z",
+     "expected": "change lands before the session start",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": true,
+     "sources": [
+      {
+       "file": "tfs_check.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "8:XETR:SmartOrderRouting",
+     "check_id": "8",
+     "check": "Tyburn signals and features",
+     "stream": "risk-changes",
+     "state": "completed",
+     "observed": "SmartOrderRouting Modified landed 07:12Z, 2875 s before session start 08:00Z",
+     "expected": "change lands before the session start",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": true,
+     "sources": [
+      {
+       "file": "tfs_check.csv",
+       "line": 3
+      }
+     ]
+    },
+    {
+     "item_id": "8:XNAS:DarkPoolAccess",
+     "check_id": "8",
+     "check": "Tyburn signals and features",
+     "stream": "risk-changes",
+     "state": "completed",
+     "observed": "DarkPoolAccess Disabled landed 13:58Z, 1880 s before session start 14:30Z",
+     "expected": "change lands before the session start",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": true,
+     "sources": [
+      {
+       "file": "tfs_check.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "8:XTKS:ClosingAuctionParticipation",
+     "check_id": "8",
+     "check": "Tyburn signals and features",
+     "stream": "risk-changes",
+     "state": "completed",
+     "observed": "ClosingAuctionParticipation Enabled landed 23:47Z, 770 s before session start 00:00Z",
+     "expected": "change lands before the session start",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": true,
+     "sources": [
+      {
+       "file": "tfs_check.csv",
+       "line": 5
+      }
+     ]
+    },
+    {
+     "item_id": "9:ALPHA_MOM_01:EU",
+     "check_id": "9",
+     "check": "Alpha strength",
+     "stream": "forecasts-alphas",
+     "state": "completed",
+     "observed": "current 0.82, previous 0.79, change 0.03",
+     "expected": "strength moves by at most 0.1 since the previous run",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "blocking": false,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 2
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "9:ALPHA_MOM_01:US",
+     "check_id": "9",
+     "check": "Alpha strength",
+     "stream": "forecasts-alphas",
+     "state": "completed",
+     "observed": "current 0.76, previous 0.77, change 0.01",
+     "expected": "strength moves by at most 0.1 since the previous run",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "blocking": false,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 3
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 3
+      }
+     ]
+    },
+    {
+     "item_id": "9:ALPHA_REV_02:EU",
+     "check_id": "9",
+     "check": "Alpha strength",
+     "stream": "forecasts-alphas",
+     "state": "discrepancy",
+     "observed": "current 0.31, previous 0.58, change 0.27",
+     "expected": "strength moves by at most 0.1 since the previous run",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "blocking": false,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 4
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "9:ALPHA_REV_02:APAC",
+     "check_id": "9",
+     "check": "Alpha strength",
+     "stream": "forecasts-alphas",
+     "state": "completed",
+     "observed": "current 0.44, previous 0.45, change 0.01",
+     "expected": "strength moves by at most 0.1 since the previous run",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "blocking": false,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 5
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 5
+      }
+     ]
+    },
+    {
+     "item_id": "9:ALPHA_VOL_03:US",
+     "check_id": "9",
+     "check": "Alpha strength",
+     "stream": "forecasts-alphas",
+     "state": "completed",
+     "observed": "current 0.57, previous 0.55, change 0.02",
+     "expected": "strength moves by at most 0.1 since the previous run",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "blocking": false,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 6
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 6
+      }
+     ]
+    },
+    {
+     "item_id": "9:ALPHA_CARRY_04:APAC",
+     "check_id": "9",
+     "check": "Alpha strength",
+     "stream": "forecasts-alphas",
+     "state": "missing_evidence",
+     "observed": "current strength is empty (previous 0.36)",
+     "expected": "strength moves by at most 0.1 since the previous run",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "blocking": false,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "alpha_strength_current.csv",
+       "line": 7
+      },
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 8
+      }
+     ]
+    },
+    {
+     "item_id": "9:ALPHA_VOL_03:EU",
+     "check_id": "9",
+     "check": "Alpha strength",
+     "stream": "forecasts-alphas",
+     "state": "missing_evidence",
+     "observed": "ALPHA_VOL_03 EU Continuous is in the previous file but missing from the current one",
+     "expected": "strength moves by at most 0.1 since the previous run",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "blocking": false,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "alpha_strength_previous.csv",
+       "line": 7
+      }
+     ]
+    },
+    {
+     "item_id": "10:ENG-001",
+     "check_id": "10",
+     "check": "Iota and market access",
+     "stream": "systems-connectivity",
+     "state": "completed",
+     "observed": "live, all 3 services running",
+     "expected": "every service of a live engine is running",
+     "owner": "ATI",
+     "route_hint": "market_access",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "iota_engines.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "10:ENG-002",
+     "check_id": "10",
+     "check": "Iota and market access",
+     "stream": "systems-connectivity",
+     "state": "completed",
+     "observed": "not live; 0 of 2 services running",
+     "expected": "every service of a live engine is running",
+     "owner": "ATI",
+     "route_hint": "market_access",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "iota_engines.csv",
+       "line": 3
+      }
+     ]
+    },
+    {
+     "item_id": "10:ENG-003",
+     "check_id": "10",
+     "check": "Iota and market access",
+     "stream": "systems-connectivity",
+     "state": "not_yet_due",
+     "observed": "live, not running: order-router; exchanges: XNAS pre_open, 405 min to open; XNYS unknown",
+     "expected": "every service of a live engine is running",
+     "owner": "ATI",
+     "route_hint": "market_access",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "iota_engines.csv",
+       "line": 4
+      },
+      {
+       "file": "iota_services.csv",
+       "line": 8
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "10:ENG-004",
+     "check_id": "10",
+     "check": "Iota and market access",
+     "stream": "systems-connectivity",
+     "state": "completed",
+     "observed": "live, all 2 services running",
+     "expected": "every service of a live engine is running",
+     "owner": "ATI",
+     "route_hint": "market_access",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "iota_engines.csv",
+       "line": 5
+      }
+     ]
+    },
+    {
+     "item_id": "11:XLON",
+     "check_id": "11",
+     "check": "Feed health",
+     "stream": "systems-connectivity",
+     "state": "completed",
+     "observed": "heartbeat 1.00, pre_open, 15 min to open",
+     "expected": "heartbeat rate of at least 0.9 once connectivity is due",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "feed_health_check.csv",
+       "line": 2
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "11:XETR",
+     "check_id": "11",
+     "check": "Feed health",
+     "stream": "systems-connectivity",
+     "state": "completed",
+     "observed": "heartbeat 0.98, pre_open, 15 min to open",
+     "expected": "heartbeat rate of at least 0.9 once connectivity is due",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "feed_health_check.csv",
+       "line": 3
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 3
+      }
+     ]
+    },
+    {
+     "item_id": "11:XNAS",
+     "check_id": "11",
+     "check": "Feed health",
+     "stream": "systems-connectivity",
+     "state": "completed",
+     "observed": "heartbeat 1.00, pre_open, 405 min to open",
+     "expected": "heartbeat rate of at least 0.9 once connectivity is due",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "feed_health_check.csv",
+       "line": 4
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "11:XTKS",
+     "check_id": "11",
+     "check": "Feed health",
+     "stream": "systems-connectivity",
+     "state": "discrepancy",
+     "observed": "heartbeat 0.62, post_close, opened 465 min before capture",
+     "expected": "heartbeat rate of at least 0.9 once connectivity is due",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "feed_health_check.csv",
+       "line": 5
+      },
+      {
+       "file": "trading_hours.csv",
+       "line": 6
+      }
+     ]
+    },
+    {
+     "item_id": "11:XPAR",
+     "check_id": "11",
+     "check": "Feed health",
+     "stream": "systems-connectivity",
+     "state": "missing_evidence",
+     "observed": "heartbeat 0.00 but no session row for XPAR",
+     "expected": "heartbeat rate of at least 0.9 once connectivity is due",
+     "owner": "Platform Support",
+     "route_hint": "feed_connectivity",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "feed_health_check.csv",
+       "line": 6
+      }
+     ]
+    },
+    {
+     "item_id": "12:EU",
+     "check_id": "12",
+     "check": "Desires and forecasts",
+     "stream": "forecasts-alphas",
+     "state": "completed",
+     "observed": "GoodPercentage 98.7, MissingForecast 2, bad-forecast proportion 0.012, all within limits",
+     "expected": "good percentage at or above its threshold; missing forecasts and bad-forecast proportion at or below their maximums",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "forecast_desire_check.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "12:US",
+     "check_id": "12",
+     "check": "Desires and forecasts",
+     "stream": "forecasts-alphas",
+     "state": "completed",
+     "observed": "GoodPercentage 96.2, MissingForecast 7, bad-forecast proportion 0.031, all within limits",
+     "expected": "good percentage at or above its threshold; missing forecasts and bad-forecast proportion at or below their maximums",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "forecast_desire_check.csv",
+       "line": 3
+      }
+     ]
+    },
+    {
+     "item_id": "12:APAC",
+     "check_id": "12",
+     "check": "Desires and forecasts",
+     "stream": "forecasts-alphas",
+     "state": "discrepancy",
+     "observed": "GoodPercentage 91.4 is below 95.0; MissingForecast 14 is above 10; ProportionOfAlphasWithBadForecasts 0.068 is above 0.05",
+     "expected": "good percentage at or above its threshold; missing forecasts and bad-forecast proportion at or below their maximums",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "forecast_desire_check.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "13:ALPHA_MOM_01",
+     "check_id": "13",
+     "check": "Alpha status",
+     "stream": "forecasts-alphas",
+     "state": "completed",
+     "observed": "status Fresh, strength 0.82",
+     "expected": "status is one of Fresh, OK and strength is present",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "alpha_status_check.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "13:ALPHA_REV_02",
+     "check_id": "13",
+     "check": "Alpha status",
+     "stream": "forecasts-alphas",
+     "state": "discrepancy",
+     "observed": "status Stale, strength 0.31",
+     "expected": "status is one of Fresh, OK and strength is present",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "alpha_status_check.csv",
+       "line": 3
+      }
+     ]
+    },
+    {
+     "item_id": "13:ALPHA_VOL_03",
+     "check_id": "13",
+     "check": "Alpha status",
+     "stream": "forecasts-alphas",
+     "state": "completed",
+     "observed": "status Fresh, strength 0.57",
+     "expected": "status is one of Fresh, OK and strength is present",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "alpha_status_check.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "13:ALPHA_CARRY_04",
+     "check_id": "13",
+     "check": "Alpha status",
+     "stream": "forecasts-alphas",
+     "state": "missing_evidence",
+     "observed": "status Unknown, strength (empty)",
+     "expected": "status is one of Fresh, OK and strength is present",
+     "owner": "Forecasting support",
+     "route_hint": "alpha_or_forecasting",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "alpha_status_check.csv",
+       "line": 5
+      }
+     ]
+    },
+    {
+     "item_id": "14:XLON",
+     "check_id": "14",
+     "check": "Post-open optimiser",
+     "stream": "forecasts-alphas",
+     "state": "not_yet_due",
+     "observed": "XLON: pre_open, 15 min to open",
+     "expected": "optimiser result after the open",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "trading_hours.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "14:XETR",
+     "check_id": "14",
+     "check": "Post-open optimiser",
+     "stream": "forecasts-alphas",
+     "state": "not_yet_due",
+     "observed": "XETR: pre_open, 15 min to open",
+     "expected": "optimiser result after the open",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "trading_hours.csv",
+       "line": 3
+      }
+     ]
+    },
+    {
+     "item_id": "14:XNAS",
+     "check_id": "14",
+     "check": "Post-open optimiser",
+     "stream": "forecasts-alphas",
+     "state": "not_yet_due",
+     "observed": "XNAS: pre_open, 405 min to open",
+     "expected": "optimiser result after the open",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "trading_hours.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "14:XTKS",
+     "check_id": "14",
+     "check": "Post-open optimiser",
+     "stream": "forecasts-alphas",
+     "state": "missing_evidence",
+     "observed": "XTKS: post_close, opened 465 min before capture",
+     "expected": "optimiser result after the open",
+     "owner": "Execution desk",
+     "route_hint": null,
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "trading_hours.csv",
+       "line": 6
+      }
+     ]
+    },
+    {
+     "item_id": "16:XLON",
+     "check_id": "16",
+     "check": "T0 desired trades",
+     "stream": "forecasts-alphas",
+     "state": "not_yet_due",
+     "observed": "XLON: pre_open, 15 min to open",
+     "expected": "T0 desired trades after the open",
+     "owner": "Senior Execution",
+     "route_hint": "t0_threshold_breach",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "trading_hours.csv",
+       "line": 2
+      }
+     ]
+    },
+    {
+     "item_id": "16:XETR",
+     "check_id": "16",
+     "check": "T0 desired trades",
+     "stream": "forecasts-alphas",
+     "state": "not_yet_due",
+     "observed": "XETR: pre_open, 15 min to open",
+     "expected": "T0 desired trades after the open",
+     "owner": "Senior Execution",
+     "route_hint": "t0_threshold_breach",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "trading_hours.csv",
+       "line": 3
+      }
+     ]
+    },
+    {
+     "item_id": "16:XNAS",
+     "check_id": "16",
+     "check": "T0 desired trades",
+     "stream": "forecasts-alphas",
+     "state": "not_yet_due",
+     "observed": "XNAS: pre_open, 405 min to open",
+     "expected": "T0 desired trades after the open",
+     "owner": "Senior Execution",
+     "route_hint": "t0_threshold_breach",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "trading_hours.csv",
+       "line": 4
+      }
+     ]
+    },
+    {
+     "item_id": "16:XTKS",
+     "check_id": "16",
+     "check": "T0 desired trades",
+     "stream": "forecasts-alphas",
+     "state": "missing_evidence",
+     "observed": "XTKS: post_close, opened 465 min before capture",
+     "expected": "T0 desired trades after the open",
+     "owner": "Senior Execution",
+     "route_hint": "t0_threshold_breach",
+     "blocking": null,
+     "needs_agent_review": false,
+     "sources": [
+      {
+       "file": "trading_hours.csv",
+       "line": 6
+      }
+     ]
+    }
+   ],
+   "item_counts": {
+    "completed": 46,
+    "discrepancy": 8,
+    "known_explanation": 2,
+    "not_yet_due": 8,
+    "not_applicable": 5,
+    "missing_evidence": 13
+   },
+   "findings": [
+    {
+     "finding_id": "F-0:XHKG",
+     "title": "no session row for XHKG on 2026-11-04, timing cannot be judged",
+     "state": "missing_evidence",
+     "owner": "Execution desk",
+     "blocking": false,
+     "scope": "",
+     "observed": "no session row for XHKG on 2026-11-04, timing cannot be judged",
+     "expected": "a trading_hours row for every exchange the run uses",
+     "facts": [
+      {
+       "text": "no session row for XHKG on 2026-11-04, timing cannot be judged",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "0:XHKG"
+     ]
+    },
+    {
+     "finding_id": "F-0:XNYS",
+     "title": "no session row for XNYS on 2026-11-04, timing cannot be judged",
+     "state": "missing_evidence",
+     "owner": "Execution desk",
+     "blocking": false,
+     "scope": "",
+     "observed": "no session row for XNYS on 2026-11-04, timing cannot be judged",
+     "expected": "a trading_hours row for every exchange the run uses",
+     "facts": [
+      {
+       "text": "no session row for XNYS on 2026-11-04, timing cannot be judged",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "0:XNYS"
+     ]
+    },
+    {
+     "finding_id": "F-0:XPAR",
+     "title": "no session row for XPAR on 2026-11-04, timing cannot be judged",
+     "state": "missing_evidence",
+     "owner": "Execution desk",
+     "blocking": false,
+     "scope": "",
+     "observed": "no session row for XPAR on 2026-11-04, timing cannot be judged",
+     "expected": "a trading_hours row for every exchange the run uses",
+     "facts": [
+      {
+       "text": "no session row for XPAR on 2026-11-04, timing cannot be judged",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "0:XPAR"
+     ]
+    },
+    {
+     "finding_id": "F-1:AAPL.OQ",
+     "title": "qtg 231.87, bbg 231.87 (0.0 bps), reu missing (empty), date 2026-11-03 (expected 2026-11-03)",
+     "state": "missing_evidence",
+     "owner": "Execution desk",
+     "blocking": false,
+     "scope": "",
+     "observed": "qtg 231.87, bbg 231.87 (0.0 bps), reu missing (empty), date 2026-11-03 (expected 2026-11-03)",
+     "expected": "QTG within 5 bps of Bloomberg and Reuters, dated the previous valid session",
+     "facts": [
+      {
+       "text": "qtg 231.87, bbg 231.87 (0.0 bps), reu missing (empty), date 2026-11-03 (expected 2026-11-03)",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "1:AAPL.OQ"
+     ]
+    },
+    {
+     "finding_id": "F-2:AAPL.OQ",
+     "title": "bookings - epsilon = +1000 shares, extractor - epsilon = +1000 shares, break notional USD 231,870",
+     "state": "discrepancy",
+     "owner": "Execution desk",
+     "blocking": false,
+     "scope": "",
+     "observed": "bookings - epsilon = +1000 shares, extractor - epsilon = +1000 shares, break notional USD 231,870",
+     "expected": "bookings, epsilon and extractor positions match, or the difference has an identified explanation",
+     "facts": [
+      {
+       "text": "bookings - epsilon = +1000 shares, extractor - epsilon = +1000 shares, break notional USD 231,870",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "2:AAPL.OQ"
+     ]
+    },
+    {
+     "finding_id": "F-2b:MT-0004514",
+     "title": "AAPL.OQ Buy 5000 (signed +5000), no CA reference",
+     "state": "discrepancy",
+     "owner": "Execution desk",
+     "blocking": false,
+     "scope": "",
+     "observed": "AAPL.OQ Buy 5000 (signed +5000), no CA reference",
+     "expected": "a manual trade with a corporate-action reference matches a position break; one without a reference does not sit on an unexplained break",
+     "facts": [
+      {
+       "text": "AAPL.OQ Buy 5000 (signed +5000), no CA reference",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "2b:MT-0004514"
+     ]
+    },
+    {
+     "finding_id": "F-3:Goldman Sachs",
+     "title": "approved 118500000 of requested 125000000 (ratio 0.948)",
+     "state": "missing_evidence",
+     "owner": "Execution desk",
+     "blocking": false,
+     "scope": "",
+     "observed": "approved 118500000 of requested 125000000 (ratio 0.948)",
+     "expected": "approved borrow of at least the desk's limit of requested (no limit is set yet)",
+     "facts": [
+      {
+       "text": "approved 118500000 of requested 125000000 (ratio 0.948)",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "3:Goldman Sachs"
+     ]
+    },
+    {
+     "finding_id": "F-3:J.P. Morgan",
+     "title": "approved 61200000 of requested 76500000 (ratio 0.800)",
+     "state": "missing_evidence",
+     "owner": "Execution desk",
+     "blocking": false,
+     "scope": "",
+     "observed": "approved 61200000 of requested 76500000 (ratio 0.800)",
+     "expected": "approved borrow of at least the desk's limit of requested (no limit is set yet)",
+     "facts": [
+      {
+       "text": "approved 61200000 of requested 76500000 (ratio 0.800)",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "3:J.P. Morgan"
+     ]
+    },
+    {
+     "finding_id": "F-3:UBS",
+     "title": "requested 42000000, approved is empty (no response)",
+     "state": "missing_evidence",
+     "owner": "Execution desk",
+     "blocking": false,
+     "scope": "",
+     "observed": "requested 42000000, approved is empty (no response)",
+     "expected": "approved borrow of at least the desk's limit of requested (no limit is set yet)",
+     "facts": [
+      {
+       "text": "requested 42000000, approved is empty (no response)",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "3:UBS"
+     ]
+    },
+    {
+     "finding_id": "F-5:XLON_MD_Primary",
+     "title": "Critical alert (Feed), not acknowledged, raised 2026-11-04T07:42:18Z",
+     "state": "discrepancy",
+     "owner": "Platform Support",
+     "blocking": false,
+     "scope": "",
+     "observed": "Critical alert (Feed), not acknowledged, raised 2026-11-04T07:42:18Z",
+     "expected": "no red alert left unacknowledged (red levels: Critical, Error)",
+     "facts": [
+      {
+       "text": "Critical alert (Feed), not acknowledged, raised 2026-11-04T07:42:18Z",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "5:XLON_MD_Primary"
+     ]
+    },
+    {
+     "finding_id": "F-6b:RI-000782",
+     "title": "instruction RI-000782 (Open, ticket RISK-1043): \"Add AAPL.OQ to restricted list pending compliance review\"; CHG-20261104-0002 is not approved (no approving user); CHG-20261104-0002 is not in risk_settings_check (not entered)",
+     "state": "discrepancy",
+     "owner": "Execution desk",
+     "blocking": false,
+     "scope": "",
+     "observed": "instruction RI-000782 (Open, ticket RISK-1043): \"Add AAPL.OQ to restricted list pending compliance review\"; CHG-20261104-0002 is not approved (no approving user); CHG-20261104-0002 is not in risk_settings_check (not entered)",
+     "expected": "each instruction effective today has an approved change that was entered, and each entered change has an instruction",
+     "facts": [
+      {
+       "text": "instruction RI-000782 (Open, ticket RISK-1043): \"Add AAPL.OQ to restricted list pending compliance review\"; CHG-20261104-0002 is not approved (no approving user); CHG-20261104-0002 is not in risk_settings_check (not entered)",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "6b:RI-000782"
+     ]
+    },
+    {
+     "finding_id": "F-9:ALPHA_REV_02:EU",
+     "title": "current 0.31, previous 0.58, change 0.27",
+     "state": "discrepancy",
+     "owner": "Forecasting support",
+     "blocking": false,
+     "scope": "",
+     "observed": "current 0.31, previous 0.58, change 0.27",
+     "expected": "strength moves by at most 0.1 since the previous run",
+     "facts": [
+      {
+       "text": "current 0.31, previous 0.58, change 0.27",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "9:ALPHA_REV_02:EU"
+     ]
+    },
+    {
+     "finding_id": "F-9:ALPHA_CARRY_04:APAC",
+     "title": "current strength is empty (previous 0.36)",
+     "state": "missing_evidence",
+     "owner": "Forecasting support",
+     "blocking": false,
+     "scope": "",
+     "observed": "current strength is empty (previous 0.36)",
+     "expected": "strength moves by at most 0.1 since the previous run",
+     "facts": [
+      {
+       "text": "current strength is empty (previous 0.36)",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "9:ALPHA_CARRY_04:APAC"
+     ]
+    },
+    {
+     "finding_id": "F-9:ALPHA_VOL_03:EU",
+     "title": "ALPHA_VOL_03 EU Continuous is in the previous file but missing from the current one",
+     "state": "missing_evidence",
+     "owner": "Forecasting support",
+     "blocking": false,
+     "scope": "",
+     "observed": "ALPHA_VOL_03 EU Continuous is in the previous file but missing from the current one",
+     "expected": "strength moves by at most 0.1 since the previous run",
+     "facts": [
+      {
+       "text": "ALPHA_VOL_03 EU Continuous is in the previous file but missing from the current one",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "9:ALPHA_VOL_03:EU"
+     ]
+    },
+    {
+     "finding_id": "F-11:XTKS",
+     "title": "heartbeat 0.62, post_close, opened 465 min before capture",
+     "state": "discrepancy",
+     "owner": "Platform Support",
+     "blocking": false,
+     "scope": "",
+     "observed": "heartbeat 0.62, post_close, opened 465 min before capture",
+     "expected": "heartbeat rate of at least 0.9 once connectivity is due",
+     "facts": [
+      {
+       "text": "heartbeat 0.62, post_close, opened 465 min before capture",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "11:XTKS"
+     ]
+    },
+    {
+     "finding_id": "F-11:XPAR",
+     "title": "heartbeat 0.00 but no session row for XPAR",
+     "state": "missing_evidence",
+     "owner": "Platform Support",
+     "blocking": false,
+     "scope": "",
+     "observed": "heartbeat 0.00 but no session row for XPAR",
+     "expected": "heartbeat rate of at least 0.9 once connectivity is due",
+     "facts": [
+      {
+       "text": "heartbeat 0.00 but no session row for XPAR",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "11:XPAR"
+     ]
+    },
+    {
+     "finding_id": "F-12:APAC",
+     "title": "GoodPercentage 91.4 is below 95.0; MissingForecast 14 is above 10; ProportionOfAlphasWithBadForecasts 0.068 is above 0.05",
+     "state": "discrepancy",
+     "owner": "Forecasting support",
+     "blocking": false,
+     "scope": "",
+     "observed": "GoodPercentage 91.4 is below 95.0; MissingForecast 14 is above 10; ProportionOfAlphasWithBadForecasts 0.068 is above 0.05",
+     "expected": "good percentage at or above its threshold; missing forecasts and bad-forecast proportion at or below their maximums",
+     "facts": [
+      {
+       "text": "GoodPercentage 91.4 is below 95.0; MissingForecast 14 is above 10; ProportionOfAlphasWithBadForecasts 0.068 is above 0.05",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "12:APAC"
+     ]
+    },
+    {
+     "finding_id": "F-13:ALPHA_REV_02",
+     "title": "status Stale, strength 0.31",
+     "state": "discrepancy",
+     "owner": "Forecasting support",
+     "blocking": false,
+     "scope": "",
+     "observed": "status Stale, strength 0.31",
+     "expected": "status is one of Fresh, OK and strength is present",
+     "facts": [
+      {
+       "text": "status Stale, strength 0.31",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "13:ALPHA_REV_02"
+     ]
+    },
+    {
+     "finding_id": "F-13:ALPHA_CARRY_04",
+     "title": "status Unknown, strength (empty)",
+     "state": "missing_evidence",
+     "owner": "Forecasting support",
+     "blocking": false,
+     "scope": "",
+     "observed": "status Unknown, strength (empty)",
+     "expected": "status is one of Fresh, OK and strength is present",
+     "facts": [
+      {
+       "text": "status Unknown, strength (empty)",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "13:ALPHA_CARRY_04"
+     ]
+    },
+    {
+     "finding_id": "F-14:XTKS",
+     "title": "XTKS: post_close, opened 465 min before capture",
+     "state": "missing_evidence",
+     "owner": "Execution desk",
+     "blocking": false,
+     "scope": "",
+     "observed": "XTKS: post_close, opened 465 min before capture",
+     "expected": "optimiser result after the open",
+     "facts": [
+      {
+       "text": "XTKS: post_close, opened 465 min before capture",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "14:XTKS"
+     ]
+    },
+    {
+     "finding_id": "F-16:XTKS",
+     "title": "XTKS: post_close, opened 465 min before capture",
+     "state": "missing_evidence",
+     "owner": "Senior Execution",
+     "blocking": false,
+     "scope": "",
+     "observed": "XTKS: post_close, opened 465 min before capture",
+     "expected": "T0 desired trades after the open",
+     "facts": [
+      {
+       "text": "XTKS: post_close, opened 465 min before capture",
+       "sources": []
+      }
+     ],
+     "guesses": [],
+     "explanation": "",
+     "next_action": "Look into it.",
+     "recheck": "after the next capture",
+     "item_ids": [
+      "16:XTKS"
+     ]
+    }
+   ],
+   "drafts": [
+    {
+     "name": "Broker.md",
+     "owner": "Broker",
+     "state": "waiting",
+     "by": "",
+     "at": "",
+     "gate_closed_because": [
+      "The agent explained away 0:XHKG. A person confirms it first."
+     ],
+     "text": "# To Broker\n\nOne line. <img src=x onerror=alert(document.domain)> is text, never a picture.\n"
+    }
+   ],
+   "explanations": [
+    {
+     "item_id": "0:XHKG",
+     "engine_state": "missing_evidence",
+     "finding_id": "F-1",
+     "explanation": "The broker has not answered yet. <b>This is text</b>, never a bold word.",
+     "state": "waiting"
+    }
+   ],
+   "waiting": {
+    "drafts": [
+     "Broker.md"
+    ],
+    "explanations": [
+     "0:XHKG"
+    ]
+   },
+   "scorecard": null,
+   "next_runs": [],
+   "agent_runs": [],
+   "notes": []
+  },
+  "run": {
+   "run_id": "practice-20261104T075000Z",
+   "started_at": "2026-11-04T07:50:00Z",
+   "at": "07:45",
+   "phase": "auto",
+   "until": 6
+  },
+  "agent": {
+   "state": "not_started",
+   "reason": "The agents have not started, so these are the findings of code alone."
+  },
+  "number_check": {
+   "status": "pass",
+   "sentence": "0 of 0 citations hold.",
+   "failures": []
+  },
+  "changes": null,
+  "decide": {
+   "drafts": [
+    {
+     "name": "Broker.md",
+     "owner": "Broker",
+     "text": "# To Broker\n\nOne line. <img src=x onerror=alert(document.domain)> is text, never a picture.\n",
+     "sha256": "72ea59ee0b0af2e67b5027f8ecd0aaf1d47a2d93d1594b0df85fe6c23440defd",
+     "state": "waiting",
+     "blocked": [
+      "The agent explained away 0:XHKG. A person confirms it first."
+     ],
+     "out_of_date_note": null,
+     "decision": null,
+     "marks": null
+    }
+   ],
+   "explanations": [
+    {
+     "item_id": "0:XHKG",
+     "engine_state": "missing_evidence",
+     "finding_id": "F-1",
+     "explanation": "The broker has not answered yet. <b>This is text</b>, never a bold word.",
+     "digest": "3320eb5504d9cdc96caeca8b7ba25a43dc3eb1da674b2ae981490c1542ebe217",
+     "state": "waiting",
+     "confirmation": null
+    }
+   ]
+  },
+  "threads": [
+   {
+    "id": "T1",
+    "key": "00034567",
+    "item_ids": [
+     "2:AAPL.OQ",
+     "2b:MT-0004514",
+     "6b:RI-000782"
+    ]
+   },
+   {
+    "id": "T2",
+    "key": "ALPHA_REV_02",
+    "item_ids": [
+     "5:ALPHA_REV_02",
+     "9:ALPHA_REV_02:EU",
+     "13:ALPHA_REV_02"
+    ]
+   },
+   {
+    "id": "T3",
+    "key": "ENG-003",
+    "item_ids": [
+     "5:ENG-003",
+     "10:ENG-003"
+    ]
+   },
+   {
+    "id": "T4",
+    "key": "ALPHA_CARRY_04",
+    "item_ids": [
+     "9:ALPHA_CARRY_04:APAC",
+     "13:ALPHA_CARRY_04"
+    ]
+   },
+   {
+    "id": "T5",
+    "key": "APAC",
+    "item_ids": [
+     "11:XTKS",
+     "12:APAC"
+    ]
+   }
+  ],
+  "problems": []
+ }
+}

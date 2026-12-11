@@ -1,0 +1,10 @@
+// Everything the contract's tests take from outside this folder, in one place: the App's own client, its table of screens, its errors, and its tests'
+// way of opening the page. When a folder moves, only the paths in this file change.
+export type { Api } from '../../api/api'
+export { SCREENS } from '../../app/screens'
+export { goTo, openApp } from '../../test/open'
+export { pageOver } from '../../test/page'
+export { answer, startTool } from '../../test/screen'
+export { iAm } from '../../test/who'
+export { ApiError, plainMessage } from '@shared/api/errors'
+export { isRecord } from '@shared/api/json'

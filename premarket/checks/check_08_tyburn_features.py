@@ -4,9 +4,9 @@ Every item is passed to the agent, who compares it with context/releases.md.
 """
 from __future__ import annotations
 
-from premarket.items import key_of, make_item, scope
-from premarket.states import Facts
-from premarket.timeutil import hhmm, parse_utc
+from premarket.core.items import key_of, make_item, scope
+from premarket.core.states import Facts
+from premarket.core.timeutil import hhmm, parse_utc
 
 CHECK_ID = "8"
 NAME = "Tyburn signals and features"

@@ -1,0 +1,133 @@
+/* The App's tokens: the desk's own look (Figma "The desk's screen", frame 15:2).
+   Set by the App's page, <html data-theme="light" data-app="desk">. The App is light whatever the computer's setting; only its top bar is dark.
+   This sheet lies over the shared tokens (@shared/design/tokens.css), which Practice uses too: Practice never loads it, and the shared sheet holds
+   nothing of the App. The fonts are named first and used where the computer has them: the page fetches nothing from another host, so without
+   them the system's own fonts stand in. */
+:root[data-app="desk"] {
+  color-scheme: light;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --text-xs: 10px;   --lh-xs: 14px;
+  --text-sm: 11px;   --lh-sm: 16px;
+  --text-md: 12px;   --lh-md: 17px;
+  --text-base: 13px; --lh-base: 19px;
+  --text-lg: 14px;   --lh-lg: 20px;
+  --text-title: 16px; --lh-title: 22px;          /* the title of a card in the right column */
+  --text-xl: 18px;   --lh-xl: 24px;              /* the title of a part */
+  --text-2xl: 20px;  --lh-2xl: 26px;             /* the name of a region */
+  --text-display: 32px; --lh-display: 40px;      /* the title of a screen */
+  --text-brand: 15px;                            /* the name in the bar */
+  --text-lead: 16px; --lh-lead: 24px;            /* the sentence under it */
+  --weight-bold: 700;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* The lines of the frame, one variable for each role: a card's edge and a table's rows (#e5e3e0 in the frame), and the softer line inside a card
+     (#eeece9). The App draws no line today, so both are transparent: the owner turns them on here, in one place. */
+  --desk-line: transparent;
+  --desk-line-soft: transparent;
+  --chart-grid: #e5e3e0;                         /* the whole hours of the clock's grid: a mark of the chart, not a border */
+
+  --page: #f5f5f3;
+  --panel: #ffffff;
+  --inset: #f0efec;
+  --line: #eeece9;
+  --line-soft: #ececea;
+  --edge: #c9cecb;
+  --row-alt: #f8f7f5;
+  --lane: #f6f5f3;
+  --field-bg: #f0efec;
+  --field-bg-hover: #ececea;
+
+  --fg: #1a1a1a;
+  --fg-strong: #1a1a1a;
+  --fg-body: #4f5257;
+  --fg-cell: #2a2d2c;
+  --muted: #63666b;
+  --dim: #8a8d91;
+
+  --accent: #2663eb;
+  --accent-hi: #1e4fb8;
+  --accent-ink: #ffffff;
+  --accent-soft: #e7eefb;
+  --accent-text: #1e4fb8;
+  --pressed-bg: #edf5ff;                         /* a strip button while its panel is open (Figma 24-91, 25-58) */
+  --pressed-fg: #2663eb;
+  --focus: #2663eb;
+  --link: #1e4fb8;
+  --link-line: #9db6ef;
+
+  --btn-primary-bg: #2663eb; --btn-primary-bg-hover: #1e4fb8; --btn-primary-fg: #ffffff;
+  --btn-secondary-bg: #f0efec; --btn-secondary-bg-hover: #e5e3e0; --btn-secondary-fg: #1a1a1a;
+  --btn-ghost-bg-hover: rgba(26, 26, 26, 0.06);
+
+  --run: #2663eb;
+  --done: #14803d;
+  --wait: #cc700a;
+  --fail: #b42318;
+  --idle: #b3b6ba;
+
+  --who-code: #2663eb;
+  --who-agent: #cc700a;
+  --who-person: #14803d;
+  --who-code-bg: #e7eefb;
+  --who-agent-bg: #fff1d6;
+  --who-person-bg: #e6f6ec;
+  --who-code-faint: rgba(38, 99, 235, 0.25);     /* a step not reached yet, in the bar of the run */
+  --who-agent-faint: rgba(204, 112, 10, 0.25);
+  --who-person-faint: rgba(20, 128, 61, 0.25);
+
+  --danger: #b42318; --danger-fg: #b42318; --danger-bg: #fde8e6; --danger-ink: #ffffff;
+  --ok-bg: #e6f6ec;
+  --warn-bg: #fff1d6; --warn-fg: #8a4b00;
+  --info-bg: #e7eefb;
+
+  --st-completed: #2f9a62;          --st-completed-fg: #14803d;          --st-completed-bg: #e6f6ec;
+  --st-discrepancy: #d98a1c;        --st-discrepancy-fg: #8a4b00;        --st-discrepancy-bg: #fff1d6;
+  --st-known_explanation: #8b6fd6;  --st-known_explanation-fg: #5b3fa8;  --st-known_explanation-bg: #f1ecfb;
+  --st-not_yet_due: #b3b6ba;        --st-not_yet_due-fg: #4f5257;        --st-not_yet_due-bg: #ececea;
+  --st-not_applicable: #c9cecb;     --st-not_applicable-fg: #63666b;     --st-not_applicable-bg: #f0efec;
+  --st-missing_evidence: #4f7fe0;   --st-missing_evidence-fg: #1e4fb8;   --st-missing_evidence-bg: #e7eefb;
+  --st-technical_failure: #b42318;  --st-technical_failure-fg: #b42318;  --st-technical_failure-bg: #fde8e6;
+
+  --session: #dcefe6;               /* a market's session on its lane */
+  --session-fg: #14632f;
+  --due: rgba(242, 181, 68, 0.35);  /* the window a capture is due in */
+
+  --shadow-card: 0 1px 2px rgba(26, 26, 26, 0.05), 0 4px 16px rgba(26, 26, 26, 0.04);
+  --shadow-bar: 0 1px 3px rgba(26, 26, 26, 0.08);
+
+  --bar-bg: #1a1a1a;
+  --bar-fg: #ffffff;
+  --bar-dim: #c9cecb;
+  --bar-height: 0px;                             /* the page measures its bar and sets this, so that what it scrolls to is left this much room under the bar */
+  --bar-hover: rgba(255, 255, 255, 0.08);
+  --bar-tint-sandbox: rgba(224, 178, 90, 0.24);  /* laid over the bar in the sandbox, and over it again when the data is old */
+  --bar-tint-old: rgba(121, 174, 240, 0.20);
+  --bar-here: rgba(255, 255, 255, 0.10);
+  --bar-underline: #8fd3bf;
+  --bar-real: #14803d;
+  --bar-sandbox: #cc700a;
+  --bar-avatar: #14803d;
+  --bar-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='1' y='1' width='16' height='16' rx='5' ry='5' fill='none' stroke='%238fd3bf' stroke-width='2'/%3E%3C/svg%3E");
+  --three-bars: linear-gradient(#2663eb, #2663eb) no-repeat left / 6px 10px, linear-gradient(#cc700a, #cc700a) no-repeat center / 6px 10px, linear-gradient(#14803d, #14803d) no-repeat right / 6px 10px;
+  --dark-pill: #1a1a1a;
+  --dark-pill-dim: #c9cecb;
+
+  /* The Terminal's own greys, as the frame draws them (Figma 25:58): its panel, its title bar, a quiet word, a warning, a refusal and an answer. */
+  --term-panel: #141414;
+  --term-bar: #1f1f1f;
+  --term-quiet: #a3a7ab;
+  --term-warn: #f2b544;
+  --term-block: #ff8a80;
+  --term-answer: #e6e6e6;
+
+  --mark-code: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect x='1' y='1' width='calc(100%25 - 2px)' height='calc(100%25 - 2px)' rx='6' ry='6' fill='none' stroke='%232663eb' stroke-width='1.5'/%3E%3C/svg%3E");
+  --mark-agent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect x='1' y='1' width='calc(100%25 - 2px)' height='calc(100%25 - 2px)' rx='6' ry='6' fill='none' stroke='%23cc700a' stroke-width='1.5' stroke-dasharray='4 3'/%3E%3C/svg%3E");
+  --mark-person: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect x='1' y='1' width='calc(100%25 - 2px)' height='calc(100%25 - 2px)' rx='6' ry='6' fill='none' stroke='%2314803d' stroke-width='1.5'/%3E%3C/svg%3E");
+}

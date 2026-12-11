@@ -1,0 +1,153 @@
+{
+ "scenario": "practice",
+ "version": "97d170e1550e",
+ "run": null,
+ "steps": [
+  {
+   "n": 1,
+   "key": "trigger",
+   "name": "Start",
+   "who": "code",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 2,
+   "key": "context",
+   "name": "Market clocks",
+   "who": "code",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 3,
+   "key": "load",
+   "name": "Read the data",
+   "who": "code",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 4,
+   "key": "checks",
+   "name": "Run the checks",
+   "who": "code",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 5,
+   "key": "classify",
+   "name": "Give each item an outcome",
+   "who": "code",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 6,
+   "key": "findings",
+   "name": "Set each status",
+   "who": "code",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 7,
+   "key": "chief",
+   "name": "Lead agent",
+   "who": "agent",
+   "status": "idle",
+   "summary": "Run the checks first."
+  },
+  {
+   "n": 8,
+   "key": "investigate",
+   "name": "Helpers investigate",
+   "who": "agent",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 9,
+   "key": "correlate",
+   "name": "Link the findings",
+   "who": "agent",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 10,
+   "key": "drafts",
+   "name": "Draft the message",
+   "who": "agent",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 11,
+   "key": "cite",
+   "name": "Number check",
+   "who": "code",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 12,
+   "key": "judge",
+   "name": "Judges",
+   "who": "agent",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 13,
+   "key": "approval",
+   "name": "Approve the words",
+   "who": "person",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 14,
+   "key": "hold_or_trade",
+   "name": "Hold or trade",
+   "who": "person",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 15,
+   "key": "recheck",
+   "name": "Recheck",
+   "who": "code",
+   "status": "idle",
+   "summary": ""
+  },
+  {
+   "n": 16,
+   "key": "remember",
+   "name": "Remember",
+   "who": "code",
+   "status": "idle",
+   "summary": ""
+  }
+ ],
+ "canvas": null,
+ "markets": [],
+ "checks": [],
+ "totals": null,
+ "threads": [],
+ "findings": null,
+ "citation_check": null,
+ "drafts": [],
+ "explained": [],
+ "changes": null,
+ "scorecard": null,
+ "judge": null,
+ "path": null,
+ "history": [],
+ "agent": {
+  "state": "not_started",
+  "reason": "The agents have not started, so these are the findings of code alone."
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "method": "GET",
+ "path": "/api/processes?day=practice",
+ "status": 200,
+ "answer": {
+  "processes": [],
+  "problems": []
+ }
+}

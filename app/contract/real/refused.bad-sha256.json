@@ -1,0 +1,18 @@
+{
+ "method": "POST",
+ "path": "/api/drafts/decision",
+ "status": 400,
+ "sent": {
+  "day": "practice",
+  "draft": "Broker.md",
+  "decision": "rejected",
+  "by": "Ana Ruiz",
+  "note": "No."
+ },
+ "answer": {
+  "error": {
+   "code": "bad_sha256",
+   "message": "Say which text of the draft you read, with its digest (`sha256`). Nothing was recorded."
+  }
+ }
+}

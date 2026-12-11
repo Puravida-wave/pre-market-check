@@ -1,0 +1,26 @@
+{
+ "method": "POST",
+ "path": "/api/tests/score",
+ "status": 200,
+ "sent": {
+  "day": "practice",
+  "by": "Ana Ruiz"
+ },
+ "answer": {
+  "ok": true,
+  "report": "Scorecard: practice\nRun scored: practice-20261104T075000Z\n\nEngine check states   18/18\nEngine item states    82/82\n\nAgent: not scored (needs evals/golden/practice.agent.json and runs/practice/findings.json)\nWritten: runs/practice/scorecard.md",
+  "lines": [
+   {
+    "label": "Engine check states",
+    "got": 18,
+    "of": 18
+   },
+   {
+    "label": "Engine item states",
+    "got": 82,
+    "of": 82
+   }
+  ],
+  "process": "p3"
+ }
+}

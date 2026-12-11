@@ -1,0 +1,19 @@
+/* A table of the server's rows, and the two buttons that turn its pages. Tokens only. */
+.dx-table { width: 100%; border-collapse: collapse; font-size: var(--text-md); line-height: var(--lh-md); color: var(--fg-cell); }
+.dx-table th, .dx-table td { padding: var(--space-3) var(--space-3) var(--space-3) 0; text-align: left; vertical-align: top; }
+.dx-table thead th { padding-top: 6px; padding-bottom: var(--space-2); color: var(--muted); font-size: var(--text-sm); font-weight: var(--weight-semibold); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.dx-table tbody tr:nth-child(odd) { background: var(--row-alt); }
+.dx-table tbody th { font-size: var(--text-lg); font-weight: var(--weight-semibold); color: var(--fg); }
+.dx-table .dx-one-line { white-space: nowrap; }
+.dx-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.dx-pager { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
+.dx-pager-btn { min-height: var(--btn-h-sm); padding: 0 var(--space-3); border: none; border-radius: var(--radius-md); background: var(--btn-secondary-bg); color: var(--btn-secondary-fg); font: var(--weight-semibold) var(--text-base)/var(--lh-base) var(--font-sans); cursor: pointer; }
+.dx-pager-btn:hover { background: var(--btn-secondary-bg-hover); }
+
+/* A row that opens something: its one button (or link) is stretched over the whole row, so that the pointer and the keyboard both open it, as on Logs. Any
+   other control of the row (a button in a cell, another link) is lifted above the stretched one, so that it is still pressed by itself. */
+.dx-table tbody tr:has(.dx-row-stretch) { position: relative; }
+.dx-table tbody tr:has(.dx-row-stretch):hover { background: var(--lane); }
+.dx-row-stretch::after { content: ""; position: absolute; inset: 0; }
+.dx-row-open { display: block; padding: 0; border: none; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.dx-table tbody :is(td, th) :is(button, a):not(.dx-row-stretch) { position: relative; z-index: 1; }

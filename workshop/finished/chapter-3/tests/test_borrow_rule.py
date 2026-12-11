@@ -11,7 +11,7 @@ from __future__ import annotations
 import unittest
 
 import support
-from premarket.runner import build_evidence
+from premarket.pipeline.runner import build_evidence
 
 
 def item(bank, limit=None):

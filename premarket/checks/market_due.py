@@ -5,7 +5,7 @@ market it serves still waits (a market on holiday, or one with no session row, n
 """
 from __future__ import annotations
 
-from premarket.timeutil import hhmm
+from premarket.core.timeutil import hhmm
 
 
 def exchanges_of(engine):

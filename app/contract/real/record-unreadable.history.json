@@ -1,0 +1,242 @@
+{
+ "method": "GET",
+ "path": "/api/history?day=practice&page=1",
+ "status": 200,
+ "answer": {
+  "where": "history",
+  "intact": true,
+  "sentence": "History intact: 106 rows.",
+  "rows": 106,
+  "tables": [
+   {
+    "table": "read_receipts",
+    "rows": 22
+   },
+   {
+    "table": "runs",
+    "rows": 1
+   },
+   {
+    "table": "flags",
+    "rows": 82
+   },
+   {
+    "table": "drafts",
+    "rows": 0
+   },
+   {
+    "table": "decisions",
+    "rows": 0
+   },
+   {
+    "table": "agent_runs",
+    "rows": 0
+   },
+   {
+    "table": "agent_steps",
+    "rows": 0
+   },
+   {
+    "table": "desk_log",
+    "rows": 0
+   },
+   {
+    "table": "open_issues",
+    "rows": 1
+   },
+   {
+    "table": "feedback_cases",
+    "rows": 0
+   },
+   {
+    "table": "skill_versions",
+    "rows": 0
+   },
+   {
+    "table": "limit_changes",
+    "rows": 0
+   }
+  ],
+  "latest": [
+   {
+    "seq": 106,
+    "table": "open_issues",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "memory/practice.json#M-1",
+    "what": "open issue M-1 for practice, approved by Example only: a named person signs here, to recheck before 08:00"
+   },
+   {
+    "seq": 105,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 16 T0 desired trades: an item in state missing evidence, owner Senior Execution"
+   },
+   {
+    "seq": 104,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 16 T0 desired trades: an item in state not yet due, owner Senior Execution"
+   },
+   {
+    "seq": 103,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 16 T0 desired trades: an item in state not yet due, owner Senior Execution"
+   },
+   {
+    "seq": 102,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 16 T0 desired trades: an item in state not yet due, owner Senior Execution"
+   },
+   {
+    "seq": 101,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 14 Post-open optimiser: an item in state missing evidence, owner Execution desk"
+   },
+   {
+    "seq": 100,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 14 Post-open optimiser: an item in state not yet due, owner Execution desk"
+   },
+   {
+    "seq": 99,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 14 Post-open optimiser: an item in state not yet due, owner Execution desk"
+   },
+   {
+    "seq": 98,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 14 Post-open optimiser: an item in state not yet due, owner Execution desk"
+   },
+   {
+    "seq": 97,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 13 Alpha status: an item in state missing evidence, owner Forecasting support"
+   },
+   {
+    "seq": 96,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 13 Alpha status: an item in state completed, owner Forecasting support"
+   },
+   {
+    "seq": 95,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 13 Alpha status: an item in state discrepancy, owner Forecasting support"
+   },
+   {
+    "seq": 94,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 13 Alpha status: an item in state completed, owner Forecasting support"
+   },
+   {
+    "seq": 93,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 12 Desires and forecasts: an item in state discrepancy, owner Forecasting support"
+   },
+   {
+    "seq": 92,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 12 Desires and forecasts: an item in state completed, owner Forecasting support"
+   },
+   {
+    "seq": 91,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 12 Desires and forecasts: an item in state completed, owner Forecasting support"
+   },
+   {
+    "seq": 90,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 11 Feed health: an item in state missing evidence, owner Platform Support"
+   },
+   {
+    "seq": 89,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 11 Feed health: an item in state discrepancy, owner Platform Support"
+   },
+   {
+    "seq": 88,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 11 Feed health: an item in state completed, owner Platform Support"
+   },
+   {
+    "seq": 87,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 11 Feed health: an item in state completed, owner Platform Support"
+   },
+   {
+    "seq": 86,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 11 Feed health: an item in state completed, owner Platform Support"
+   },
+   {
+    "seq": 85,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 10 Iota and market access: an item in state completed, owner ATI"
+   },
+   {
+    "seq": 84,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 10 Iota and market access: an item in state not yet due, owner ATI"
+   },
+   {
+    "seq": 83,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 10 Iota and market access: an item in state completed, owner ATI"
+   },
+   {
+    "seq": 82,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 10 Iota and market access: an item in state completed, owner ATI"
+   }
+  ],
+  "page": 1,
+  "pages": 5,
+  "sealed": null,
+  "problems": []
+ }
+}

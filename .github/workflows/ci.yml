@@ -1,10 +1,12 @@
-# Continuous integration for the pre-market agent: five jobs, no secrets, no Claude calls.
+# Continuous integration for the pre-market agent: six jobs, no secrets, no Claude calls.
 #
-#   python   the whole test suite on the oldest and a current Python
-#   webapp   the app's typecheck, tests and build, and a check that the committed bundle is the one the source builds
+#   python   the engine's and Practice's test suite (tests/) on the oldest and a current Python
+#   webapp   Practice's typecheck, tests and build, the build of the desk App's page, and a check that each committed bundle is the
+#            one the source builds
+#   dashboard  every gate of the desk App (app/backend, app/frontend), by the same command a person runs: python3 scripts/check_dashboard.py
 #   lint     ruff, with the small rule set in ruff.toml
 #   evals    the engine on the practice day and every day that has an engine answer key (scripts/ci_evals_gate.py)
-#   ci       one result for the four above: make THIS the required check in branch protection
+#   ci       one result for the five above: make THIS the required check in branch protection
 #
 # Nothing here calls Claude or any other model: the engine and `score` are code only, `judge` and the agent are
 # not run, and no job is given a secret. Every third-party action is pinned to a full major tag.
@@ -24,7 +26,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  RUFF_VERSION: "0.17.6"            # the version ruff.toml was calibrated with. Change it together with ruff.toml.
+  RUFF_VERSION: "0.17.6"            # the version ruff.toml was calibrated with. Change it together with ruff.toml and with the ruff pin of
+                                    # app/backend/pyproject.toml, which must say the same (app/backend/tests/gates/test_ci.py holds it).
   PYTHONDONTWRITEBYTECODE: "1"      # leave the checkout as the tests found it
 
 defaults:
@@ -40,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.9", "3.11"]       # 3.9 is the floor the engine promises (premarket/ready.py); 3.11 is the DevPod
+        python: ["3.9", "3.11"]       # 3.9 is the floor the engine promises (premarket/launch/ready.py); 3.11 is the DevPod
     steps:
       - uses: actions/checkout@v7
         with:
@@ -61,9 +64,9 @@ jobs:
 
       # Every test counts: none is set apart. A test that cannot pass on a machine skips ITSELF, with a reason (the next step lists
       # them):
-      #   - running as root               tests/test_ready.py, test_server_activity.py, test_server_readiness.py. A hosted runner is not root.
-      #   - no time zone data             tests/test_schedule.py. The runner has /usr/share/zoneinfo.
-      #   - no two free ports in a row    tests/test_server_security.py.
+      #   - running as root               tests/unit/launch/test_ready.py, test_server_activity.py, test_server_readiness.py. A hosted runner is not root.
+      #   - no time zone data             tests/unit/schedule/test_schedule.py. The runner has /usr/share/zoneinfo.
+      #   - no two free ports in a row    tests/unit/practice/test_server_security.py.
       #   - Windows                       every os.name == "nt" skip. This job is Linux.
       # The terminal tests need a PTY: /dev/ptmx, shown above, is there on a hosted runner. In a container job (`container:`) it
       # can be missing: do not move this job into one.
@@ -91,13 +94,13 @@ jobs:
           test -z "$(git status --porcelain)" || { echo "::error::a test wrote into the checkout (files above)"; exit 1; }
 
   webapp:
-    name: Web app (typecheck, tests, build, bundle current)
+    name: Web apps (typecheck, tests, builds, bundles current)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
       run:
         shell: bash
-        working-directory: premarket/webapp
+        working-directory: practice-web
     steps:
       - uses: actions/checkout@v7
         with:
@@ -107,12 +110,24 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: premarket/webapp/package-lock.json
+          cache-dependency-path: |
+            app/frontend/package-lock.json
+            practice-web/package-lock.json
 
       - run: npm ci
       - run: npm run typecheck
-      - run: npm test
+      - run: npm test               # Practice's tests and the rules of the shared code (src/shared/rules)
       - run: npm run build          # tsc --noEmit, then vite build into dist/, replacing it
+
+      # The desk App's page is built here too, so that its committed bundle is held below. Its tests and rules run in the dashboard job,
+      # through the gates.
+      - name: Install the App's page packages, to build the page
+        working-directory: app/frontend
+        run: npm ci
+
+      - name: Build the App's page
+        working-directory: app/frontend
+        run: npm run build
 
       # The machines that run the app have no Node: the server serves the dist/ that is committed. So the bundle in git
       # must be the one the source builds. `git diff --exit-code` alone would miss a file the build ADDED (new hashes
@@ -121,22 +136,76 @@ jobs:
       - name: The committed bundle is the one the source builds
         working-directory: .
         run: |
-          stale="$(git status --porcelain --untracked-files=all -- premarket/webapp/dist)"
+          stale="$(git status --porcelain --untracked-files=all -- practice-web/dist)"
           if [ -n "$stale" ]; then
             echo "$stale"
-            git diff --exit-code --stat premarket/webapp/dist || true
-            echo "::error title=Stale bundle::premarket/webapp/dist is not what the source builds (files above). Run: cd premarket/webapp && npm ci && npm run build, then commit dist/, new files included."
+            git diff --stat practice-web/dist
+            echo "::error title=Stale bundle::practice-web/dist is not what the source builds (files above). Run: cd practice-web && npm ci && npm run build, then commit dist/, new files included."
             exit 1
           fi
           echo "dist/ is exactly what the source builds."
 
-      - name: Keep the rebuilt bundle, to compare with the committed one
+      # The same for the desk App, whose page is committed in app/frontend/dist and served by app/backend (scripts/check_dashboard.py
+      # does this check on your machine, into a temporary folder).
+      - name: The committed App bundle is the one the source builds
+        working-directory: .
+        run: |
+          stale="$(git status --porcelain --untracked-files=all -- app/frontend/dist)"
+          if [ -n "$stale" ]; then
+            echo "$stale"
+            git diff --stat app/frontend/dist
+            echo "::error title=Stale App bundle::app/frontend/dist is not what the source builds (files above). Run: cd app/frontend && npm ci && npm run build, then commit app/frontend/dist, new files included."
+            exit 1
+          fi
+          echo "app/frontend/dist is exactly what the source builds."
+
+      - name: Keep the rebuilt bundles, to compare with the committed ones
         if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: rebuilt-dist
-          path: premarket/webapp/dist
+          path: |
+            practice-web/dist
+            app/frontend/dist
           if-no-files-found: ignore
+
+  # The same command a person runs at the desk, so that "the same gates as CI" is true by construction (docs/dashboard/harness.md).
+  # It needs both languages, and it installs nothing itself: the packages are put here, the way the other jobs do. app/backend[dev] brings
+  # the App's server, its test tools and the pinned ruff.
+  dashboard:
+    name: Desk App (every gate of scripts/check_dashboard.py)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            app/frontend/package-lock.json
+            practice-web/package-lock.json
+
+      - name: Install the App's page packages
+        working-directory: app/frontend
+        run: npm ci
+
+      - name: Install Practice's packages, for the shared rules and its type check
+        working-directory: practice-web
+        run: npm ci
+
+      - name: Install the App's server, its test tools and ruff
+        run: python3 -m pip install -e "app/backend[dev]"
+
+      - name: Every gate
+        run: python3 scripts/check_dashboard.py
 
   lint:
     name: Lint (ruff)
@@ -188,7 +257,7 @@ jobs:
   ci:
     name: CI result
     if: always()
-    needs: [python, webapp, lint, evals]
+    needs: [python, webapp, dashboard, lint, evals]
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:

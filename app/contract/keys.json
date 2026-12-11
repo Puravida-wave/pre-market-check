@@ -1,0 +1,287 @@
+{
+ "a refusal": {"error": {"code": "*", "message": "*"}},
+ "GET /api/start": {"places": [{"id": "*", "title": "*", "sentence": "*", "url": "*", "mode?": "*"}]},
+ "GET /api/meta": {
+  "app": "*",
+  "mode": "*",
+  "day": "*",
+  "days": [{"name": "*", "about": "*", "trading_date": "*", "has_run": "*", "sample": "*"}],
+  "states": ["*"],
+  "owners|null": ["*"],
+  "roles|null": {"*": {"label": "*", "may": ["*"]}},
+  "people|null": [{"name": "*", "role": "*", "codes": "*", "set_at": "*", "story_at?": "*"}],
+  "card|null": {"owner": "*", "deputy": "*", "ready_by": "*", "if_late": "*", "delivered_to": "*"},
+  "limits|null": [{"key": "*", "label": "*", "value": "*", "unit?": "*", "set_by": "*", "set_at": "*", "story_at?": "*"}],
+  "agent_stage|null": {"enabled": "*", "reason": "*"},
+  "sandbox|null": {"made_at": "*"},
+  "problems": [{"part": "*", "sentence": "*"}]
+ },
+ "GET /api/version": {"version": "*"},
+ "GET /api/morning": {
+  "day": "*",
+  "version": "*",
+  "morning": "*",
+  "run|null": {"run_id": "*", "started_at": "*", "at": "*", "phase": "*", "until": "*"},
+  "agent": {"state": "*", "reason": "*", "at?": "*", "saved?": "*"},
+  "number_check": {"status": "*", "sentence": "*", "failures": ["*"]},
+  "changes|null": {"summary": "*", "text": "*"},
+  "decide|null": {
+   "drafts": [{
+    "name": "*", "owner": "*", "text": "*", "sha256": "*", "state": "*", "blocked": ["*"], "out_of_date_note": "*",
+    "decision|null": {"decision": "*", "by": "*", "role?": "*", "at": "*", "story_at?": "*", "note": "*", "standing": "*"},
+    "marks": "*"
+   }],
+   "explanations": [{
+    "item_id": "*", "engine_state": "*", "finding_id": "*", "explanation": "*", "digest": "*", "state": "*",
+    "confirmation|null": {"decision": "*", "by": "*", "role?": "*", "at": "*", "story_at?": "*", "note": "*", "current": "*"}
+   }]
+  },
+  "threads": [{"id": "*", "key": "*", "item_ids": ["*"]}],
+  "problems": [{"part": "*", "sentence": "*"}]
+ },
+ "GET /api/board": {
+  "at": "*",
+  "answer": "*",
+  "markets": [{
+   "mic": "*", "name": "*", "status": "*", "decidable": "*", "digest": "*",
+   "blockers": [{
+    "item": "*", "text": "*", "file": "*", "line": "*", "owner": "*", "next_step": "*", "agent_note": "*", "note_checked": "*",
+    "note_held": "*", "looked_into": "*", "blocks": "*"
+   }]
+  }],
+  "borrow": [{"bank": "*", "state": "*", "text": "*", "item_id": "*"}],
+  "decisions|null": [{"market": "*", "decision": "*", "by": "*", "at": "*", "recorded_at": "*"}],
+  "agent": {"state": "*", "reason": "*", "at?": "*", "saved?": "*"},
+  "problems": [{"part": "*", "sentence": "*"}]
+ },
+ "GET /api/overview": {
+  "day": "*", "sentence": "*", "at": "*", "as_of": "*", "next_opens": "*",
+  "regions|null": [{
+   "region": "*", "markets": [{"mic": "*", "name": "*", "open_utc": "*", "close_utc": "*", "status": "*"}],
+   "counts": [{"state": "*", "count": "*"}], "sentence": "*"
+  }],
+  "clock|null": {
+   "from": "*", "to": "*", "now": "*", "as_of": "*", "now_minute|null": "*", "as_of_minute|null": "*",
+   "hours": [{"at": "*", "label": "*", "minute": "*"}],
+   "lanes": [{"region": "*", "sessions": [{"mic": "*", "open_utc": "*", "close_utc": "*", "open_minute": "*", "close_minute": "*"}],
+              "captures": [{"mic": "*", "at": "*", "due_from": "*", "at_minute|null": "*", "due_minute|null": "*"}]}],
+   "markets|null": [{"mic": "*", "state": "*", "sentence": "*"}],
+   "unzoned|null": [{"file": "*", "line": "*", "column": "*", "value": "*"}],
+   "unzoned_total": "*"
+  },
+  "matrix|null": {
+   "totals": "*", "regions": ["*"],
+   "rows": [{"check": "*", "name": "*", "cells": [{
+    "region": "*", "counts": [{"state": "*", "count": "*"}], "line": "*", "item_ids": ["*"],
+    "items": [{"item_id": "*", "draft": "*", "blocker|null": {
+     "item": "*", "text": "*", "file": "*", "line": "*", "owner": "*", "next_step": "*", "agent_note": "*", "note_checked": "*",
+     "note_held": "*", "looked_into": "*", "blocks": "*"
+    }}],
+    "stops": ["*"]
+   }]}]
+  },
+  "borrow|null": [{"bank": "*", "state": "*", "requested": "*", "approved": "*", "share": "*", "limit": "*", "text": "*"}],
+  "run|null": {
+   "where": "*", "steps": [{"n": "*", "name": "*", "who": "*", "status": "*"}], "done": "*", "working": "*", "waiting": "*", "failed": "*",
+   "out_of_date": "*", "to_come": "*"
+  },
+  "waiting|null": [{"kind": "*", "id": "*", "name": "*", "sentence": "*"}],
+  "sources|null": [{"file": "*", "rows|null": "*", "fingerprint|null": "*", "read_as": "*", "as_of|null": "*", "arrived_at|null": "*"}],
+  "decisions|null": [{"what": "*", "decision": "*", "by": "*", "role": "*", "at": "*"}],
+  "problems": [{"part": "*", "sentence": "*"}]
+ },
+ "POST /api/board/decision": "=GET /api/board",
+ "POST /api/drafts/decision": {"ok": "*", "record": "*"},
+ "POST /api/explanations/decision": {"ok": "*", "record": "*"},
+ "GET /api/feedback": {
+  "day": "*",
+  "drafts|null": [{
+   "draft|null": "*", "decision|null": "*", "by|null": "*", "role|null": "*", "at|null": "*", "story_at?": "*", "note|null": "*", "standing": "*",
+   "out_of_date?": "*", "edited": "*", "text|null": "*"
+  }],
+  "explanations|null": [{
+   "item_id|null": "*", "finding_id|null": "*", "engine_state|null": "*", "decision|null": "*", "by|null": "*", "role|null": "*", "at|null": "*",
+   "story_at?": "*", "note|null": "*", "current": "*"
+  }],
+  "hold_or_trade|null": [{"market|null": "*", "decision|null": "*", "by|null": "*", "role|null": "*", "at|null": "*", "story_at?": "*"}],
+  "notes|null": [{
+   "id|null": "*", "about|null": {"kind": "*", "id": "*"}, "text|null": "*", "by|null": "*", "role|null": "*", "at|null": "*"
+  }],
+  "folder": {
+   "files": [{
+    "path": "*", "kind": "*", "format": "*", "bytes": "*", "modified_at": "*", "day": "*", "too_big": "*", "problem": "*"
+   }],
+   "left_out": "*"
+  },
+  "problems": [{"part": "*", "sentence": "*"}],
+  "memory|null": {
+   "example": "*",
+   "issues": [{
+    "issue_id|null": "*", "item_ids|null": ["*"], "text|null": "*", "source|null": {"file": "*", "line": "*"}, "opened_on|null": "*",
+    "recheck_before|null": "*", "approved_by|null": "*", "approved_at|null": "*"
+   }]
+  },
+  "learning": {"cases": "*", "proposals": [{"path": "*", "modified_at": "*"}]}
+ },
+ "GET /api/feedback/file": {
+  "path": "*", "kind": "*", "format": "*", "bytes": "*", "modified_at": "*", "day": "*", "document": "*", "text": "*", "too_big": "*",
+  "problem": "*"
+ },
+ "POST /api/notes": {
+  "ok": "*",
+  "note": {"id": "*", "about": {"kind": "*", "id": "*"}, "text": "*", "by": "*", "role": "*", "at": "*"}
+ },
+ "GET /api/logs": {
+  "calls|null": {
+   "events": [{"n": "*", "ts": "*", "actor": "*", "kind": "*", "text": "*", "detail": "*", "blocked": "*", "day": "*"}],
+   "read": "*", "blocked": "*", "truncated": "*", "bytes": "*", "limit_bytes": "*"
+  },
+  "agent_runs|null": [{
+   "day": "*", "mode": "*", "started_at": "*", "finished_at": "*", "outcome": "*", "duration_s": "*", "time_used": "*", "time_allowed": "*",
+   "turns": "*", "cost_usd": "*", "note": "*", "runtime": "*", "models": ["*"], "claude_code_version": "*", "session_id": "*",
+   "settings_fingerprint": "*", "limits": {"max_turns": "*", "max_minutes": "*", "max_budget_usd": "*"}
+  }],
+  "schedule|null": {"is_example": "*", "timezone": "*", "jobs": ["*"], "next": ["*"], "last": ["*"]},
+  "schedule_problem": "*",
+  "desk|null": {
+   "events": [{"ts": "*", "actor": "*", "kind": "*", "text": "*", "detail": "*", "blocked": "*", "day": "*"}],
+   "truncated": "*", "full": "*", "bytes": "*", "limit_bytes": "*"
+  },
+  "problems": [{"part": "*", "sentence": "*"}],
+  "timeline": [{
+   "n": "*", "at": "*", "source": "*", "kind": "*", "group": "*", "blocked": "*", "who": "*", "text": "*", "result": "*",
+   "step|null": {"n": "*", "name": "*"}, "reference": "*",
+   "detail|null": {"action": "*", "target": "*", "guard": "*", "receipt": "*", "used_in": "*", "read": "*"}, "ref": "*"
+  }]
+ },
+ "GET /api/logs/export": "*",
+ "GET /api/history": {
+  "where|null": "*", "intact|null": "*", "sentence|null": "*", "rows|null": "*",
+  "tables|null": [{"table": "*", "rows": "*"}],
+  "latest|null": [{"seq": "*", "table": "*", "at": "*", "source": "*", "what": "*"}],
+  "page": "*", "pages": "*",
+  "sealed|null": {"files": "*", "last_seq": "*"},
+  "problems": [{"part": "*", "sentence": "*"}]
+ },
+ "GET /api/pipeline": {
+  "day": "*",
+  "one_line": "*",
+  "where": "*",
+  "blocks": [{"id": "*", "name": "*", "steps": ["*"], "message": "*"}],
+  "steps": [{
+   "n": "*", "key": "*", "name": "*", "who": "*", "block": "*", "plain": "*", "status": "*", "summary": "*",
+   "validation?": {"check": "*", "ok": "*", "detail": "*"}, "production": "*", "dies_without": "*"
+  }],
+  "totals|null": {
+   "items": "*", "item_states": "*", "flags": "*", "checks": "*", "needs_attention": "*", "needs_agent_review": "*", "files": "*"
+  },
+  "files": [{"file": "*", "rows|null": "*", "fingerprint|null": "*", "read_as": "*", "as_of|null": "*"}],
+  "history": [{"run_id": "*", "started_at": "*", "phase": "*", "at": "*"}]
+ },
+ "GET /api/controls": {
+  "limits|null": [{
+   "key": "*", "label": "*", "value": "*", "unit?": "*", "set_by": "*", "set_at": "*", "story_at?": "*", "why": "*", "file": "*"
+  }],
+  "alert_levels|null": ["*"],
+  "blocking|null": {"markets": [{"mic": "*", "name": "*", "also": "*"}], "blocks": {"*": "*"}, "exceptions": {"*": "*"}},
+  "owners|null": [{"route": "*", "owner": "*"}],
+  "roles|null": {"*": {"label": "*", "may": ["*"]}},
+  "people|null": [{"name": "*", "role": "*", "codes": "*", "set_at": "*", "story_at?": "*"}],
+  "locked_actions|null": [{"action": "*", "hook": "*", "deny": "*"}],
+  "agent_stage|null": {"enabled": "*", "reason": "*"},
+  "run_limits|null": {"model": "*", "max_turns": "*", "max_minutes": "*", "max_budget_usd": "*"},
+  "schedule|null": {"is_example": "*", "timezone": "*", "jobs": ["*"], "next": ["*"], "last": ["*"]},
+  "schedule_problem": "*",
+  "job_card|null": {"owner": "*", "deputy": "*", "ready_by": "*", "if_late": "*"},
+  "has_answer_key": "*",
+  "problems": [{"part": "*", "sentence": "*"}],
+  "harness|null": [{"part": "*", "holds": "*", "held_by": ["*"], "ok": "*", "sentence": "*"}],
+  "agents|null": [{"name": "*", "does": "*", "model": "*", "tools": "*"}],
+  "spend|null": {
+   "budget_per_run_usd": "*", "runs": "*", "last|null": {"at": "*", "cost_usd": "*", "turns": "*", "minutes": "*", "outcome": "*"},
+   "total_usd": "*", "usage": {"state": "*", "sentence": "*"}
+  },
+  "handover|null": {"written": "*", "at": "*", "path": "*"}
+ },
+ "PUT /api/settings": {
+  "key": "*", "label": "*", "value": "*", "unit?": "*", "set_by": "*", "set_at": "*", "story_at?": "*", "why": "*", "file": "*"
+ },
+ "GET /api/evals": {
+  "day": "*",
+  "has_answer_key": "*",
+  "score|null": {"lines": [{"label": "*", "got": "*", "of": "*"}], "text": "*", "at": "*", "run_id|null": "*", "current|null": "*",
+                 "sentence": "*"},
+  "path": "*",
+  "judge": "*",
+  "number_check": {"status": "*", "sentence": "*", "failures": ["*"]},
+  "cases": [{
+   "day": "*", "about": "*", "has_run": "*", "at": "*", "has_answer_key": "*", "score_lines": "*", "item_counts": "*"
+  }],
+  "problems": [{"part": "*", "sentence": "*"}]
+ },
+ "GET /api/days/{day}/file": "*",
+ "GET /api/desk": {
+  "people": [{"name": "*", "role": "*", "codes": "*", "set_at": "*", "story_at?": "*"}],
+  "roles": {"*": {"label": "*", "may": ["*"]}},
+  "problems": [{"part": "*", "sentence": "*"}]
+ },
+ "PUT /api/desk": "=GET /api/desk",
+ "POST /api/checks": {"ok": "*", "run_id": "*", "lines": [{"n": "*", "key": "*", "summary": "*"}], "process": "*"},
+ "GET /api/agents": {
+  "day": "*", "sentence": "*", "running": "*",
+  "run|null": {"mode": "*", "started_at": "*", "finished_at": "*", "outcome": "*"},
+  "agents": [{
+   "name": "*", "role": "*", "stream": "*", "checks": [{"id": "*", "name": "*"}], "does": "*", "model": "*", "tools": "*", "skills": ["*"],
+   "judging|null": {"votes": "*", "questions": [{"id": "*", "question": "*"}]},
+   "state": "*", "handed": "*", "calls": "*", "refused": "*",
+   "last|null": {"at": "*", "text": "*", "blocked": "*"}
+  }],
+  "hooks|null": [{"event": "*", "matcher": "*", "file": "*", "timeout": "*", "walls": ["*"]}],
+  "problems": [{"part": "*", "sentence": "*"}]
+ },
+ "POST /api/agents": {"ok": "*", "started_at": "*", "limits": {"model": "*", "max_turns": "*", "max_minutes": "*", "max_budget_usd": "*"}, "process": "*"},
+ "POST /api/agents/stop": "*",
+ "POST /api/recheck": {"ok": "*", "started_at": "*", "process": "*"},
+ "GET /api/scheduler": {
+  "running": "*", "ours": "*", "started_at": "*", "started_by": "*",
+  "jobs|null": [{"name": "*", "at": "*", "steps": "*", "starts_agents": "*", "max_budget_usd": "*"}],
+  "next|null": "*", "last|null": "*", "is_example|null": "*", "timezone|null": "*", "problem": "*"
+ },
+ "POST /api/scheduler/start": {
+  "running": "*", "ours": "*", "started_at": "*", "started_by": "*",
+  "jobs|null": [{"name": "*", "at": "*", "steps": "*", "starts_agents": "*", "max_budget_usd": "*"}],
+  "next|null": "*", "last|null": "*", "is_example|null": "*", "timezone|null": "*", "problem": "*", "process": "*"
+ },
+ "POST /api/scheduler/stop": "=GET /api/scheduler",
+ "GET /api/terminal": {
+  "allowed": [{"line": "*", "what": "*"}],
+  "history|null": [{"at": "*", "by": "*", "line": "*", "allowed": "*", "sentence": "*", "exit": "*", "seconds": "*"}],
+  "claude|null": {"available": "*", "sentence": "*", "model": "*", "max_budget_usd": "*"},
+  "problems": [{"part": "*", "sentence": "*"}]
+ },
+ "POST /api/terminal": {"ok": "*", "line": "*", "exit": "*", "seconds": "*", "output": "*", "truncated": "*", "cost_usd?": "*", "process": "*"},
+ "POST /api/tests/score": {"ok": "*", "report": "*", "lines": "*", "process": "*"},
+ "POST /api/tests/path": {"ok": "*", "passed": "*", "report": "*", "result": "*", "process": "*"},
+ "POST /api/sandbox/saved-run": {"ok": "*", "loaded": ["*"], "cite_passed": "*", "path_passed": "*", "process": "*"},
+ "POST /api/sandbox/reset": {"ok": "*", "made_at": "*", "process": "*"},
+ "GET /api/processes": {
+  "processes": [{"id": "*", "kind": "*", "title": "*", "day|null": "*", "by|null": "*", "started_at": "*", "ended_at|null": "*",
+                 "seconds": "*", "state": "*", "sentence": "*",
+                 "steps|null": [{"n": "*", "name": "*", "state": "*", "summary|null": "*"}], "output_tail": ["*"], "truncated": "*"}],
+  "problems": [{"part": "*", "sentence": "*"}]
+ },
+ "GET /api/processes/{id}": {
+  "id": "*", "kind": "*", "title": "*", "day|null": "*", "by|null": "*", "started_at": "*", "ended_at|null": "*", "seconds": "*",
+  "state": "*", "sentence": "*", "steps|null": [{"n": "*", "name": "*", "state": "*", "summary|null": "*"}], "output_tail": ["*"],
+  "truncated": "*", "output": "*"
+ },
+ "GET /api/live": {
+  "day": "*", "cursor": "*",
+  "running": [{"process": "*", "kind": "*", "title": "*", "by|null": "*", "started_at": "*", "seconds": "*",
+               "step|null": {"number": "*", "of": "*", "name": "*"}, "sentence": "*", "can_stop": "*"}],
+  "lines": [{"id": "*", "at|null": "*", "process|null": "*", "source": "*", "who|null": "*", "text": "*", "tone": "*", "ref|null": "*"}],
+  "missed": "*",
+  "problems": [{"part": "*", "sentence": "*"}]
+ },
+ "GET /api/session": "*"
+}

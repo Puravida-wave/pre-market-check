@@ -1,0 +1,28 @@
+{
+ "method": "POST",
+ "path": "/api/drafts/decision",
+ "status": 200,
+ "sent": {
+  "day": "practice",
+  "draft": "Broker.md",
+  "decision": "approved",
+  "by": "Ana Ruiz",
+  "sha256": "810ec209fe3035564a1801e5a5784d9b2d96270ce0c1ff31a1e3f169b7fb9dd6",
+  "note": "Checked against the file."
+ },
+ "answer": {
+  "ok": true,
+  "record": {
+   "draft": "Broker.md",
+   "sha256": "810ec209fe3035564a1801e5a5784d9b2d96270ce0c1ff31a1e3f169b7fb9dd6",
+   "decision": "approved",
+   "by": "Ana Ruiz",
+   "role": "aomc_analyst",
+   "at": "2026-11-04T07:50:00Z",
+   "note": "Checked against the file.",
+   "story_at": "07:54",
+   "edited": false,
+   "text": null
+  }
+ }
+}

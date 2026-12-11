@@ -1,0 +1,8 @@
+{
+ "method": "GET",
+ "path": "/api/version?day=practice",
+ "status": 200,
+ "answer": {
+  "version": "000000000000"
+ }
+}

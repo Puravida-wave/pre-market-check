@@ -1,0 +1,8 @@
+/* What holds the place of words that are being read: grey blocks, still, on the light page and in the white cards. Tokens only. */
+.dx-placeholder, .dx-placeholder-screen { display: flex; flex-direction: column; gap: var(--space-3); }
+.dx-placeholder-line { display: block; height: var(--lh-md); border-radius: var(--radius-sm); background: var(--line-soft); }
+.dx-placeholder-line.w-full { width: 100%; }
+.dx-placeholder-line.w-most { width: 78%; }
+.dx-placeholder-line.w-half { width: 52%; }
+.dx-placeholder-head { width: 34%; height: var(--lh-xl); }
+.dx-placeholder-part { display: flex; flex-direction: column; gap: var(--space-3); padding: 18px var(--space-5); border-radius: var(--radius-lg); background: var(--panel); box-shadow: var(--shadow-card); }

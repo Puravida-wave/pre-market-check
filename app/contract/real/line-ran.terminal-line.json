@@ -1,0 +1,19 @@
+{
+ "method": "POST",
+ "path": "/api/terminal",
+ "status": 200,
+ "sent": {
+  "day": "practice",
+  "by": "Ana Ruiz",
+  "line": "python3 -m premarket steps"
+ },
+ "answer": {
+  "ok": true,
+  "line": "python3 -m premarket steps",
+  "exit": 0,
+  "seconds": 0.0,
+  "output": "n   block                                step                       who     command\n1   Code finds what is wrong             Start                      code    python3 -m premarket run <scenario>\n2   Code finds what is wrong             Market clocks              code    python3 -m premarket run <scenario> --until 2\n3   Code finds what is wrong             Read the data              code    python3 -m premarket run <scenario> --until 3\n4   Code finds what is wrong             Run the checks             code    python3 -m premarket run <scenario> --until 4\n5   Code finds what is wrong             Give each item an outcome  code    python3 -m premarket run <scenario> --until 5\n6   Code finds what is wrong             Set each status            code    python3 -m premarket run <scenario>\n7   The AI explains, code checks the AI  Lead agent                 agent   /premarket-run <scenario>\n8   The AI explains, code checks the AI  Helpers investigate        agent   /premarket-run <scenario>\n9   The AI explains, code checks the AI  Link the findings          agent   /premarket-run <scenario>\n10  The AI explains, code checks the AI  Draft the message          agent   /premarket-run <scenario>\n11  The AI explains, code checks the AI  Number check               code    python3 -m premarket cite <scenario>\n12  The AI explains, code checks the AI  Judges                     agent   python3 -m premarket judge <scenario>\n13  People decide, code remembers        Approve the words          person  python3 -m premarket approve <scenario> <draft> --by <name>\n14  People decide, code remembers        Hold or trade              person  the 07:55 board in the app: Hold or Trade for each due market\n15  People decide, code remembers        Recheck                    code    python3 -m premarket recheck <scenario>\n16  People decide, code remembers        Remember                   code    no command yet: a person files each case, and /extend-agent lesson helps\n",
+  "truncated": false,
+  "process": "p1"
+ }
+}

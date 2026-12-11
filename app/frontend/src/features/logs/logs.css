@@ -1,0 +1,134 @@
+/* Logs: one table of the day, a panel on the right for the row that was clicked, and the row of buttons above them. The look is the owner's Figma
+   frame 22:2. Tokens only. The App draws no border line and no outline of its own (the keyboard focus ring comes from the base sheet), so a card is
+   told apart by its shade and its shadow, a row by the faint shade of every second row, and the selected row by its tint, by its bold sentence and by
+   aria-pressed: never by colour alone. */
+
+/* ---- the row above the table ---- */
+.dx-lg-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.dx-lg-tabs { display: inline-flex; gap: 2px; padding: var(--space-1); border-radius: 10px; background: var(--line-soft); }
+.dx-lg-tab {
+  height: 36px; padding: 0 14px; border: none; border-radius: var(--radius-md); background: transparent; color: var(--fg-body);
+  font: var(--weight-regular) var(--text-base)/1 var(--font-sans); cursor: pointer;
+}
+.dx-lg-tab:hover { color: var(--fg); }
+.dx-lg-tab[aria-pressed="true"] { background: var(--panel); color: var(--fg); font-weight: var(--weight-semibold); }
+.dx-lg-key {
+  display: flex; align-items: center; gap: 6px; margin: 0; color: var(--muted);
+  font: var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-sans);
+}
+.input.dx-lg-search {
+  width: 300px; max-width: 100%; height: 40px; border-radius: var(--radius-md); background: var(--panel); box-shadow: var(--shadow-card);
+  font: var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-sans);
+}
+.input.dx-lg-search:hover { background: var(--lane); }
+.dx-lg-count { margin: 0 0 0 auto; color: var(--fg); font: var(--weight-semibold) var(--text-base)/var(--lh-base) var(--font-sans); }
+
+/* ---- the table and the panel, side by side ---- */
+.dx-lg-columns { display: flex; align-items: flex-start; gap: var(--space-5); }
+.dx-lg-card { border-radius: var(--radius-lg); background: var(--panel); box-shadow: var(--shadow-card); }
+.dx-lg-columns > .dx-part:first-child { flex: 1 1 0; min-width: 0; }
+.dx-lg-panel { display: flex; flex-direction: column; gap: 14px; flex: none; width: 400px; max-width: 100%; padding: 20px; }
+.dx-lg-panel > * { margin: 0; }
+
+/* ---- the table: six columns, the sentence takes what is left ---- */
+.dx-lg-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.dx-lg-table th, .dx-lg-table td { box-sizing: border-box; padding: 11px 6px; text-align: left; vertical-align: middle; overflow-wrap: anywhere; }
+.dx-lg-table th:first-child, .dx-lg-table td:first-child { padding-left: var(--space-2); }
+.dx-lg-table th:last-child, .dx-lg-table td:last-child { padding-right: var(--space-2); }
+.dx-lg-table th:nth-child(1) { width: 72px; }
+.dx-lg-table[data-dated] th:nth-child(1) { width: 104px; }
+.dx-lg-table th:nth-child(2) { width: 150px; }
+.dx-lg-table th:nth-child(3) { width: 74px; }
+.dx-lg-table th:nth-child(5) { width: 120px; }
+.dx-lg-table th:nth-child(6) { width: 140px; }
+.dx-lg-table thead th {
+  padding-top: 10px; padding-bottom: 10px; color: var(--muted); font: var(--weight-semibold) var(--text-sm)/var(--lh-sm) var(--font-sans);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.dx-lg-table tbody td { color: var(--fg-body); font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans); }
+.dx-lg-table tbody td.dx-lg-mono { font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-mono); }
+.dx-lg-table tbody tr:nth-child(even) td { background: var(--row-alt); }
+.dx-lg-table tbody .dx-lg-row:hover td { background: var(--lane); }
+.dx-lg-table tbody .dx-lg-row[data-selected] td { background: var(--accent-soft); }
+.dx-lg-table tbody .dx-lg-row td:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
+.dx-lg-table tbody .dx-lg-row td:last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+.dx-lg-row { position: relative; }
+/* The sentence is the row's one button; its ::after covers the row, so a click anywhere on the row is a click on it. */
+.dx-lg-pick {
+  display: block; width: 100%; padding: 0; border: none; background: transparent; color: var(--fg);
+  font: var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-sans); text-align: left; cursor: pointer;
+}
+.dx-lg-pick::after { content: ""; position: absolute; inset: 0; }
+.dx-lg-row[data-blocked] .dx-lg-pick, .dx-lg-row[data-selected] .dx-lg-pick { font-weight: var(--weight-semibold); }
+
+/* ---- the one line that says the screen follows a run ---- */
+.dx-lg-following { margin: 0; color: var(--muted); font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans); }
+
+/* ---- the history, under the table ---- */
+.dx-hs-said { color: var(--fg); font: var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-sans); }
+.dx-hs-said[data-broken] { padding: var(--space-2); background: var(--danger-bg); color: var(--danger-fg); font-weight: var(--weight-semibold); }
+
+/* ---- a result is the server's word, with a tone for the eye ---- */
+.dx-lg-result, .dx-lg-step {
+  display: inline-block; padding: 3px var(--space-2); border-radius: var(--radius); background: var(--st-not_yet_due-bg);
+  color: var(--st-not_yet_due-fg); font: var(--weight-semibold) var(--text-sm)/1.2 var(--font-sans); letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.dx-lg-result[data-tone="good"] { background: var(--st-completed-bg); color: var(--st-completed-fg); }
+.dx-lg-result[data-tone="warn"] { background: var(--st-discrepancy-bg); color: var(--st-discrepancy-fg); }
+.dx-lg-result[data-tone="info"] { background: var(--st-missing_evidence-bg); color: var(--st-missing_evidence-fg); }
+.dx-lg-result[data-tone="bad"] { background: var(--st-technical_failure-bg); color: var(--st-technical_failure-fg); }
+.dx-lg-result[data-tone="known"] { background: var(--st-known_explanation-bg); color: var(--st-known_explanation-fg); }
+
+/* ---- the panel ---- */
+.dx-lg-eyebrow {
+  color: var(--muted); font: var(--weight-semibold) var(--text-sm)/var(--lh-sm) var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase;
+}
+.dx-lg-title { color: var(--fg); font: var(--weight-semibold) var(--text-xl)/var(--lh-xl) var(--font-sans); overflow-wrap: anywhere; }
+.dx-lg-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.dx-lg-fields { border-radius: 10px; background: var(--lane); }
+.dx-lg-field { display: flex; align-items: flex-start; gap: var(--space-3); padding: 10px 14px; }
+.dx-lg-field:nth-child(even) { background: var(--row-alt); }
+.dx-lg-field:first-child { border-radius: 10px 10px 0 0; }
+.dx-lg-field:last-child { border-radius: 0 0 10px 10px; }
+.dx-lg-field dt { flex: none; width: 80px; color: var(--fg-body); font: var(--weight-semibold) var(--text-md)/var(--lh-base) var(--font-sans); }
+.dx-lg-field dd {
+  flex: 1 1 0; min-width: 0; margin: 0; color: var(--fg); font: var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.dx-lg-read {
+  padding: var(--space-3) 14px; border-radius: var(--radius-md); background: var(--dark-pill); color: var(--bar-fg);
+  font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-mono); overflow-x: auto;
+}
+.dx-lg-read > .dx-json { padding-left: 0; }
+.dx-lg-read .dx-json-key, .dx-lg-read .dx-json-null, .dx-lg-read .dx-not-recorded { color: var(--bar-dim); }
+.dx-lg-read .dx-json-val { color: var(--bar-fg); }
+.dx-lg-readfacts { display: flex; flex-direction: column; gap: var(--space-2); }
+/* A row the line read, in a panel with no card of its own: its file and line, then its fields as a table of two columns. */
+.dx-lg-cited { display: flex; flex-direction: column; gap: var(--space-2); }
+.dx-lg-where { margin: 0; color: var(--fg); font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-mono); overflow-wrap: anywhere; }
+.dx-lg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.dx-lg-said { color: var(--muted); font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-sans); }
+
+/* ---- a parsed JSON value as nested lists (the old App kept these three rules in its shell sheet) ---- */
+.dx-json { list-style: none; margin: 0; padding: 0 0 0 var(--space-4); font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-mono); }
+.dx-json-key { color: var(--muted); }
+.dx-json-null { color: var(--dim); font-style: italic; }
+.dx-json-val { color: var(--fg); overflow-wrap: anywhere; }
+
+/* ---- the buttons of the screen: the one main button is dark; Copy reference is the shared grey one; Export lifts off the page by its shadow ---- */
+.btn.dx-lg-main, .btn.dx-lg-copy, .btn.dx-lg-export {
+  height: 44px; padding: 0 14px; border-radius: var(--radius-md); font: var(--weight-semibold) var(--text-base)/1 var(--font-sans);
+  text-decoration: none;
+}
+.btn.dx-lg-main { background: var(--dark-pill); color: var(--bar-fg); }
+.btn.dx-lg-main:hover { background: var(--fg-body); }
+.btn.dx-lg-export { padding: 0 var(--space-4); background: var(--panel); color: var(--fg); box-shadow: var(--shadow-card); font-size: var(--text-lg); }
+.btn.dx-lg-export:hover { background: var(--lane); }
+
+/* ---- a narrow window stacks the panel under the table ---- */
+@media (max-width: 1100px) {
+  .dx-lg-columns { flex-direction: column; align-items: stretch; }
+  .dx-lg-panel { width: auto; }
+  .dx-lg-count { margin-left: 0; }
+}

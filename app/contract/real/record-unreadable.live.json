@@ -1,0 +1,54 @@
+{
+ "method": "GET",
+ "path": "/api/live?day=practice",
+ "status": 200,
+ "answer": {
+  "day": "practice",
+  "cursor": "c00000000.practice.0.0.0",
+  "running": [],
+  "lines": [
+   {
+    "id": "g0",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "guard",
+    "who": "premarket-run",
+    "text": "ran python3 -m premarket run practice",
+    "tone": "info",
+    "ref": "g0"
+   },
+   {
+    "id": "g196",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "guard",
+    "who": "systems-connectivity",
+    "text": "read inputs/practice/alerts_check.csv",
+    "tone": "info",
+    "ref": "g196"
+   },
+   {
+    "id": "g509",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "guard",
+    "who": "premarket-run",
+    "text": "was blocked from running python3 -m premarket approve practice Broker.md --by Ana. Only a named person approves. Ask them to decide the draft in the app, or to run `./pm approve <draft> --by <their name>`.",
+    "tone": "blocked",
+    "ref": "g509"
+   },
+   {
+    "id": "g847",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "guard",
+    "who": "premarket-run",
+    "text": "ran python3 -m premarket cite practice",
+    "tone": "info",
+    "ref": "g847"
+   }
+  ],
+  "missed": 0,
+  "problems": []
+ }
+}

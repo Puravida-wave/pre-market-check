@@ -1,0 +1,46 @@
+/* The live log: what runs now, over the lines of the log as a terminal draws them. It fills the room its parent gives it (a column with a height, as the
+   Today's sidebar is), and the lines scroll in a box of their own. Tokens only; no border line and no outline (the keyboard
+   focus ring comes from the base sheet). Every pair of text and ground here is held to AA by liveStyle.test.ts. */
+
+.dx-live { display: flex; flex: 1 1 0; flex-direction: column; gap: var(--space-3); min-height: 0; }
+
+/* ---- what runs now ---- */
+.dx-live-now { display: flex; flex: none; flex-direction: column; gap: var(--space-2); }
+.dx-live-eyebrow { margin: 0; color: var(--muted); font: var(--weight-semibold) var(--text-sm)/var(--lh-sm) var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; }
+.dx-live-list { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.dx-live-running { display: flex; flex-direction: column; gap: var(--space-1); }
+.dx-live-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.dx-live-title { min-width: 0; color: var(--fg); font: var(--weight-semibold) var(--text-base)/var(--lh-base) var(--font-sans); overflow-wrap: anywhere; }
+.dx-live-actions { display: inline-flex; flex: none; align-items: center; gap: var(--space-2); }
+.dx-live-where { margin: 0; color: var(--fg-body); font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-sans); overflow-wrap: anywhere; }
+.dx-live-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; color: var(--muted); font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-sans); }
+.dx-live-seconds { font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-mono); }
+
+/* ---- the lines: the oldest at the top, the newest at the foot ---- */
+/* A line that comes in at the foot leaves the others where they are, and a line let go at the top leaves the reader's place: the browser keeps it
+   (`overflow-anchor`). A reader at the foot is following, and the page scrolls to the newest line. */
+.dx-live-log {
+  flex: 1 1 0; min-height: 0; padding: var(--space-3); border-radius: var(--radius-md); background: var(--lane); overflow-y: auto; overflow-anchor: auto;
+  overscroll-behavior: contain;
+}
+.dx-live-lines { display: flex; flex-direction: column; }
+.dx-live-line { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-2) 0; }
+.dx-live-date { margin: var(--space-3) 0 var(--space-1); color: var(--fg-strong); font: var(--weight-bold) var(--text-md)/var(--lh-md) var(--font-sans); letter-spacing: 0.02em; }
+.dx-live-process { margin: var(--space-2) 0 0; color: var(--fg); font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans); overflow-wrap: anywhere; }
+.dx-live-time { color: var(--muted); font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-mono); }
+.dx-live-name { color: var(--fg-body); overflow-wrap: anywhere; }
+.dx-live-text { margin: 0; color: var(--fg-cell); font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-mono); overflow-wrap: anywhere; white-space: pre-wrap; }
+.dx-live-line[data-tone="failed"] .dx-live-text, .dx-live-line[data-tone="blocked"] .dx-live-text { color: var(--danger-fg); font-weight: var(--weight-semibold); }
+.dx-live-note { margin: 0; padding: var(--space-2) 0; color: var(--muted); font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-sans); }
+
+/* A line with something behind it is plain words that open it: left aligned over the width, no box of a button, its words underlined on the pointer. */
+.dx-live-pick { display: block; width: 100%; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer; }
+.dx-live-pick:hover { text-decoration: underline; text-decoration-color: var(--link-line); }
+
+/* ---- where a line comes from, in a word ---- */
+.dx-live-chip, .dx-live-tone {
+  display: inline-flex; align-items: center; padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--line-soft); color: var(--fg);
+  font: var(--weight-semibold) var(--text-sm)/var(--lh-md) var(--font-sans); white-space: nowrap;
+}
+.dx-live-chip[data-tone="allowed"], .dx-live-tone[data-tone="done"] { background: var(--session); color: var(--session-fg); }
+.dx-live-chip[data-tone="blocked"], .dx-live-tone[data-tone="blocked"], .dx-live-tone[data-tone="failed"] { background: var(--danger-bg); color: var(--danger-fg); }

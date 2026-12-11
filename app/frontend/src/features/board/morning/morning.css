@@ -1,0 +1,16 @@
+/* Your morning: four steps one under the other, each with its words and its one action. The step a person is at carries the one accent colour, and says
+   "Now" in words. Nothing moves by itself. Tokens only. */
+.dx-morning { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.dx-step { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--page); }
+.dx-step[data-now="true"] { background: var(--accent-soft); }
+.dx-step-head { display: flex; align-items: center; gap: var(--space-2); }
+.dx-step-name { color: var(--fg); font: var(--weight-semibold) var(--text-lg)/var(--lh-lg) var(--font-sans); }
+.dx-step[data-now="true"] .dx-step-name { color: var(--accent-text); }
+.dx-step-now { padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--accent); color: var(--accent-ink); font: var(--weight-semibold) var(--text-sm)/var(--lh-md) var(--font-sans); }
+.dx-step-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.dx-step-status, .dx-step-progress p, .dx-step-refusal { margin: 0; color: var(--fg-body); font: var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-sans); }
+.dx-step-refusal { color: var(--danger-fg); }
+.dx-step-action { display: inline-flex; align-items: center; gap: var(--space-2); }
+.dx-step-progress { display: flex; flex-direction: column; gap: var(--space-1); }
+.dx-bar { width: 100%; height: var(--space-2); accent-color: var(--accent-text); }
+.dx-step-markets { width: auto; }

@@ -5,8 +5,8 @@
 # string escape that does nothing) and stays out of style. There is no formatter and no line length rule: the code
 # was written to be read, and a tool must not reflow it. Widen the set one rule at a time, when the code already
 # passes it.
-target-version = "py39"          # the oldest Python the engine supports (premarket/ready.py: MINIMUM_PYTHON)
-extend-exclude = ["premarket/webapp/node_modules", "runs"]
+target-version = "py39"          # the oldest Python the engine supports (premarket/launch/ready.py: MINIMUM_PYTHON)
+extend-exclude = ["practice-web/node_modules", "app/frontend/node_modules", "runs"]
 # Keep ruff's cache out of the repo: it is full of paths that name the machine's home folder, and no file in the
 # repo may do that.
 cache-dir = "~/.cache/ruff"

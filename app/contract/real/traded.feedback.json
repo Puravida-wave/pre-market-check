@@ -1,0 +1,104 @@
+{
+ "method": "GET",
+ "path": "/api/feedback?day=practice",
+ "status": 200,
+ "answer": {
+  "day": "practice",
+  "drafts": [
+   {
+    "draft": "Execution desk.md",
+    "decision": "rejected",
+    "by": "Ana Ruiz",
+    "role": "aomc_analyst",
+    "at": "2026-11-04T07:50:00Z",
+    "story_at": "07:54",
+    "note": "Say which instruction, and since when.",
+    "standing": "current",
+    "edited": false,
+    "text": null
+   },
+   {
+    "draft": "Broker.md",
+    "decision": "approved",
+    "by": "Ana Ruiz",
+    "role": "aomc_analyst",
+    "at": "2026-11-04T07:50:00Z",
+    "story_at": "07:54",
+    "note": "Checked against the file.",
+    "standing": "current",
+    "edited": false,
+    "text": null
+   }
+  ],
+  "explanations": [],
+  "hold_or_trade": [
+   {
+    "market": "XLON",
+    "decision": "trade",
+    "by": "Tom Baker",
+    "role": "execution_trader",
+    "at": "2026-11-04T07:50:00Z",
+    "story_at": "07:55"
+   },
+   {
+    "market": "XLON",
+    "decision": "hold",
+    "by": "Tom Baker",
+    "role": "execution_trader",
+    "at": "2026-11-04T07:50:00Z",
+    "story_at": "07:55"
+   }
+  ],
+  "notes": [],
+  "folder": {
+   "files": [
+    {
+     "path": "how_the_desk_writes.md",
+     "kind": "other",
+     "format": "text",
+     "bytes": 48,
+     "modified_at": "2026-11-04T07:50:00Z",
+     "day": null,
+     "too_big": false,
+     "problem": null
+    },
+    {
+     "path": "practice/broker_draft.json",
+     "kind": "case",
+     "format": "json",
+     "bytes": 75,
+     "modified_at": "2026-11-04T07:50:00Z",
+     "day": "practice",
+     "too_big": false,
+     "problem": null
+    }
+   ],
+   "left_out": 0
+  },
+  "problems": [],
+  "memory": {
+   "example": true,
+   "issues": [
+    {
+     "issue_id": "M-1",
+     "item_ids": [
+      "3:UBS"
+     ],
+     "text": "UBS has not answered the borrow request; recheck before 08:00.",
+     "source": {
+      "file": "context/handover.md",
+      "line": 20
+     },
+     "opened_on": "2026-11-04",
+     "recheck_before": "08:00",
+     "approved_by": "Example only: a named person signs here",
+     "approved_at": "Example only"
+    }
+   ]
+  },
+  "learning": {
+   "cases": 1,
+   "proposals": []
+  }
+ }
+}

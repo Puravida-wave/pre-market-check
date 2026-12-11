@@ -1,0 +1,9 @@
+/* The file viewer. The grid, the lines and the empty tag are the design system's (panels.css); these are the App's own: the cited row, and the button
+   that opens a file. Tokens only. */
+@import '@shared/design/panels.css';
+
+.dx-row { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-3); margin: 0; }
+.dx-row dt { color: var(--muted); }
+.dx-source { display: inline-flex; align-items: center; padding: 0 var(--space-2); border: none; border-radius: var(--radius-xs); background: var(--inset); color: var(--accent-text); font: var(--weight-regular) var(--text-sm)/var(--lh-md) var(--font-mono); text-align: left; cursor: pointer; }
+.dx-source:hover { background: var(--line-soft); }
+.dx-source-plain { color: var(--muted); cursor: default; }

@@ -1,0 +1,12 @@
+{
+  "_about": "Each market's own clock: its time zone (the name the time zone database uses) and its continuous trading hours in local time. The clock report (python3 -m premarket clocks <day>) turns them into UTC on each trading date, so a change to or from summer time is followed, and compares them with the open and close in trading_hours.csv. The hours here are the exchanges' published ones, written in for the workshop: the desk confirms each line before it is relied on. A market that is not here is reported as not checked, never as matching.",
+  "markets": {
+    "XLON": {"zone": "Europe/London", "open": "08:00", "close": "16:30"},
+    "XETR": {"zone": "Europe/Berlin", "open": "09:00", "close": "17:30"},
+    "XPAR": {"zone": "Europe/Paris", "open": "09:00", "close": "17:30"},
+    "XNAS": {"zone": "America/New_York", "open": "09:30", "close": "16:00"},
+    "XNYS": {"zone": "America/New_York", "open": "09:30", "close": "16:00"},
+    "XTKS": {"zone": "Asia/Tokyo", "open": "09:00", "close": "15:30"},
+    "XHKG": {"zone": "Asia/Hong_Kong", "open": "09:30", "close": "16:00"}
+  }
+}

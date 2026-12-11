@@ -1,0 +1,71 @@
+{
+ "method": "PUT",
+ "path": "/api/desk",
+ "status": 200,
+ "sent": {
+  "name": "Ana Ruiz",
+  "role": "aomc_analyst",
+  "by": "Ana Ruiz",
+  "codes": true
+ },
+ "answer": {
+  "people": [
+   {
+    "name": "Ana Silva",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:45:00Z"
+   },
+   {
+    "name": "Ana",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:45:00Z"
+   },
+   {
+    "name": "Ben Okoye",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:45:00Z"
+   },
+   {
+    "name": "Ben",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:45:00Z"
+   },
+   {
+    "name": "Nameer Khan",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:45:00Z"
+   },
+   {
+    "name": "Ana Ruiz",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:50:00Z",
+    "story_at": "07:45"
+   }
+  ],
+  "roles": {
+   "aomc_analyst": {
+    "label": "AOMC analyst",
+    "may": [
+     "approve_drafts"
+    ]
+   },
+   "execution_trader": {
+    "label": "Execution trader",
+    "may": [
+     "decide_hold_or_trade"
+    ]
+   },
+   "engineer": {
+    "label": "Engineer",
+    "may": []
+   }
+  },
+  "problems": []
+ }
+}

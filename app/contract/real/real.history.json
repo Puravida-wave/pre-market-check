@@ -1,0 +1,34 @@
+{
+ "method": "GET",
+ "path": "/api/history?day=practice&page=1",
+ "status": 200,
+ "answer": {
+  "where": "history",
+  "intact": null,
+  "sentence": null,
+  "rows": null,
+  "tables": null,
+  "latest": null,
+  "page": 1,
+  "pages": 1,
+  "sealed": null,
+  "problems": [
+   {
+    "part": "intact",
+    "sentence": "There is no history yet: history/history.db does not exist. `python3 -m premarket history sync` makes it."
+   },
+   {
+    "part": "rows",
+    "sentence": "There is no history yet: history/history.db does not exist. `python3 -m premarket history sync` makes it."
+   },
+   {
+    "part": "tables",
+    "sentence": "There is no history yet: history/history.db does not exist. `python3 -m premarket history sync` makes it."
+   },
+   {
+    "part": "latest",
+    "sentence": "There is no history yet: history/history.db does not exist. `python3 -m premarket history sync` makes it."
+   }
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "method": "POST",
+ "path": "/api/recheck",
+ "status": 200,
+ "sent": {
+  "day": "practice",
+  "by": "Ana Ruiz"
+ },
+ "answer": {
+  "ok": true,
+  "started_at": "2026-11-04T07:50:00Z",
+  "process": "p2"
+ }
+}

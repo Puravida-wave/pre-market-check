@@ -1,0 +1,59 @@
+/* The Terminal: docked at the foot of any screen, 420 high, dark, over nothing (no scrim: the page above stays as it was). The look is the owner's Figma
+   frame 25:58. Tokens only, and no focus ring of its own: the page's base sheet draws it. It sticks to the foot of the window while the page scrolls and, at the page's end, sits under the last row instead of over
+   it. The greys are the frame's own (the --term-* tokens of the desk). No border line: the title bar is told from the lines by its shade. */
+
+.dx-tm {
+  position: sticky; bottom: 0; z-index: 5; display: flex; flex-direction: column; height: 420px; max-height: 70vh; overflow: clip;
+  background: var(--term-panel); color: var(--term-answer); box-shadow: 0 -6px 20px var(--scrim);
+}
+
+/* ---- the title bar: the name, the sentence about the guard, and the two buttons ---- */
+.dx-tm-bar {
+  display: flex; flex: none; align-items: center; gap: var(--space-4); height: 44px; padding: 0 var(--space-5) 0 var(--space-6);
+  background: var(--term-bar);
+}
+.dx-tm-bar h2 { margin: 0; color: var(--bar-fg); font: var(--weight-semibold) var(--text-base)/var(--lh-base) var(--font-sans); white-space: nowrap; }
+.dx-tm-bar p {
+  flex: 1 1 0; min-width: 0; margin: 0; color: var(--term-quiet); font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-sans);
+}
+.btn.dx-tm-btn {
+  flex: none; height: 32px; padding: 0 var(--space-3); border-radius: var(--radius); background: var(--bar-hover); color: var(--term-answer);
+  font: var(--weight-semibold) var(--text-md)/1 var(--font-sans);
+}
+.btn.dx-tm-btn:hover { background: var(--bar-here); }
+
+/* ---- the output area: mono, one line to a row, a block of lines to a command ---- */
+.dx-tm-body {
+  display: flex; flex: 1 1 0; flex-direction: column; gap: var(--space-4); min-height: 0; padding: var(--space-4) var(--space-6); overflow: auto;
+  font: var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-mono);
+}
+.dx-tm-body p, .dx-tm-body pre, .dx-tm-body ul, .dx-tm-body ol { margin: 0; }
+.dx-tm-lines { display: flex; flex-direction: column; gap: var(--space-4); padding: 0; list-style: none; }
+.dx-tm-block { display: flex; flex-direction: column; gap: 5px; margin: 0; }
+.dx-tm-typed { color: var(--bar-fg); white-space: pre-wrap; overflow-wrap: anywhere; }
+.dx-tm-said { color: var(--term-answer); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dx-tm-info { color: var(--term-quiet); }
+.dx-tm-warn { color: var(--term-warn); overflow-wrap: anywhere; }
+.dx-tm-block[data-refused] .dx-tm-said { color: var(--term-block); }
+.dx-tm-allowed { display: flex; flex-direction: column; gap: 5px; padding: 0; list-style: none; color: var(--term-answer); }
+.dx-tm-allowed li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); }
+/* A line the guard allows is a button on the dark panel: white on a shade a little lighter than the panel (15 to 1, and more under the pointer than not). */
+.dx-tm-command {
+  padding: 0 var(--space-2); border: none; border-radius: var(--radius-xs); background: var(--bar-hover); color: var(--bar-fg); font: inherit;
+  text-align: left; overflow-wrap: anywhere; cursor: pointer;
+}
+.dx-tm-command:hover { background: var(--bar-here); }
+/* A line typed before, or run here, opens what is known of it: it looks as the line did, and is told by the underline under the pointer. */
+.dx-tm-open {
+  padding: 0; border: none; background: none; color: inherit; font: inherit; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; cursor: pointer;
+}
+.dx-tm-open:hover { text-decoration: underline; }
+
+/* ---- the live prompt: the mint of the logo mark, and one input with no frame of its own ---- */
+.dx-tm-prompt { display: flex; flex: none; align-items: center; gap: var(--space-2); color: var(--bar-underline); }
+.dx-tm-prompt span:not([aria-hidden]) { color: var(--term-quiet); }
+.dx-tm-input {
+  flex: 1 1 0; min-width: 0; padding: 0; border: none; background: transparent; color: var(--bar-underline); font: inherit;
+  caret-color: var(--bar-underline);
+}
+.dx-tm-input:disabled { color: var(--term-quiet); }

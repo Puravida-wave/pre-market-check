@@ -2,6 +2,7 @@
 in the workshop's start state, and talks to it over HTTP. Nothing here touches the live repo or its runs/ folder."""
 from __future__ import annotations
 
+import contextlib
 import http.client
 import json
 import os
@@ -17,7 +18,7 @@ import urllib.request
 from pathlib import Path
 
 import support  # noqa: E402
-from premarket.server import create_server  # noqa: E402
+from premarket.practice import create_server  # noqa: E402
 
 
 def wait_for(check, timeout=10.0, pause=0.05):
@@ -49,9 +50,10 @@ class Answer:
 
 
 # What a server test needs of the repo: the engine, the config, the days, the workshop folder, the hook and the card. It does not
-# need the guides (docs/), the tests themselves or the sources of the screens, and leaving them out halves the copy.
+# need the guides (docs/), the tests themselves or the sources of the screens, and leaving them out halves the copy. It never takes
+# history/: that is the firm's own record, so a test copy starts its own.
 ANYWHERE = {"runs", "__pycache__", ".git", ".DS_Store", "node_modules", "webapp"}
-AT_THE_TOP = {"docs", "tests", "scripts"}      # only the repo's own: workshop/ keeps the test its finished chapter ships
+AT_THE_TOP = {"docs", "tests", "scripts", "history"}      # only the repo's own: workshop/ keeps the test its finished chapter ships
 
 
 def left_out(folder, names):
@@ -62,10 +64,10 @@ def left_out(folder, names):
 
 def copy_of_the_repo(target):
     """Like support.copy_repo: a copy in the workshop's start state that never has runs/. Lighter, because a server test never
-    reads docs/, tests/ or premarket/webapp/ of its copy."""
+    reads docs/, tests/ or practice-web/ of its copy."""
     import contextlib
     import io
-    from premarket import lab
+    from premarket.launch import lab
     shutil.copytree(support.REPO_ROOT, str(target), ignore=left_out)
     with contextlib.redirect_stdout(io.StringIO()):
         lab.command_workshop(Path(target), True)
@@ -74,7 +76,8 @@ def copy_of_the_repo(target):
 
 
 class Stream:
-    """A page listening to /api/events. .events is what it has heard, in order: (name, data, id)."""
+    """A page listening to /api/events. .events is what it has heard, in order: (name, data, id). .ended_by is None while the stream is
+    open and when the server ended it cleanly, and else the error that ended it: a malformed event is a json.JSONDecodeError."""
 
     def __init__(self, case, headers=None, path="/api/events"):
         self.connection = http.client.HTTPConnection("127.0.0.1", case.port, timeout=30)
@@ -84,7 +87,7 @@ class Stream:
             self.connection.putheader(key, value)
         self.connection.endheaders()
         self.response = self.connection.getresponse()
-        self.events, self.comments, self.closed = [], [], threading.Event()
+        self.events, self.comments, self.closed, self.ended_by = [], [], threading.Event(), None
         self.thread = threading.Thread(target=self._read, daemon=True)
         self.thread.start()
         case.addCleanup(self.close)
@@ -108,36 +111,28 @@ class Stream:
                 elif line == "" and name is not None:
                     self.events.append((name, data, event_id))
                     name = data = event_id = None
-        except (OSError, ValueError, http.client.HTTPException):
-            pass
+        except (OSError, ValueError, http.client.HTTPException) as problem:
+            self.ended_by = problem
         self.closed.set()
 
     def of(self, name):
         return [data for kind, data, _ in list(self.events) if kind == name]
 
     def close(self):
-        try:
+        with contextlib.suppress(OSError):
             self.connection.close()
-        except OSError:
-            pass
 
 
 # The names the tests decide drafts under. Each is registered as an AOMC analyst in the copy of the repo, as Step 0 would.
 DECIDERS = ("Ana Silva", "Ana", "Ana Ruiz", "Ben Okoye", "Ben", "Nameer Khan")
 
 
-class ServerCase(unittest.TestCase):
-    """A server on 127.0.0.1, a free port, and its own copy of the repo. self.api(...) calls it."""
+class HttpCase(unittest.TestCase):
+    """What every test of a server on 127.0.0.1 shares: calling it over HTTP, and the files of the copy of the repo it works on.
+    `default_day` is the day the helpers work on when a test names none. A subclass sets `self.app`, `self.base`, `self.port`
+    and `self.repo`."""
 
-    claude = None        # the executable the agent runner starts. None: one that does not exist.
-    interval = 0.1       # how often the watcher looks, so tests do not wait long
-
-    def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp(prefix="premarket_app_"))
-        self.addCleanup(shutil.rmtree, str(self.tmp), True)
-        self.repo = copy_of_the_repo(self.tmp / "repo")
-        self.register(*DECIDERS)
-        self.start_server()
+    default_day = "lab_day"
 
     def register(self, *names, role="aomc_analyst", codes=True):
         """Say who these people are, in the copy of the repo, as Step 0 does: only a role that may approve drafts approves them."""
@@ -145,16 +140,6 @@ class ServerCase(unittest.TestCase):
         people = json.loads(path.read_text(encoding="utf-8"))["people"] if path.is_file() else []
         people += [{"name": name, "role": role, "codes": codes, "set_at": "2026-11-04T07:45:00Z"} for name in names]
         path.write_text(json.dumps({"people": people}), encoding="utf-8")
-
-    def start_server(self, claude=None):
-        self.running = create_server(self.repo, 0, claude=claude or self.claude or str(self.tmp / "no-such-claude"),
-                                     interval=self.interval).start()
-        self.addCleanup(self.running.stop)
-        self.app = self.running.app
-        self.app.agent.signed_in = lambda program: True   # a stand-in claude is never asked who is signed in
-        self.app.agent.claude_version = lambda program: (2, 1, 300)   # nor which version it is
-        self.port = self.app.port
-        self.base = self.running.url
 
     # ---- calling the server -----------------------------------------------------------------------------
     def api(self, method, path, body=None, token=True, headers=None, content_type="application/json", raw=None):
@@ -205,44 +190,36 @@ class ServerCase(unittest.TestCase):
         finally:
             connection.close()
 
-    def settle(self, day="lab_day"):
-        """Wait until the watcher has seen the day as it is, and has told every page about it."""
-        watcher = self.app.watcher
-        wait_for(lambda: watcher._seen is not None and watcher._seen.get(day, "") == self.app.run_version(day)
-                 and day not in watcher._waiting, timeout=10, pause=0.02)
-
     # ---- the repo copy ----------------------------------------------------------------------------------
-    def run_day(self, day="lab_day", until=6, phase="auto"):
-        answer = self.post("/api/runs/%s/engine" % day, {"until": until, "phase": phase})
-        self.assertEqual(answer.status, 200, answer.text)
-        return answer.json
-
-    def evidence(self, day="lab_day"):
+    def evidence(self, day=None):
+        day = day or self.default_day
         return json.loads((self.repo / "runs" / day / "evidence.json").read_text(encoding="utf-8"))
 
-    def items(self, day="lab_day"):
-        return support.items_of(self.evidence(day))
+    def items(self, day=None):
+        return support.items_of(self.evidence(day or self.default_day))
 
-    def write_findings(self, day="lab_day"):
+    def write_findings(self, day=None):
         """A findings.json that passes every cite rule, built from the evidence sheet of the day."""
+        day = day or self.default_day
         document = support.clean_findings(self.evidence(day))
         (self.repo / "runs" / day).mkdir(parents=True, exist_ok=True)
         (self.repo / "runs" / day / "findings.json").write_text(json.dumps(document), encoding="utf-8")
         return document
 
-    def write_draft(self, name="Broker.md", text="# To Broker\n\nOne line.\n", day="lab_day"):
+    def write_draft(self, name="Broker.md", text="# To Broker\n\nOne line.\n", day=None):
+        day = day or self.default_day
         folder = self.repo / "runs" / day / "drafts"
         folder.mkdir(parents=True, exist_ok=True)
         (folder / name).write_text(text, encoding="utf-8")
         return folder / name
 
-    def passed_cite_check(self, day="lab_day", explained=()):
+    def passed_cite_check(self, day=None, explained=()):
         """What a passing cite check leaves for the files as they are now, so a draft can be approved."""
-        return support.passed_cite_check(self.repo / "runs", day, self.repo / "inputs", self.repo / "config", explained)
+        return support.passed_cite_check(self.repo / "runs", day or self.default_day, self.repo / "inputs", self.repo / "config", explained)
 
-    def copy_day(self, name="second_day", source="lab_day"):
+    def copy_day(self, name="second_day", source=None):
         """A second day in the copy of the repo: a copy of a day under another name."""
-        shutil.copytree(str(self.repo / "inputs" / source), str(self.repo / "inputs" / name))
+        shutil.copytree(str(self.repo / "inputs" / (source or self.default_day)), str(self.repo / "inputs" / name))
         return {"name": name}
 
     def all_text_under(self, folder):
@@ -263,6 +240,43 @@ class ServerCase(unittest.TestCase):
     def assertNoMachinePaths(self, text, what="the text"):
         for form in self.machine_paths():
             self.assertNotIn(form, text, "%s holds a path of this machine" % what)
+
+
+
+
+class ServerCase(HttpCase):
+    """A server on 127.0.0.1, a free port, and its own copy of the repo. self.api(...) calls it."""
+
+    claude = None        # the executable the agent runner starts. None: one that does not exist.
+    interval = 0.1       # how often the watcher looks, so tests do not wait long
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="premarket_app_"))
+        self.addCleanup(shutil.rmtree, str(self.tmp), True)
+        self.repo = copy_of_the_repo(self.tmp / "repo")
+        self.register(*DECIDERS)
+        self.start_server()
+
+    def start_server(self, claude=None):
+        self.running = create_server(self.repo, 0, claude=claude or self.claude or str(self.tmp / "no-such-claude"),
+                                     interval=self.interval).start()
+        self.addCleanup(self.running.stop)
+        self.app = self.running.app
+        self.app.agent.signed_in = lambda program: True   # a stand-in claude is never asked who is signed in
+        self.app.agent.claude_version = lambda program: (2, 1, 300)   # nor which version it is
+        self.port = self.app.port
+        self.base = self.running.url
+
+    def settle(self, day="lab_day"):
+        """Wait until the watcher has seen the day as it is, and has told every page about it."""
+        watcher = self.app.watcher
+        wait_for(lambda: watcher._seen is not None and watcher._seen.get(day, "") == self.app.run_version(day)
+                 and day not in watcher._waiting, timeout=10, pause=0.02)
+
+    def run_day(self, day="lab_day", until=6, phase="auto"):
+        answer = self.post("/api/runs/%s/engine" % day, {"until": until, "phase": phase})
+        self.assertEqual(answer.status, 200, answer.text)
+        return answer.json
 
 
 def fake_claude(folder, lines, code=0, pause=0.0, hold=False, error_text=""):

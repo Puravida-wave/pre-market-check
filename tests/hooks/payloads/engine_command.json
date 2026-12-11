@@ -1,0 +1,8 @@
+{
+  "session_id": "sample-session",
+  "permission_mode": "default",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Bash",
+  "tool_input": {"command": "python3 -m premarket run practice", "description": "Run the checks for the practice day"},
+  "tool_use_id": "toolu_sample_engine"
+}

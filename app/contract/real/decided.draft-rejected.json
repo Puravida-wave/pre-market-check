@@ -1,0 +1,28 @@
+{
+ "method": "POST",
+ "path": "/api/drafts/decision",
+ "status": 200,
+ "sent": {
+  "day": "practice",
+  "draft": "Execution desk.md",
+  "decision": "rejected",
+  "by": "Ana Ruiz",
+  "sha256": "39429657a29c8e9ad9c102b43f8b48697687dee69a3a1613f3b017860f039b46",
+  "note": "Say which instruction, and since when."
+ },
+ "answer": {
+  "ok": true,
+  "record": {
+   "draft": "Execution desk.md",
+   "sha256": "39429657a29c8e9ad9c102b43f8b48697687dee69a3a1613f3b017860f039b46",
+   "decision": "rejected",
+   "by": "Ana Ruiz",
+   "role": "aomc_analyst",
+   "at": "2026-11-04T07:50:00Z",
+   "note": "Say which instruction, and since when.",
+   "story_at": "07:54",
+   "edited": false,
+   "text": null
+  }
+ }
+}

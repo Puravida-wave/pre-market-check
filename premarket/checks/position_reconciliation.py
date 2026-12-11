@@ -6,8 +6,8 @@ works out the break and looks for a manual trade that explains it.
 """
 from __future__ import annotations
 
-from premarket.csvio import BadCell
-from premarket.states import Facts, classify
+from premarket.core.csvio import BadCell
+from premarket.core.states import Facts, classify
 
 FILES = ["position_extractor.csv", "position_epsilon.csv", "position_bookings.csv",
          "manual_trades_check.csv"]

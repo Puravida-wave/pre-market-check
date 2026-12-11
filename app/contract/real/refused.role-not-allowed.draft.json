@@ -1,0 +1,18 @@
+{
+ "method": "POST",
+ "path": "/api/drafts/decision",
+ "status": 403,
+ "sent": {
+  "day": "practice",
+  "draft": "Platform Support.md",
+  "decision": "approved",
+  "by": "Tom Baker",
+  "sha256": "e448fec38bda5c1698f64413a4e18b63d84b12c9a3f269bb1850b7b349d060e7"
+ },
+ "answer": {
+  "error": {
+   "code": "role_not_allowed",
+   "message": "Only AOMC analyst may approve or reject a draft, and Tom Baker is saved as Execution trader. Nothing was recorded."
+  }
+ }
+}

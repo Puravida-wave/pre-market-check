@@ -1,0 +1,16 @@
+{
+ "method": "POST",
+ "path": "/api/checks",
+ "status": 400,
+ "sent": {
+  "day": "practice",
+  "by": "Ana Ruiz",
+  "at": "25:99"
+ },
+ "answer": {
+  "error": {
+   "code": "bad_at",
+   "message": "The time must be written HH:MM, like 07:45."
+  }
+ }
+}

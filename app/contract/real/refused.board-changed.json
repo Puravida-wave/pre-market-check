@@ -1,0 +1,18 @@
+{
+ "method": "POST",
+ "path": "/api/board/decision",
+ "status": 409,
+ "sent": {
+  "day": "practice",
+  "market": "XLON",
+  "decision": "hold",
+  "by": "Tom Baker",
+  "digest": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ "answer": {
+  "error": {
+   "code": "board_changed",
+   "message": "London changed after you read the board. Read it again before you decide. Nothing was recorded."
+  }
+ }
+}

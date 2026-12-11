@@ -1,0 +1,18 @@
+{
+ "method": "POST",
+ "path": "/api/drafts/decision",
+ "status": 409,
+ "sent": {
+  "day": "practice",
+  "draft": "Broker.md",
+  "decision": "approved",
+  "by": "Ana Ruiz",
+  "sha256": "810ec209fe3035564a1801e5a5784d9b2d96270ce0c1ff31a1e3f169b7fb9dd6"
+ },
+ "answer": {
+  "error": {
+   "code": "approvals_unreadable",
+   "message": "The decisions on record for this day cannot be read, so nothing was recorded."
+  }
+ }
+}

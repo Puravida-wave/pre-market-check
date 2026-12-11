@@ -1,0 +1,3 @@
+/* What a screen says of its reading: when it was read, and that it is being read again. Tokens only. */
+.dx-read { display: flex; flex-direction: column; gap: var(--space-1); }
+.dx-asof { margin: 0; color: var(--muted); font-size: var(--text-md); line-height: var(--lh-md); }

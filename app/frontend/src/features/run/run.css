@@ -1,0 +1,8 @@
+/* Run: the steps as one table, a phase as a row of its own, and a step that waits for a person or failed shaded;
+   Tokens only; no border and no outline (the keyboard focus ring comes from the base sheet). */
+.dx-phase-row th { padding-top: var(--space-3); background: var(--panel); color: var(--muted); font-size: var(--text-sm); font-weight: var(--weight-semibold); letter-spacing: 0.04em; text-transform: uppercase; }
+.dx-steps-table tr[data-status="waiting"] { background: var(--accent-soft); }
+.dx-steps-table tr[data-status="failed"] { background: var(--danger-bg); }
+/* The earlier runs are a part of the card of the runs, under its table. */
+.dx-subhead { margin: var(--space-2) 0 0; color: var(--fg); font: var(--weight-semibold) var(--text-lg)/var(--lh-md) var(--font-sans); }
+.dx-part .dx-subhead { margin: var(--space-2) 0 0; }

@@ -1,0 +1,794 @@
+{
+ "method": "GET",
+ "path": "/api/live?day=practice",
+ "status": 200,
+ "answer": {
+  "day": "practice",
+  "cursor": "c00000000.practice.0.0.0",
+  "running": [],
+  "lines": [
+   {
+    "id": "g0",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "guard",
+    "who": "premarket-run",
+    "text": "ran python3 -m premarket run practice",
+    "tone": "info",
+    "ref": "g0"
+   },
+   {
+    "id": "g196",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "guard",
+    "who": "systems-connectivity",
+    "text": "read inputs/practice/alerts_check.csv",
+    "tone": "info",
+    "ref": "g196"
+   },
+   {
+    "id": "g509",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "guard",
+    "who": "premarket-run",
+    "text": "was blocked from running python3 -m premarket approve practice Broker.md --by Ana. Only a named person approves. Ask them to decide the draft in the app, or to run `./pm approve <draft> --by <their name>`.",
+    "tone": "blocked",
+    "ref": "g509"
+   },
+   {
+    "id": "g847",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "guard",
+    "who": "premarket-run",
+    "text": "ran python3 -m premarket cite practice",
+    "tone": "info",
+    "ref": "g847"
+   },
+   {
+    "id": "p1.m1",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p1",
+    "source": "process",
+    "who": null,
+    "text": "Load the saved run: started.",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p1.m2",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p1",
+    "source": "process",
+    "who": null,
+    "text": "Load the saved run: failed after 0 s. There is no saved run for practice. Nothing was loaded.",
+    "tone": "failed",
+    "ref": null
+   },
+   {
+    "id": "d0",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "someone",
+    "text": "was refused: There is no saved run for practice. Nothing was loaded.",
+    "tone": "blocked",
+    "ref": "d0"
+   },
+   {
+    "id": "d207",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "was refused: There is no run for practice yet. Run the checks first, then start the agents. Nothing was run.",
+    "tone": "blocked",
+    "ref": "d207"
+   },
+   {
+    "id": "d455",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "was refused: There is no config/schedule.json, so the desk has no schedule of its own: the jobs shown are the example's (config/schedule.example.json). Copy the example to config/schedule.json and change the copy, then start the scheduler. Nothing was started.",
+    "tone": "blocked",
+    "ref": null
+   },
+   {
+    "id": "d849",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "was refused: No run of the agents that this App started works on practice, so there is nothing to stop here.",
+    "tone": "blocked",
+    "ref": "d849"
+   },
+   {
+    "id": "d1097",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "was refused: No scheduler runs for this folder, so there is nothing to stop.",
+    "tone": "blocked",
+    "ref": null
+   },
+   {
+    "id": "d1307",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Tom Baker",
+    "text": "saved who they are: Tom Baker, Execution trader",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "d1491",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "was refused: A role is saved by the person it is about: Ana Ruiz cannot save a role for Tom Baker.",
+    "tone": "blocked",
+    "ref": null
+   },
+   {
+    "id": "d1723",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Tom Baker",
+    "text": "was refused: The role must be one of: aomc_analyst, engineer, execution_trader.",
+    "tone": "blocked",
+    "ref": null
+   },
+   {
+    "id": "d1937",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "was refused: The time must be written HH:MM, like 07:45.",
+    "tone": "blocked",
+    "ref": "d1937"
+   },
+   {
+    "id": "d2133",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "ran the checks, steps 1 to 6, for practice",
+    "tone": "info",
+    "ref": "d2133"
+   },
+   {
+    "id": "p2.m1",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "process",
+    "who": "Ana Ruiz",
+    "text": "Run the checks: started by Ana Ruiz.",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.m2",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "step",
+    "who": null,
+    "text": "Step 1 of 6, Start: started.",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.m3",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "step",
+    "who": null,
+    "text": "Step 1 of 6, Start: auto-phase run for practice, trading date 2026-11-04, every market judged at 07:45 UTC",
+    "tone": "done",
+    "ref": null
+   },
+   {
+    "id": "p2.m4",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "step",
+    "who": null,
+    "text": "Step 2 of 6, Market clocks: started.",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.m5",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "step",
+    "who": null,
+    "text": "Step 2 of 6, Market clocks: 4 markets: 3 pre-open, 1 post-close; 1 not due for connections yet",
+    "tone": "done",
+    "ref": null
+   },
+   {
+    "id": "p2.m6",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "step",
+    "who": null,
+    "text": "Step 3 of 6, Read the data: started.",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.m7",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "step",
+    "who": null,
+    "text": "Step 3 of 6, Read the data: 22 files, 105 rows, identifiers kept as text",
+    "tone": "done",
+    "ref": null
+   },
+   {
+    "id": "p2.m8",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "step",
+    "who": null,
+    "text": "Step 4 of 6, Run the checks: started.",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.m9",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "step",
+    "who": null,
+    "text": "Step 4 of 6, Run the checks: 18 checks ran in code",
+    "tone": "done",
+    "ref": null
+   },
+   {
+    "id": "p2.m10",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "step",
+    "who": null,
+    "text": "Step 5 of 6, Give each item an outcome: started.",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.m11",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "step",
+    "who": null,
+    "text": "Step 5 of 6, Give each item an outcome: 82 items: 46 completed, 8 discrepancy, 13 missing evidence, 2 known explanation, 8 not yet due, 5 not applicable",
+    "tone": "done",
+    "ref": null
+   },
+   {
+    "id": "p2.m12",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "step",
+    "who": null,
+    "text": "Step 6 of 6, Set each status: started.",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.m13",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "step",
+    "who": null,
+    "text": "Step 6 of 6, Set each status: 23 flags with file and line, 5 candidate threads -> runs/practice/evidence.md",
+    "tone": "done",
+    "ref": null
+   },
+   {
+    "id": "p2.o7",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "Pre-market checks: practice, trading date 2026-11-04",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o8",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "Markets (each judged at its own capture time)",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o9",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "XLON EU pre_open, 15 min to open",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o10",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "XETR EU pre_open, 15 min to open",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o11",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "XNAS US pre_open, 405 min to open",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o12",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "XTKS APAC post_close, opened 465 min before capture",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o13",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "Checks",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o14",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "0 Trading hours and applicability MISSING_EVIDENCE 3 of 7 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o15",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "1 Close prices MISSING_EVIDENCE 2 of 5 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o16",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "2 Positions DISCREPANCY 1 of 5 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o17",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "2b Suggested manual trades DISCREPANCY 1 of 4 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o18",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "3 Borrow MISSING_EVIDENCE 3 of 5 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o19",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "4 Order books NOT_APPLICABLE 0 of 5 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o20",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "5 Admiral alerts DISCREPANCY 3 of 5 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o21",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "6 Risk settings COMPLETED 0 of 4 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o22",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "6b Risk instructions DISCREPANCY 3 of 3 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o23",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "7 Tyburn health COMPLETED 0 of 4 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o24",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "8 Tyburn signals and features COMPLETED 4 of 4 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o25",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "9 Alpha strength DISCREPANCY 3 of 7 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o26",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "10 Iota and market access NOT_YET_DUE 1 of 4 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o27",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "11 Feed health DISCREPANCY 2 of 5 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o28",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "12 Desires and forecasts DISCREPANCY 1 of 3 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o29",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "13 Alpha status DISCREPANCY 2 of 4 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o30",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "14 Post-open optimiser MISSING_EVIDENCE 4 of 4 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o31",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "16 T0 desired trades MISSING_EVIDENCE 4 of 4 items need attention",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o32",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "Totals",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o33",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "checks: 3 completed, 8 discrepancy, 1 not_yet_due, 1 not_applicable, 5 missing_evidence",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o34",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "items: 82 (46 completed, 8 discrepancy, 2 known_explanation, 8 not_yet_due, 5 not_applicable, 13 missing_evidence)",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o35",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "37 items need attention, 6 flagged for agent review",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o36",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "Files written",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o37",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "runs/practice/evidence.json",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o38",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "runs/practice/evidence.md",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o39",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "runs/practice/evidence/systems-connectivity.json",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o40",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "runs/practice/evidence/prices-positions.json",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o41",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "runs/practice/evidence/risk-changes.json",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o42",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "runs/practice/evidence/forecasts-alphas.json",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.o43",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "output",
+    "who": null,
+    "text": "runs/practice/run.json",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "p2.m14",
+    "at": "2026-11-04T07:50:00Z",
+    "process": "p2",
+    "source": "process",
+    "who": null,
+    "text": "Run the checks: done in 0 s. The checks ran, steps 1 to 6.",
+    "tone": "done",
+    "ref": null
+   },
+   {
+    "id": "d2334",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "saved who they are: Ana Ruiz, AOMC analyst",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "d2512",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Tom Baker",
+    "text": "saved who they are: Tom Baker, Execution trader",
+    "tone": "info",
+    "ref": null
+   },
+   {
+    "id": "d2696",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Tom Baker",
+    "text": "was refused: Only AOMC analyst may approve or reject a draft, and Tom Baker is saved as Execution trader.",
+    "tone": "blocked",
+    "ref": "d2696"
+   },
+   {
+    "id": "d2942",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "someone",
+    "text": "was refused: Type your name to record a decision.",
+    "tone": "blocked",
+    "ref": "d2942"
+   },
+   {
+    "id": "d3130",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "was refused: The draft changed after you opened it. Read it again before you decide.",
+    "tone": "blocked",
+    "ref": "d3130"
+   },
+   {
+    "id": "d3354",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "was refused: Only Execution trader may decide hold or trade, and Ana Ruiz is saved as AOMC analyst.",
+    "tone": "blocked",
+    "ref": "d3354"
+   },
+   {
+    "id": "d3593",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Tom Baker",
+    "text": "was refused: New York is not due yet, so there is nothing to hold or trade yet.",
+    "tone": "blocked",
+    "ref": "d3593"
+   },
+   {
+    "id": "d3813",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "was refused: A note is 1 to 500 characters about a market, an item or a draft of the run.",
+    "tone": "blocked",
+    "ref": "d3813"
+   },
+   {
+    "id": "d4042",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "was refused: The lowest share of a borrow request you accept must be a number above 0 and up to 1, like 0.85. Use none to leave it unset.",
+    "tone": "blocked",
+    "ref": null
+   },
+   {
+    "id": "d4313",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "approved Broker.md. Nothing was sent.",
+    "tone": "info",
+    "ref": "d4313"
+   },
+   {
+    "id": "d4492",
+    "at": "2026-11-04T07:50:00Z",
+    "process": null,
+    "source": "desk",
+    "who": "Ana Ruiz",
+    "text": "rejected Execution desk.md. Nothing was sent.",
+    "tone": "info",
+    "ref": "d4492"
+   }
+  ],
+  "missed": 0,
+  "problems": []
+ }
+}

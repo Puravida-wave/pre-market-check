@@ -1,0 +1,472 @@
+{
+ "method": "GET",
+ "path": "/api/pipeline?day=practice",
+ "status": 200,
+ "answer": {
+  "day": "practice",
+  "one_line": "Code computes. The agent investigates. A person approves.",
+  "blocks": [
+   {
+    "id": 1,
+    "name": "Code finds what is wrong",
+    "steps": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "message": "No AI in this phase. By the end of step 6 every check has a state chosen by code and evidence a person can open. Nothing the AI says can change that state."
+   },
+   {
+    "id": 2,
+    "name": "The AI explains, code checks the AI",
+    "steps": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "message": "The AI takes only what code flagged, and investigates with read-only tools. Code finds every number in what it wrote in its source again, and the judges mark how the drafts read. If the AI is down, phase 1 still runs and the board still fills, and the items are marked not looked into yet."
+   },
+   {
+    "id": 3,
+    "name": "People decide, code remembers",
+    "steps": [
+     13,
+     14,
+     15,
+     16
+    ],
+    "message": "A person approves the words and a person decides hold or trade, each by name. Late news reruns the checks. Each decision is kept, and the AI never reads what the desk said about it."
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "key": "trigger",
+    "name": "Start",
+    "who": "code",
+    "status": "done",
+    "summary": "auto-phase run for practice, trading date 2026-11-04, every market judged at 07:45 UTC",
+    "validation": {
+     "check": "The run record is saved",
+     "ok": true,
+     "detail": "Run practice-20261104T075000Z is saved: it started 2026-11-04T07:50:00Z and finished 2026-11-04T07:50:00Z."
+    },
+    "block": 1,
+    "plain": "The scheduler starts the run before each open, or a named person does.",
+    "production": "A scheduler entry per market, about 60 minutes before each open, and one after it.",
+    "dies_without": "It runs only when someone remembers to open it. After a week nobody does."
+   },
+   {
+    "n": 2,
+    "key": "context",
+    "name": "Market clocks",
+    "who": "code",
+    "status": "done",
+    "summary": "4 markets: 3 pre-open, 1 post-close; 1 not due for connections yet",
+    "validation": {
+     "check": "Every market has a phase",
+     "ok": true,
+     "detail": "4 markets, each with a phase: XLON pre_open, XETR pre_open, XNAS pre_open, XTKS post_close."
+    },
+    "block": 1,
+    "plain": "Works out each market's phase on its own calendar.",
+    "production": "Exchange calendars and session times from the calendar service, not from a file.",
+    "dies_without": "It raises alarms about markets that are shut or not yet due, and people stop reading it."
+   },
+   {
+    "n": 3,
+    "key": "load",
+    "name": "Read the data",
+    "who": "code",
+    "status": "done",
+    "summary": "22 files, 105 rows, identifiers kept as text",
+    "validation": {
+     "check": "Columns and row counts match the dictionary",
+     "ok": true,
+     "detail": "22 files, 105 rows: every file has the columns the dictionary lists, and at least one row. Freshness is not checked."
+    },
+    "block": 1,
+    "plain": "Reads your tables as of 07:45 and keeps a receipt, not a copy: the file, its row count and its sha256.",
+    "production": "The 22 live extracts in place of CSV files, each with a named owner and an arrival time.",
+    "dies_without": "One wrong identifier or one blank read as zero, and its numbers cannot be trusted."
+   },
+   {
+    "n": 4,
+    "key": "checks",
+    "name": "Run the checks",
+    "who": "code",
+    "status": "done",
+    "summary": "18 checks ran in code",
+    "validation": {
+     "check": "Each check shows the rows it read",
+     "ok": true,
+     "detail": "82 items from 18 checks, and each cites the rows it read."
+    },
+    "block": 1,
+    "plain": "Counts, compares and sums.",
+    "production": "Desk-approved thresholds with their sources, and the checks reviewed against the desk's notebook.",
+    "dies_without": "The model does the arithmetic, gets it nearly right, and nobody can say when it is wrong."
+   },
+   {
+    "n": 5,
+    "key": "classify",
+    "name": "Give each item an outcome",
+    "who": "code",
+    "status": "done",
+    "summary": "82 items: 46 completed, 8 discrepancy, 13 missing evidence, 2 known explanation, 8 not yet due, 5 not applicable",
+    "validation": {
+     "check": "Every item has exactly one state, and none is skipped",
+     "ok": true,
+     "detail": "82 items, each in exactly one state, and each says which rule decided it."
+    },
+    "block": 1,
+    "plain": "Blocker, discrepancy, missing evidence, not yet due.",
+    "production": "The desk's agreement on what each of the seven states means for each check.",
+    "dies_without": "Everything is green or red. Not checked yet and could not check hide inside green."
+   },
+   {
+    "n": 6,
+    "key": "findings",
+    "name": "Set each status",
+    "who": "code",
+    "status": "done",
+    "summary": "23 flags with file and line, 5 candidate threads -> runs/practice/evidence.md",
+    "validation": {
+     "check": "Every flag cites its file and line",
+     "ok": true,
+     "detail": "23 flags, each with a file and a line."
+    },
+    "block": 1,
+    "plain": "From the desk's blocking list. The AI never sets it. Code also joins items on shared IDs here, the candidate threads.",
+    "production": "A place to keep each run's evidence that the desk can open and audit.",
+    "dies_without": "Nobody can verify what it says, so they redo the work by hand."
+   },
+   {
+    "n": 7,
+    "key": "chief",
+    "name": "Lead agent",
+    "who": "agent",
+    "status": "done",
+    "summary": "The agent wrote findings.json.",
+    "validation": {
+     "check": "The run has a time and cost limit, and the Chief has its skills",
+     "ok": true,
+     "detail": "The run stops at 100 turns, 30 minutes and $10 (agent.json), and the Chief has its 7 skills, each with the form of its answer."
+    },
+    "block": 2,
+    "plain": "Takes only what code flagged, and picks a skill for each.",
+    "production": "Claude Code access for the desk in the production environment, with the same rules and permissions.",
+    "dies_without": "It is a prompt in someone's chat window. It behaves differently for every person who tries it."
+   },
+   {
+    "n": 8,
+    "key": "investigate",
+    "name": "Helpers investigate",
+    "who": "agent",
+    "status": "done",
+    "summary": "21 open items went to 4 investigators.",
+    "validation": {
+     "check": "Every fact cites a file and line",
+     "ok": true,
+     "detail": "21 findings, and every citation names a file and a line."
+    },
+    "block": 2,
+    "plain": "Read-only. Every fact with its row, guesses labelled.",
+    "production": "Read access for the specialists to the handover notes, release list and tickets.",
+    "dies_without": "It reports numbers and leaves the looking-into to you, which was the slow part."
+   },
+   {
+    "n": 9,
+    "key": "correlate",
+    "name": "Link the findings",
+    "who": "agent",
+    "status": "done",
+    "summary": "21 findings, from 5 candidate threads.",
+    "validation": {
+     "check": "Each link between findings names its evidence",
+     "ok": true,
+     "detail": "5 threads, each member with its own sources; 0 joined findings cite a row for each item."
+    },
+    "block": 2,
+    "plain": "Flags that share one cause become one thread, on the links code made at step 6.",
+    "production": "The desk's own dependency map in place of the placeholder one.",
+    "dies_without": "Five alerts for one outage. The desk mutes it."
+   },
+   {
+    "n": 10,
+    "key": "drafts",
+    "name": "Draft the message",
+    "who": "agent",
+    "status": "done",
+    "summary": "1 draft, one per owner. Send is disabled.",
+    "validation": {
+     "check": "The owner comes from the table",
+     "ok": true,
+     "detail": "1 draft, and each owner is in the routing table."
+    },
+    "block": 2,
+    "plain": "Writes to the owner the routing table names.",
+    "production": "The real escalation routes and contacts in the routing table.",
+    "dies_without": "The right finding goes to the wrong person, or to nobody."
+   },
+   {
+    "n": 11,
+    "key": "cite",
+    "name": "Number check",
+    "who": "code",
+    "status": "done",
+    "summary": "0 of 0 citations hold.",
+    "validation": {
+     "check": "Every number matches its source",
+     "ok": true,
+     "detail": "0 of 0 citations reopened and held; no number is missing from its source."
+    },
+    "block": 2,
+    "plain": "Finds every number in the draft again in its source.",
+    "production": "Nothing new. The number check runs as it is.",
+    "dies_without": "It invents one citation, someone notices, and trust is gone for good."
+   },
+   {
+    "n": 12,
+    "key": "judge",
+    "name": "Judges",
+    "who": "agent",
+    "status": "idle",
+    "summary": "",
+    "block": 2,
+    "plain": "Each judge asks one thing of a draft: sourced, labelled, right person, clear. The marks are advice: the judge never grades numbers, states or owners.",
+    "production": "A judge step after the number check in each morning job, a rubric the desk owns, and a calibration against the desk's own labels before the marks are trusted.",
+    "dies_without": "A guess written as a fact, or a vague ask, reaches a person with nothing to warn them. The number check cannot see that."
+   },
+   {
+    "n": 13,
+    "key": "approval",
+    "name": "Approve the words",
+    "who": "person",
+    "status": "waiting",
+    "summary": "0 of 1 drafts decided by a person. 0 sent.",
+    "block": 3,
+    "plain": "AOMC approves or rejects, by name.",
+    "production": "The desk's approval step in the tool they already use, with the record kept.",
+    "dies_without": "Nobody will let it near anything outward, so it never leaves the sandbox."
+   },
+   {
+    "n": 14,
+    "key": "hold_or_trade",
+    "name": "Hold or trade",
+    "who": "person",
+    "status": "waiting",
+    "summary": "0 of 2 due markets decided by a person.",
+    "block": 3,
+    "plain": "The execution lead decides hold or trade for each due market, by name.",
+    "production": "The execution desk's own tool for the decision, with the name and the time kept on record.",
+    "dies_without": "The board says which market is ready and nobody owns the call, so it is made in a chat and leaves no record."
+   },
+   {
+    "n": 15,
+    "key": "recheck",
+    "name": "Recheck",
+    "who": "code",
+    "status": "idle",
+    "summary": "",
+    "block": 3,
+    "plain": "Late news reruns the checks. Only what changed goes on.",
+    "production": "A rerun whenever a late file or a new alert arrives, and the previous run kept.",
+    "dies_without": "Its answer is stale by the time the market opens, so it gets ignored."
+   },
+   {
+    "n": 16,
+    "key": "remember",
+    "name": "Remember",
+    "who": "code",
+    "status": "done",
+    "summary": "1 labelled case kept, which the AI never reads.",
+    "block": 3,
+    "plain": "Each decision is kept as a labelled case, which the AI never reads. An open issue a person approves goes to memory, which the AI reads tomorrow and never writes.",
+    "production": "A place the desk owns for its cases and approved open issues, where the AI may read memory and nothing else.",
+    "dies_without": "It makes the same mistake every morning, because what the desk said about yesterday's drafts goes nowhere."
+   }
+  ],
+  "where": "Step 13 of 16 waits for a person.",
+  "totals": {
+   "items": 82,
+   "item_states": {
+    "completed": 46,
+    "discrepancy": 8,
+    "known_explanation": 2,
+    "not_yet_due": 8,
+    "not_applicable": 5,
+    "missing_evidence": 13,
+    "technical_failure": 0
+   },
+   "flags": 23,
+   "checks": 18,
+   "needs_attention": 37,
+   "needs_agent_review": 6,
+   "files": 22
+  },
+  "files": [
+   {
+    "file": "alerts_check.csv",
+    "rows": 5,
+    "fingerprint": "ae8b1c183cf6",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "alpha_status_check.csv",
+    "rows": 4,
+    "fingerprint": "c2361a3c269c",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "alpha_strength_current.csv",
+    "rows": 6,
+    "fingerprint": "40681b18318c",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "alpha_strength_previous.csv",
+    "rows": 7,
+    "fingerprint": "e6ff909e1d19",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "borrow_check.csv",
+    "rows": 5,
+    "fingerprint": "abb476627491",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "close_price_check.csv",
+    "rows": 5,
+    "fingerprint": "edb4a5a5e0fe",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "feed_health_check.csv",
+    "rows": 5,
+    "fingerprint": "9c5c7ebf3a5d",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "forecast_desire_check.csv",
+    "rows": 4,
+    "fingerprint": "ae47ab2cc0e2",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "iota_engines.csv",
+    "rows": 4,
+    "fingerprint": "404ba63c3cbc",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "iota_services.csv",
+    "rows": 9,
+    "fingerprint": "02dab999f154",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "manual_trades_check.csv",
+    "rows": 4,
+    "fingerprint": "aa53615e0210",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "orderbook_check.csv",
+    "rows": 5,
+    "fingerprint": "fadea12ed6d3",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "position_bookings.csv",
+    "rows": 5,
+    "fingerprint": "35c510a248b1",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "position_epsilon.csv",
+    "rows": 5,
+    "fingerprint": "5711b85dfd23",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "position_extractor.csv",
+    "rows": 5,
+    "fingerprint": "744be61c5ef7",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "premarket_sample_sources.csv",
+    "rows": 4,
+    "fingerprint": "117cf07b782d",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "risk_instruction_changes.csv",
+    "rows": 3,
+    "fingerprint": "82767c5120a8",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "risk_instructions.csv",
+    "rows": 3,
+    "fingerprint": "73e31f8043ee",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "risk_settings_check.csv",
+    "rows": 4,
+    "fingerprint": "b7f19ee5853b",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "tfs_check.csv",
+    "rows": 4,
+    "fingerprint": "60c9761d043c",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "trading_hours.csv",
+    "rows": 5,
+    "fingerprint": "773aa5e58a24",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   },
+   {
+    "file": "tyburn_check.csv",
+    "rows": 4,
+    "fingerprint": "77883b1ee3cc",
+    "read_as": "snapshot",
+    "as_of": "07:45"
+   }
+  ],
+  "history": []
+ }
+}

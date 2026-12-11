@@ -1,0 +1,47 @@
+{
+ "method": "POST",
+ "path": "/api/checks",
+ "status": 200,
+ "sent": {
+  "day": "practice",
+  "by": "Ana Ruiz",
+  "at": "14:15"
+ },
+ "answer": {
+  "ok": true,
+  "run_id": "practice-20261104T075000Z",
+  "lines": [
+   {
+    "n": 1,
+    "key": "trigger",
+    "summary": "auto-phase run for practice, trading date 2026-11-04, every market judged at 14:15 UTC"
+   },
+   {
+    "n": 2,
+    "key": "context",
+    "summary": "4 markets: 1 pre-open, 2 in session, 1 post-close"
+   },
+   {
+    "n": 3,
+    "key": "load",
+    "summary": "22 files, 105 rows, identifiers kept as text"
+   },
+   {
+    "n": 4,
+    "key": "checks",
+    "summary": "18 checks ran in code"
+   },
+   {
+    "n": 5,
+    "key": "classify",
+    "summary": "82 items: 47 completed, 11 discrepancy, 15 missing evidence, 2 known explanation, 2 not yet due, 5 not applicable"
+   },
+   {
+    "n": 6,
+    "key": "findings",
+    "summary": "28 flags with file and line, 5 candidate threads -> runs/practice/evidence.md"
+   }
+  ],
+  "process": "p5"
+ }
+}

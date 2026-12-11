@@ -443,7 +443,7 @@ The session is the easy part. What decides whether this agent is used is the wee
 
 - Collect the handover package from every team: the reviewed branch in the team repo,
   `runs/handover.md`, `runs/usage.md` and the job card, `agent.json`. `runs/` is not in git, so
-  the two notes come with the branch, not in it. The handover lists what each of the 13 steps needs
+  the two notes come with the branch, not in it. The handover lists what each of the 16 steps needs
   before it can run for real, every placeholder number, and the next actions. Our follow-on support
   starts from these packages. Nothing is deployed in the session: Engineering deploys the agent
   later, on the firm's own platform.

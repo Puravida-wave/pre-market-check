@@ -1,0 +1,17 @@
+/* Settings: each part a card with its table, and the card of who owns the morning beside them. The form that sets a limit opens in a dialog of its own.
+   Tokens only. A wall that is down is told by its word ("Down") and by its tint, never by colour alone. */
+.dx-limit-form { display: flex; flex-direction: column; gap: var(--space-3); }
+.dx-limit-form p { margin: 0; }
+.dx-check-step { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; border: none; }
+.dx-check-step p { margin: 0; }
+.dx-check-step legend { padding: 0; font-weight: var(--weight-semibold); color: var(--fg-strong); }
+.dx-saved:empty { display: none; }
+.dx-saved { display: inline-block; padding: var(--space-1) var(--space-3); border-radius: var(--radius); background: var(--ok-bg); color: var(--fg); }
+.dx-limit-refused { display: inline-block; padding: var(--space-1) var(--space-3); border-radius: var(--radius); background: var(--danger-bg); color: var(--danger-fg); }
+.dx-wall { display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-2); border-radius: var(--radius-sm); background: var(--ok-bg); font-weight: var(--weight-semibold); white-space: nowrap; }
+.dx-wall[data-ok="false"] { background: var(--danger-bg); color: var(--danger-fg); }
+.dx-link-button { padding: 0; border: none; background: none; color: var(--link); font: inherit; font-weight: var(--weight-semibold); text-decoration: underline; text-decoration-color: var(--link-line); text-underline-offset: 3px; cursor: pointer; }
+.dx-card-lines { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-3); margin: 0; }
+.dx-card-lines > div { display: contents; }
+.dx-card-lines dt { color: var(--muted); }
+.dx-card-lines dd { margin: 0; overflow-wrap: anywhere; }

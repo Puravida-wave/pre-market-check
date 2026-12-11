@@ -31,7 +31,10 @@ A day is a name like `practice`: letters, digits and underscore. It is never a p
 
 | Shortcut | What it does | The full command |
 |---|---|---|
+| `./pm start [--real] [--day D]` | Starts Practice (the workshop app) and the desk dashboard together, and opens the dashboard's first page in your browser: it asks where you want to work. Two addresses are printed, one for each. Without `--real` the dashboard works on a throwaway copy, and nothing you press reaches the repo. With `--real` what you decide goes on the repo's own record. `--port` is the dashboard's port. Ctrl+C, a kill or a closed terminal stops both, and no copy is left. It builds the page first, and prints the build command, when `app/frontend/dist/index.html` is missing or older than the page's sources (`src/`, `index.html`, `package.json`, the Vite config); without Node.js it starts with the build there is, or says to install Node.js when there is none. | `python3 -m premarket start`, after `PYTHONPATH=app/backend:. python3 -m desk_dev.build` (which runs `cd app/frontend && npm run build`) when the page is stale |
 | `./pm app` | Opens the app in your browser. Ctrl+C stops it. | `python3 -m premarket app` |
+| `./pm dashboard [--real] [--day D]` | Opens the desk dashboard in your browser: the morning, the logs and what the desk said. Without `--real` it works on a throwaway copy, and nothing you press reaches the repo. With `--real` what you decide goes on the repo's own record. Ctrl+C stops it. | `python3 -m premarket dashboard` |
+| `./pm dev [--real] [--day D]` | For building the App: starts the App's server, which restarts when a Python file is written, and the page's dev server together in this terminal, each line starting `[api]` or `[web]`, and prints the address to open (`http://127.0.0.1:5180`). The ports are 8810 for the server (`DESK_API_PORT`) and 5180 for the page (`DESK_DEV_PORT`); it never uses 8800 or 8765, and a port that is taken is refused with a sentence, not moved. It checks Python's packages, Node.js, npm and the page's packages first, and if one is missing it says the command to run and starts nothing. Without `--real` the App works on a throwaway copy. Ctrl+C or a kill stops both; if one stops on its own, the other is stopped and it ends with the reason. On macOS and Linux; Windows is not supported, and it says so. | `PYTHONPATH=app/backend:. python3 -m desk_dev` |
 | `./pm ready` | Says whether this laptop is set for the session: Python, Claude Code and its version (2.1.284 or later, because the pinned models need it; an older one gets the installer command to run, and nothing is installed), whether it is signed in (`claude auth status`, no model call), the model the job card pins for a run, the guard hook, and the practice morning. Changes nothing. | `python3 -m premarket ready` |
 
 ### Run the morning
@@ -41,9 +44,10 @@ A day is a name like `practice`: letters, digits and underscore. It is never a p
 | `./pm morning [day] [--sdk]` | Runs, then the agent, then the cite check. Stops at the first problem and says which step and what to do. Ends with what waits for a person. | the three commands below, in order |
 | `./pm run [day] [--at HH:MM]` | The code runs every check and writes the evidence sheet. With `--at`, every market is judged at that time of day. | `python3 -m premarket run <day> [--at HH:MM]` |
 | `./pm naive [day]` | The one-script alert check from the desk's notebook. It says London is ready, or shows the alerts it matched. It does not say what it read. | `python3 -m premarket naive <day>` |
-| `./pm agent [day] [--sdk]` | The agent investigates and writes its findings and drafts. Between 2 and 15 minutes. Ctrl+C stops it. With `--sdk`, Python starts it through the Claude Agent SDK instead of Claude Code (see `docs/sdk.md`). | `claude -p "/premarket-run <day>" --output-format stream-json --verbose --setting-sources project --strict-mcp-config --permission-mode dontAsk --allowedTools ... --model claude-opus-5-5 --max-turns 100 --max-budget-usd 10` (the project's settings only, no connector the project did not name and nothing that no rule allows; the model and the limits are the job card's; `./pm agent` prints the whole command), or with `--sdk` `python3 -m premarket.agent_sdk <day>` |
+| `./pm clocks [day]` | Is each market's session on its own clock, summer time included, and does every time in the day's files say its time zone? Only reads. Exits 1 when anything differs, is not checked or has no zone. | `python3 -m premarket clocks <day>` |
+| `./pm agent [day] [--sdk]` | The agent investigates and writes its findings and drafts. Between 2 and 15 minutes. Ctrl+C stops it. With `--sdk`, Python starts it through the Claude Agent SDK instead of Claude Code (see `docs/sdk.md`). | `claude -p "/premarket-run <day>" --output-format stream-json --verbose --setting-sources project --strict-mcp-config --permission-mode dontAsk --allowedTools ... --model claude-opus-5-5 --max-turns 100 --max-budget-usd 10` (the project's settings only, no connector the project did not name and nothing that no rule allows; the model and the limits are the job card's; `./pm agent` prints the whole command), or with `--sdk` `python3 -m premarket.launch.agent_sdk <day>` |
 | `./pm cite [day]` | Code checks every quote in the findings against the files. | `python3 -m premarket cite <day>` |
-| `./pm recheck [day] [--sdk]` | After new files arrive, the agent runs again and reads only what changed. | `claude -p "/premarket-run recheck <day>" --output-format stream-json --verbose --setting-sources project --strict-mcp-config --permission-mode dontAsk --allowedTools ... --model claude-opus-5-5 --max-turns 100 --max-budget-usd 10`, or with `--sdk` `python3 -m premarket.agent_sdk <day> --recheck` |
+| `./pm recheck [day] [--sdk]` | After new files arrive, the agent runs again and reads only what changed. | `claude -p "/premarket-run recheck <day>" --output-format stream-json --verbose --setting-sources project --strict-mcp-config --permission-mode dontAsk --allowedTools ... --model claude-opus-5-5 --max-turns 100 --max-budget-usd 10`, or with `--sdk` `python3 -m premarket.launch.agent_sdk <day> --recheck` |
 
 ### One clock for every market
 
@@ -78,7 +82,7 @@ not depend on the model set in your own Claude Code, and it does not go on for e
 failure and says which limit and where to raise it. The agent is started as a run nobody watches, so it does not start when the
 guard hook or the stop check does not hold (`./pm ready` says why), and it cannot change the job card.
 
-Every way of starting the agent keeps the stage tight the same way, from `premarket/agent_run.py`: only the four named helpers (the
+Every way of starting the agent keeps the stage tight the same way, from `premarket/agent/run.py`: only the four named helpers (the
 built-in ones are off), a helper cannot start a helper, at most four helpers work at once, no dynamic workflows, no forks, and
 Claude Code's automatic memory is off. They are passed in the environment of the run, not left to the project's settings, which
 wait until a person trusts the folder, and the same deny rules are in `.claude/settings.json`. The agent is never started in bare
@@ -106,6 +110,8 @@ notes whether it is there. The rules and the guard hook are the same. `docs/sdk.
 | `./pm approve DRAFT --by NAME` | Approves the exact text of a draft. Nothing is sent. | `python3 -m premarket approve <day> <draft> --by NAME` |
 | `./pm reject DRAFT --by NAME --why "reason"` | Rejects a draft and keeps the reason. Always allowed. | `python3 -m premarket approve <day> <draft> --by NAME --reject --note "reason"` |
 | `./pm set KEY VALUE --by NAME [--why "reason"]` | Sets a limit the desk owns, under your name. | `python3 -m premarket set KEY VALUE --by NAME [--why "reason"]` |
+| `./pm skill accept SKILL --because PROPOSAL --by NAME` | After you have changed a skill by hand: runs the eval gate, and only when it passes records the skill's new version in `runs/skill_versions.jsonl`, with the proposal, what the tests said, your name and your role. It refuses when nothing changed since the version accepted last, and when you have not said who you are in the app (Step 0). Any person saved there may accept: `config/desk.json` gives no role a permission for it. | `python3 -m premarket skill accept SKILL --because PROPOSAL --by NAME` |
+| `./pm skill versions [SKILL]` | Lists the accepted versions of a skill (of every skill without a name), newest first, and marks the version the files have now, or says they are not accepted yet. Only looks. | `python3 -m premarket skill versions [SKILL]` |
 
 Deciding is always a person's step:
 
@@ -183,6 +189,26 @@ finished rule back.
 | `./pm handover` | Writes the note for the people who run it for real. | `python3 -m premarket handover` |
 | `./pm schedule ...` | The local scheduler, below. | `python3 -m premarket schedule ...` |
 | `./pm export [day] [--json]` | Pulls the morning for other tools: the markets, the items, the findings, the drafts, what waits for a person, the score, the last run of the agent through the SDK and the next runs. Only reads. With `--json` it is one JSON document. | `python3 -m premarket export <day> [--json]` |
+| `./pm history sync` | Adds to the history database what `runs/`, `memory/` and `config/` hold now, and a receipt of each notes file (never what a note says), and says how many rows it added. Run again, it adds nothing. A person's tool: the agent cannot run it. | `python3 -m premarket history sync` |
+| `./pm history verify` | Says "History intact: N rows.", or the first row where the history breaks, and exits 1. | `python3 -m premarket history verify` |
+| `./pm history seal` | Writes the rows added since the last seal to a new file that is never changed, to be copied to write-once storage. | `python3 -m premarket history seal` |
+
+### The history
+
+`./pm history sync|verify|seal` keep the app's records in a database that only takes new rows. `./pm run`, `recheck`, `approve`,
+`confirm`, `set` and `skill accept`, and every job of the scheduler, add what they wrote to the history when they are done, so a person does not have to. The files under `runs/` stay as they are. The history is a second copy that the database refuses to change: it
+takes new rows only, each row holds the fingerprint of the row before it, and a record that a re-run rewrote is added again as
+a new row that says which row it stands in for. It never holds the client's own rows, only the receipt for each file read and its
+fingerprint. If the history cannot be updated, the command says so on its own error line, still gives its own result, and
+`./pm history sync` catches up once it is put right. Where it lives is `config/history.json`. How it is kept for years, and how it
+moves to the firm's own database, is in `docs/production-guide.md`.
+
+```
+./pm history sync       Added 20 rows to the history (read receipts 2, runs 1, flags 2, ...). It now holds 20 rows.
+./pm history verify     History intact: 20 rows.
+./pm history seal       Sealed rows 1 to 20 (20 rows) in history/sealed/0000000001-0000000020.jsonl. The file is never
+                        changed: copy it to write-once storage.
+```
 
 `./pm help NAME` shows the full command and one line on what it does. A word it does not know gets the
 menu and a "did you mean".
@@ -190,7 +216,7 @@ menu and a "did you mean".
 ## The scheduler
 
 The scheduler runs the morning by itself at set times, on your own machine. It is step 1 of the
-workflow, the trigger, so the agent runs without anyone remembering to start it.
+workflow, the start (the scheduler, or a named person), so the agent runs without anyone remembering to start it.
 
 ### Set the times
 
@@ -283,7 +309,7 @@ in order, stopping at the first one that fails, with the switch in `config/flags
 - Cron runs in the machine's own time zone. The lines start with `CRON_TZ=`, which most cron versions
   honour. If yours does not, change the hours.
 - Cron starts with a short PATH. Write the full path of `python3`, and put the folder of `claude` on cron's PATH: the runner looks
-  for it there. With `"agent_runtime": "sdk"` the agent step calls `python3 -m premarket.agent_sdk`, so `claude` is not needed,
+  for it there. With `"agent_runtime": "sdk"` the agent step calls `python3 -m premarket.launch.agent_sdk`, so `claude` is not needed,
   and `ANTHROPIC_API_KEY` must be in cron's own environment.
 - Add an alert to a person when a line fails. In production nobody is watching a terminal.
 - Keep the decisions with people. The scheduler's lines never approve, confirm or send.

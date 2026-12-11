@@ -1,0 +1,174 @@
+{
+ "method": "GET",
+ "path": "/api/meta",
+ "status": 200,
+ "answer": {
+  "app": "desk-dashboard",
+  "mode": "sandbox",
+  "day": "practice",
+  "days": [
+   {
+    "name": "best_case",
+    "about": "A clean morning. The agent has almost nothing to do",
+    "trading_date": "2026-11-04",
+    "has_run": false,
+    "sample": true
+   },
+   {
+    "name": "held_out",
+    "about": "A day nobody has tuned against, for scoring",
+    "trading_date": "2026-11-04",
+    "has_run": false,
+    "sample": true
+   },
+   {
+    "name": "lab_day",
+    "about": null,
+    "trading_date": "2026-11-04",
+    "has_run": false,
+    "sample": false
+   },
+   {
+    "name": "practice",
+    "about": "The practice morning: the 22 sample files as they arrived, every market judged at one time",
+    "trading_date": "2026-11-04",
+    "has_run": true,
+    "sample": true
+   },
+   {
+    "name": "sample_day",
+    "about": "The 22 sample files exactly as received",
+    "trading_date": "2026-11-04",
+    "has_run": false,
+    "sample": true
+   },
+   {
+    "name": "worst_case",
+    "about": "The same morning gone wrong: every check has something",
+    "trading_date": "2026-11-04",
+    "has_run": false,
+    "sample": true
+   },
+   {
+    "name": "worst_case_t2",
+    "about": "The worst case one capture later, for the recheck",
+    "trading_date": "2026-11-04",
+    "has_run": false,
+    "sample": true
+   }
+  ],
+  "states": [
+   "completed",
+   "discrepancy",
+   "known_explanation",
+   "not_yet_due",
+   "not_applicable",
+   "missing_evidence",
+   "technical_failure"
+  ],
+  "owners": [
+   "Broker",
+   "ATI",
+   "Platform Support",
+   "Forecasting support",
+   "Senior Execution",
+   "Execution desk"
+  ],
+  "roles": {
+   "aomc_analyst": {
+    "label": "AOMC analyst",
+    "may": [
+     "approve_drafts"
+    ]
+   },
+   "execution_trader": {
+    "label": "Execution trader",
+    "may": [
+     "decide_hold_or_trade"
+    ]
+   },
+   "engineer": {
+    "label": "Engineer",
+    "may": []
+   }
+  },
+  "people": [
+   {
+    "name": "Ana Silva",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:45:00Z"
+   },
+   {
+    "name": "Ana",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:45:00Z"
+   },
+   {
+    "name": "Ben Okoye",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:45:00Z"
+   },
+   {
+    "name": "Ben",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:45:00Z"
+   },
+   {
+    "name": "Nameer Khan",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:45:00Z"
+   },
+   {
+    "name": "Ana Ruiz",
+    "role": "aomc_analyst",
+    "codes": true,
+    "set_at": "2026-11-04T07:50:00Z",
+    "story_at": "07:45"
+   },
+   {
+    "name": "Tom Baker",
+    "role": "execution_trader",
+    "codes": false,
+    "set_at": "2026-11-04T07:50:00Z",
+    "story_at": "07:45"
+   }
+  ],
+  "card": {
+   "owner": "",
+   "deputy": "",
+   "ready_by": "",
+   "if_late": "",
+   "delivered_to": "The pre-market app, under Today; in production, the desk's own tool"
+  },
+  "limits": [
+   {
+    "key": "borrow.min_approval_ratio",
+    "label": "Lowest share of a borrow request you accept",
+    "value": null,
+    "set_by": "",
+    "set_at": ""
+   },
+   {
+    "key": "recheck.borrow_broker_side",
+    "label": "Check a broker again after",
+    "value": 15,
+    "unit": "minutes",
+    "set_by": "",
+    "set_at": ""
+   }
+  ],
+  "agent_stage": {
+   "enabled": true,
+   "reason": null
+  },
+  "sandbox": {
+   "made_at": "2026-11-04T07:50:00Z"
+  },
+  "problems": []
+ }
+}

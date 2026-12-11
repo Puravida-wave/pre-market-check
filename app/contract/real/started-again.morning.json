@@ -1,0 +1,47 @@
+{
+ "method": "GET",
+ "path": "/api/morning?day=practice",
+ "status": 200,
+ "answer": {
+  "day": "practice",
+  "version": "000000000000",
+  "morning": {
+   "day": "practice",
+   "has_run": false,
+   "run_id": null,
+   "phase": null,
+   "trading_date": null,
+   "markets": [],
+   "items": [],
+   "item_counts": {},
+   "findings": [],
+   "drafts": [],
+   "explanations": [],
+   "waiting": {
+    "drafts": [],
+    "explanations": []
+   },
+   "scorecard": null,
+   "next_runs": [],
+   "agent_runs": [],
+   "notes": []
+  },
+  "run": null,
+  "agent": {
+   "state": "not_started",
+   "reason": "The agents have not started, so these are the findings of code alone."
+  },
+  "number_check": {
+   "status": "none",
+   "sentence": "The number check has not run for this day yet.",
+   "failures": []
+  },
+  "changes": null,
+  "decide": {
+   "drafts": [],
+   "explanations": []
+  },
+  "threads": [],
+  "problems": []
+ }
+}

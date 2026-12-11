@@ -1,0 +1,83 @@
+/* The frame of the desk: the dark bar with its tabs, the strip under it that says where the run stands, the lines under that say what the server did,
+   and the page. Tokens only: no colour, size of type, radius, shadow or font of its own. No borders and no outlines. The mode and old data are told by
+   a word and by a tint, never by colour alone. */
+[hidden] { display: none !important; }
+#root { min-height: 100vh; }
+
+.dx-skip { position: absolute; left: var(--space-2); top: calc(-1 * var(--space-6) * 3); z-index: 50; }
+.dx-skip:focus-visible { top: var(--space-2); }
+
+/* ---- the top: the dark bar, the white strip and the line of the last tool stay together at the top of the page ---- */
+.dx-top { position: sticky; top: 0; z-index: 10; box-shadow: var(--shadow-bar); }
+
+/* ---- the bar: dark, 60px, the one dark part of the App ---- */
+/* The bar is solid in every state: the page slides under it, and must not be read through it. A tint is laid over the solid colour, never put in its place. */
+.dx-bar { display: flex; flex-wrap: wrap; align-items: center; min-height: 60px; padding: 0 var(--space-6); background-color: var(--bar-bg); color: var(--bar-fg); }
+.dx-bar[data-mode="sandbox"] { background-image: linear-gradient(var(--bar-tint-sandbox), var(--bar-tint-sandbox)); }
+.dx-top[data-old] .dx-bar { background-image: linear-gradient(var(--bar-tint-old), var(--bar-tint-old)); }
+.dx-brand { display: inline-flex; align-items: center; gap: 10px; margin: 0 10px 0 0; font: var(--weight-semibold) var(--text-brand)/1.2 var(--font-sans); color: var(--bar-fg); white-space: nowrap; }
+.dx-brand::before { content: ""; width: 18px; height: 18px; background: var(--bar-mark) no-repeat center / contain; }
+.dx-mode { margin: 0 var(--space-2) 0 0; padding: var(--space-1) var(--space-2); border-radius: var(--radius); background: var(--bar-real); color: var(--bar-fg); font: var(--weight-semibold) var(--text-sm)/1 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; }
+.dx-mode[data-mode="sandbox"] { background: var(--bar-sandbox); color: var(--bar-bg); }
+.dx-old-chip { margin: 0; padding: var(--space-1) var(--space-2); border-radius: var(--radius); background: var(--bar-here); color: var(--bar-fg); font: var(--weight-semibold) var(--text-sm)/1 var(--font-sans); }
+.dx-tabs { margin-left: var(--space-4); }
+.dx-tabs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+.dx-tabs a { display: inline-flex; align-items: center; height: 44px; padding: 0 var(--space-3); color: var(--bar-dim); text-decoration: none; font: var(--weight-regular) var(--text-lg)/1 var(--font-sans); white-space: nowrap; }
+.dx-tabs a:hover { color: var(--bar-fg); }
+/* The tab on screen is underlined, drawn as a picture at its foot: a line under a word, not a border round a box. */
+.dx-tabs a[aria-current="page"] { color: var(--bar-fg); font-weight: var(--weight-semibold); background: linear-gradient(var(--bar-underline), var(--bar-underline)) no-repeat bottom / 100% 2px; }
+.dx-bar-end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-left: auto; }
+.dx-bar-day { display: flex; align-items: center; gap: var(--space-2); }
+/* The day and its date are one button. It rests on the shade the Terminal's buttons rest on, so that it is seen as something to press, and takes the next shade
+   when it is pointed at, as the bar's other buttons do. No arrow: it opens a panel, not a list that drops down. */
+.dx-day { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--btn-h-sm); padding: 0 var(--space-3); border: none; border-radius: var(--radius); background: var(--bar-hover); color: var(--bar-fg); font: var(--weight-semibold) var(--text-base)/var(--lh-base) var(--font-sans); cursor: pointer; }
+.dx-day:hover { background: var(--bar-here); }
+.dx-day .dx-date { font-weight: var(--weight-regular); }
+.dx-day:hover .dx-date { color: var(--bar-fg); }
+.dx-date { margin: 0; color: var(--bar-dim); font-size: var(--text-base); line-height: var(--lh-base); white-space: nowrap; }
+/* The plain buttons of the bar that are not the day: the Processes button of the desk and the button to the other row of tabs. They rest on the shade the day
+   rests on and take the next when pointed at; a button that is pressed (its panel is open) says so by keeping that next shade. No arrow: none opens a list. */
+.dx-bar-btn { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--btn-h-sm); padding: 0 var(--space-3); border: none; border-radius: var(--radius); background: var(--bar-hover); color: var(--bar-fg); font: var(--weight-semibold) var(--text-base)/var(--lh-base) var(--font-sans); cursor: pointer; }
+.dx-bar-btn:hover, .dx-bar-btn[aria-pressed="true"] { background: var(--bar-here); }
+
+/* ---- the strip of the run, white under the dark bar ---- */
+.dx-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) 28px; padding: 10px var(--space-6); background: var(--panel); color: var(--fg); }
+.dx-strip-cell { display: inline-flex; gap: 6px; margin: 0; font-size: var(--text-base); line-height: var(--lh-base); white-space: nowrap; }
+.dx-strip-cell span { color: var(--muted); }
+.dx-strip-cell b { font-weight: var(--weight-semibold); color: var(--fg); }
+.dx-strip-gap { flex: 1; }
+.dx-strip-btn { gap: var(--space-2); height: 36px; padding: 0 var(--space-3); border-radius: var(--radius-md); font-size: var(--text-base); }
+.dx-strip-btn[aria-pressed="true"] { background: var(--pressed-bg); color: var(--pressed-fg); }
+.dx-strip-count { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 var(--space-1); border-radius: var(--radius-full); background: var(--run); color: var(--accent-ink); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.dx-three { display: inline-block; width: 22px; height: 10px; background: var(--three-bars); }
+
+/* ---- the lines under the bar ---- */
+.dx-lost, .dx-refused { margin: 0; padding: var(--space-3) var(--space-5); background: var(--danger-bg); color: var(--danger-fg); font-weight: var(--weight-semibold); font-size: var(--text-md); line-height: var(--lh-md); }
+.dx-back { margin: 0; padding: var(--space-2) var(--space-5); background: var(--ok-bg); color: var(--fg); font-size: var(--text-md); line-height: var(--lh-md); }
+.dx-back:empty { display: none; }
+
+/* ---- the page ---- */
+/* The screen and, beside it, what the screen has docked at the right edge of the window (the Board's Logs sidebar): the page keeps the room that is left, and
+   is centred in it. A screen with nothing docked has the whole width, as it had. */
+.dx-frame { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.dx-main { display: flex; flex-direction: column; gap: var(--space-5); width: min(1392px, 100%); margin: 0 auto; padding: 28px var(--space-6) 48px; scroll-margin-top: var(--bar-height); }
+/* The page moves the keyboard here when another screen opens, so that it is read out. Nothing is pressed here, so no ring: it belongs to what is. */
+.dx-main:focus-visible { outline: none; }
+.dx-main[data-old] { background: var(--info-bg); }
+.dx-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3) var(--space-5); }
+/* The title and its sentence start small (the room they need to read), grow into what is left, and shrink before what stands beside them drops below: the
+   aside stays beside the title for as long as the title keeps that room, and stacks under it only when the width really runs out. */
+.dx-head-title { flex: 1 1 384px; min-width: 0; }
+.dx-head > div { display: flex; flex-direction: column; gap: 6px; max-width: 880px; }
+.dx-head h1, .dx-wait-title { margin: 0; font: var(--weight-bold) var(--text-display)/var(--lh-display) var(--font-sans); letter-spacing: var(--tracking-title); color: var(--fg-strong); }
+.dx-head p { margin: 0; font-size: var(--text-lead); line-height: var(--lh-lead); color: var(--muted); }
+.dx-loading { display: flex; flex-direction: column; gap: var(--space-1); }
+.dx-reading { margin: 0; color: var(--muted); font-size: var(--text-md); line-height: var(--lh-md); }
+.dx-broken { padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--danger-bg); color: var(--danger-fg); }
+
+/* ---- a narrow window stacks everything ---- */
+@media (max-width: 900px) {
+  .dx-bar, .dx-strip { padding: var(--space-2) var(--space-4); }
+  .dx-lost, .dx-refused, .dx-back { padding-left: var(--space-4); padding-right: var(--space-4); }
+  .dx-main { padding: var(--space-4); }
+}

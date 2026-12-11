@@ -1,0 +1,17 @@
+{
+ "method": "GET",
+ "path": "/api/feedback/file?path=how_the_desk_writes.md",
+ "status": 200,
+ "answer": {
+  "path": "how_the_desk_writes.md",
+  "kind": "other",
+  "format": "text",
+  "bytes": 48,
+  "modified_at": "2026-11-04T07:50:00Z",
+  "day": null,
+  "too_big": false,
+  "problem": null,
+  "document": null,
+  "text": "# How the desk writes\n\nOne ask in each message.\n"
+ }
+}

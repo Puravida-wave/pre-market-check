@@ -3,7 +3,7 @@
 **This file is the source of truth for the deck.** The repo decides. Everything below comes from:
 - the practice day `inputs/practice`: the client's 22 sample files, as received
 - the rules in `premarket/` and `config/`
-- the tasks, their key learnings and prompts in the app (`premarket/webapp/src/chapters/content.ts`)
+- the tasks, their key learnings and prompts in the app (`practice-web/src/practice/chapters/content.ts`)
 - real runs of the engine and of the agents
 
 A slide may only state what this map states. If the deck needs something new, change the repo first, verify it,
@@ -74,7 +74,7 @@ table (6), the answer key (7), the job card's deadline and deputy (8). Each says
 | 6 | ENG-003 (Engine) | Critical | 07:28:11 | no |
 
 **The rule:**
-- The desk's notebook check is one script, the naive check (`premarket/naive.py`, `./pm naive practice`). It keeps rows where
+- The desk's notebook check is one script, the naive check (`premarket/core/naive.py`, `./pm naive practice`). It keeps rows where
   level == "Error" and acknowledged == False. On this morning it says "No unacknowledged errors. London is ready." and
   nothing else. The app has no button for it: What happened shows it as "What the simple check did", beside what a check
   should do before it says all clear.
@@ -118,7 +118,7 @@ London is ready.`
 - `position_epsilon.csv` keeps `00034567` (AAPL) as text.
 
 **The rule:**
-- `premarket/csvio.py` reads every cell as text, and a blank is missing.
+- `premarket/core/csvio.py` reads every cell as text, and a blank is missing.
 - Check 0 gives the market phases at the clock.
 - Check 3 marks a blank approval missing evidence.
 

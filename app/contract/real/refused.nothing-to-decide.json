@@ -1,0 +1,18 @@
+{
+ "method": "POST",
+ "path": "/api/board/decision",
+ "status": 409,
+ "sent": {
+  "day": "practice",
+  "market": "XNAS",
+  "decision": "hold",
+  "by": "Tom Baker",
+  "digest": "d039c10b45c82102c894b93edddd1cd7667287aa986c25e877dad1025941c5d4"
+ },
+ "answer": {
+  "error": {
+   "code": "nothing_to_decide",
+   "message": "New York is not due yet, so there is nothing to hold or trade yet. Nothing was recorded."
+  }
+ }
+}

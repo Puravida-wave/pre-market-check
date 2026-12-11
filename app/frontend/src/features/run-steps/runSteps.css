@@ -1,0 +1,82 @@
+/* The Run steps panel's own look: its key, its phases and steps down a rail, its foot and the way to the logs. The drawer it stands in is components/drawer.css.
+   The look is the owner's Figma frame 24:91. Tokens only. */
+
+.dx-rs { display: flex; flex-direction: column; gap: 18px; }
+.dx-rs p, .dx-rs dl, .dx-rs dd, .dx-rs ol { margin: 0; }
+.dx-rs-intro { color: var(--muted); font: var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-sans); }
+
+/* ---- the key: what the three marks mean ---- */
+.dx-rs-key { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--row-alt); }
+.dx-rs-key dt {
+  display: flex; align-items: center; gap: 10px; color: var(--fg); font: var(--weight-semibold) var(--text-base)/var(--lh-base) var(--font-sans);
+}
+.dx-rs-key dd { margin: 1px 0 0 34px; color: var(--fg-body); font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-sans); }
+.dx-rs-swatch { flex: none; width: 24px; height: 16px; border-radius: var(--radius); background-repeat: no-repeat; background-size: 100% 100%; }
+.dx-rs-swatch[data-who="code"] { background-color: var(--who-code-bg); background-image: var(--mark-code); }
+.dx-rs-swatch[data-who="agent"] { background-color: var(--who-agent-bg); background-image: var(--mark-agent); }
+.dx-rs-swatch[data-who="person"] { background-color: var(--who-person-bg); background-image: var(--mark-person); }
+.dx-rs-key dt [data-who="code"], .dx-rs-who[data-who="code"] { color: var(--accent-text); }
+.dx-rs-key dt [data-who="agent"], .dx-rs-who[data-who="agent"] { color: var(--warn-fg); }
+.dx-rs-key dt [data-who="person"], .dx-rs-who[data-who="person"] { color: var(--who-person); }
+
+/* ---- a phase, and its steps down a rail ---- */
+.dx-rs-phase { display: flex; flex-direction: column; }
+.dx-rs-phase header { display: flex; flex-direction: column; gap: 2px; padding-bottom: var(--space-2); }
+.dx-rs-eyebrow {
+  color: var(--muted); font: var(--weight-semibold) var(--text-sm)/var(--lh-sm) var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase;
+}
+.dx-rs-phase h3 { margin: 0; color: var(--fg); font: var(--weight-semibold) var(--text-title)/var(--lh-title) var(--font-sans); }
+.dx-rs-phase ol { padding: 0; list-style: none; }
+.dx-rs-step { display: flex; align-items: stretch; gap: var(--space-3); }
+.dx-rs-rail { display: flex; flex: none; flex-direction: column; align-items: center; width: 28px; }
+.dx-rs-line { flex: 1 0 0; width: 2px; background: var(--line-soft); }
+.dx-rs-step:last-child .dx-rs-line { background: transparent; }
+.dx-rs-body { display: flex; flex: 1 1 0; flex-direction: column; gap: 3px; min-width: 0; padding: 3px 0 14px; }
+.dx-rs-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.dx-rs-name {
+  min-width: 0; padding: 0; border: none; background: transparent; color: var(--fg);
+  font: var(--weight-semibold) var(--text-lg)/var(--lh-lg) var(--font-sans); text-align: left; cursor: pointer;
+}
+.dx-rs-name:hover { text-decoration: underline; }
+.dx-rs-who { flex: none; font: var(--weight-bold) var(--text-xs)/var(--lh-xs) var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; }
+.dx-rs-plain { color: var(--fg-body); font: var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-sans); }
+
+/* ---- where it stands: a dot and a word, so that colour is never the whole of it ---- */
+.dx-rs-stands { color: var(--muted); font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans); }
+.dx-rs-dot {
+  display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: var(--radius-full); background: var(--dim);
+  vertical-align: middle;
+}
+.dx-rs-stands b { font-weight: var(--weight-semibold); }
+.dx-rs-step[data-status="done"] .dx-rs-dot { background: var(--done); }
+.dx-rs-step[data-status="done"] .dx-rs-stands b { color: var(--done); }
+.dx-rs-step[data-status="waiting"] .dx-rs-dot, .dx-rs-step[data-status="out_of_date"] .dx-rs-dot { background: var(--wait); }
+.dx-rs-step[data-status="waiting"] .dx-rs-stands b, .dx-rs-step[data-status="out_of_date"] .dx-rs-stands b { color: var(--warn-fg); }
+.dx-rs-step[data-status="active"] .dx-rs-dot { background: var(--run); }
+.dx-rs-step[data-status="active"] .dx-rs-stands b { color: var(--accent-text); }
+.dx-rs-step[data-status="failed"] .dx-rs-dot { background: var(--fail); }
+.dx-rs-step[data-status="failed"] .dx-rs-stands b { color: var(--danger-fg); }
+
+/* ---- the foot, and the way to the logs ---- */
+.dx-rs-foot {
+  padding: 10px var(--space-3); border-radius: var(--radius-md); background: var(--row-alt); color: var(--fg-body);
+  font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-sans);
+}
+.dx-rs-logs {
+  align-self: flex-start; color: var(--accent); font: var(--weight-semibold) var(--text-base)/var(--lh-base) var(--font-sans); text-decoration: none;
+}
+.dx-rs-logs:hover { text-decoration: underline; }
+
+/* ---- the agents that stand in a step: the lead, the four helper subagents, the judge, each with where it stands and the way to its node ---- */
+.dx-rs-agents { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.dx-rs-agents ul { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.dx-rs-agent { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-sans); }
+.dx-rs-agent a { color: var(--accent); font-weight: var(--weight-semibold); text-decoration: none; }
+.dx-rs-agent a:hover { text-decoration: underline; }
+.dx-rs-agent-state { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--muted); font-weight: var(--weight-semibold); }
+.dx-rs-agent[data-state="working"] .dx-rs-agent-state { color: var(--run); }
+.dx-rs-agent[data-state="done"] .dx-rs-agent-state { color: var(--done); }
+.dx-rs-agent[data-state="stopped"] .dx-rs-agent-state { color: var(--wait); }
+.dx-rs-agent-figure { color: var(--fg-body); }
+.dx-rs-label { color: var(--muted); font-size: var(--text-sm); letter-spacing: 0.04em; text-transform: uppercase; }
+.dx-rs-stands .spinner { display: inline-block; margin-right: 6px; vertical-align: middle; color: var(--run); }

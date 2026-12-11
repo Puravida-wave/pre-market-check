@@ -7,9 +7,9 @@ timing cannot be judged.
 """
 from __future__ import annotations
 
-from premarket.items import make_item, scope
-from premarket.states import Facts
-from premarket.timeutil import hhmm
+from premarket.core.items import make_item, scope
+from premarket.core.states import Facts
+from premarket.core.timeutil import hhmm
 
 CHECK_ID = "0"
 NAME = "Trading hours and applicability"

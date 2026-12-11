@@ -1,0 +1,8 @@
+/* A result opened from a check of a market's panel: a dialog of light cards, and the name of a check with the engine's name small under it. No borders. Tokens only. */
+.dx-check-name small { display: block; color: var(--muted); font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-mono); }
+.dx-result { display: flex; flex-direction: column; gap: var(--space-3); }
+.dx-result-item { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--page); }
+.dx-result-item p { margin: 0; }
+.dx-ai-note { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--who-agent-bg); }
+.dx-ai-note p { margin: 0; }
+.dx-hold { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }

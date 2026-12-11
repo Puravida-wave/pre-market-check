@@ -1,0 +1,15 @@
+/* Small words shared by the screens: a badge, a chip row, who did it. Each is a word and a shape, never a colour alone. Tokens only. */
+.dx-badge, .dx-pill { display: inline-flex; align-items: center; gap: var(--space-1); margin: 0; padding: 3px var(--space-2); border-radius: var(--radius); background: var(--line-soft); color: var(--fg-body); font: var(--weight-semibold) var(--text-sm)/1.2 var(--font-sans); white-space: nowrap; }
+.dx-badge { letter-spacing: 0.05em; text-transform: uppercase; }
+.dx-badges { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+[data-status="not_ready"].dx-badge { background: var(--danger); color: var(--danger-ink); }
+[data-status="ready_with_exceptions"].dx-badge { background: var(--warn-bg); color: var(--warn-fg); }
+[data-status="not_due_yet"].dx-badge { background: var(--accent-soft); color: var(--accent-text); }
+[data-status="closed"].dx-badge { background: var(--line-soft); color: var(--fg-body); }
+.dx-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.dx-who { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: var(--weight-semibold); font-size: var(--text-sm); }
+.dx-who[data-who="agent"] { color: var(--who-agent); }
+.dx-who[data-who="code"] { color: var(--who-code); }
+.dx-check-chip { display: inline-flex; align-items: center; padding: 0 var(--space-2); background-repeat: no-repeat; font: var(--weight-semibold) var(--text-sm)/var(--lh-md) var(--font-sans); white-space: nowrap; }
+[data-who="code"].dx-check-chip { background-image: var(--mark-code); color: var(--who-code); }
+.dx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; }

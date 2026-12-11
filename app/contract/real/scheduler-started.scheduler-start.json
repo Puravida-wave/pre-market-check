@@ -1,0 +1,68 @@
+{
+ "method": "POST",
+ "path": "/api/scheduler/start",
+ "status": 200,
+ "sent": {
+  "by": "Ana Ruiz"
+ },
+ "answer": {
+  "running": true,
+  "ours": true,
+  "started_at": "2026-11-04T07:50:00Z",
+  "started_by": "Ana Ruiz",
+  "jobs": [
+   {
+    "name": "Checks",
+    "at": "06:00",
+    "steps": [
+     "run"
+    ],
+    "starts_agents": false,
+    "max_budget_usd": null
+   },
+   {
+    "name": "London",
+    "at": "07:00",
+    "steps": [
+     "run",
+     "agent",
+     "cite"
+    ],
+    "starts_agents": true,
+    "max_budget_usd": "$10.00"
+   }
+  ],
+  "next": [
+   {
+    "job": "Checks",
+    "at": "2026-11-05T06:00:00Z",
+    "local": "Thu 5 Nov 06:00 UTC"
+   },
+   {
+    "job": "London",
+    "at": "2026-11-05T07:00:00Z",
+    "local": "Thu 5 Nov 07:00 UTC"
+   },
+   {
+    "job": "Checks",
+    "at": "2026-11-06T06:00:00Z",
+    "local": "Fri 6 Nov 06:00 UTC"
+   },
+   {
+    "job": "London",
+    "at": "2026-11-06T07:00:00Z",
+    "local": "Fri 6 Nov 07:00 UTC"
+   },
+   {
+    "job": "Checks",
+    "at": "2026-11-09T06:00:00Z",
+    "local": "Mon 9 Nov 06:00 UTC"
+   }
+  ],
+  "last": [],
+  "is_example": false,
+  "timezone": "UTC",
+  "problem": null,
+  "process": "p3"
+ }
+}

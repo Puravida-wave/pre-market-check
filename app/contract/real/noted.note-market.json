@@ -1,0 +1,28 @@
+{
+ "method": "POST",
+ "path": "/api/notes",
+ "status": 200,
+ "sent": {
+  "day": "practice",
+  "about": {
+   "kind": "market",
+   "id": "XLON"
+  },
+  "text": "Platform Support is on it.",
+  "by": "Tom Baker"
+ },
+ "answer": {
+  "ok": true,
+  "note": {
+   "id": 1,
+   "about": {
+    "kind": "market",
+    "id": "XLON"
+   },
+   "text": "Platform Support is on it.",
+   "by": "Tom Baker",
+   "role": "execution_trader",
+   "at": "2026-11-04T07:50:00Z"
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "method": "GET",
+ "path": "/api/start",
+ "status": 200,
+ "answer": {
+  "places": [
+   {
+    "id": "app",
+    "title": "App",
+    "sentence": "Work the morning: the markets, what waits for you and the system behind them.",
+    "url": "http://127.0.0.1:0",
+    "mode": "sandbox"
+   }
+  ]
+ }
+}

@@ -8,9 +8,9 @@ def entry(argv):
         # The ready check has to answer whatever state the engine is in, so it does not import it here: a check
         # file with a mistake in it would stop every other command before it could say a word.
         sys.dont_write_bytecode = True
-        from premarket.ready import main as ready_main
+        from premarket.launch.ready import main as ready_main
         return ready_main(argv[1:])
-    from premarket.cli import main
+    from premarket.cli.cli import main
     return main(argv)
 
 

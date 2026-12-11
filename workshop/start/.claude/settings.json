@@ -28,8 +28,12 @@
       "Edit(/inputs/**)",
       "Edit(/runs/*/approvals.json)",
       "Edit(/runs/*/confirmations*)",
+      "Edit(/runs/*/board_decisions.json)",
+      "Edit(/runs/desk.log.jsonl)",
+      "Edit(/runs/.activity.jsonl)",
       "Edit(/memory/**)",
       "Edit(/feedback/**)",
+      "Edit(/history/**)",
       "Edit(/.claude/agents/judge.md)",
       "Edit(/.claude/skills/*/schema.json)",
       "Edit(/.claude/skills/*/examples/**)",
@@ -59,6 +63,10 @@
       "Bash(python3 -m premarket path *)",
       "Bash(python -m premarket app *)",
       "Bash(python3 -m premarket app *)",
+      "Bash(python -m premarket dashboard *)",
+      "Bash(python3 -m premarket dashboard *)",
+      "Bash(python -m premarket start *)",
+      "Bash(python3 -m premarket start *)",
       "Bash(python -m premarket lab example *)",
       "Bash(python3 -m premarket lab example *)",
       "Bash(python -m premarket lab workshop *)",
@@ -74,6 +82,8 @@
       "Read(**/evals/reference/**)",
       "Read(/feedback/**)",
       "Read(**/feedback/**)",
+      "Read(/history/**)",
+      "Read(**/history/**)",
       "Read(/examples/loop/**)",
       "Read(**/examples/loop/**)",
       "Read(/docs/example-runs/**)",
@@ -130,12 +140,44 @@
         ]
       }
     ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 30,
+            "command": "test ! -f \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/quality.py || python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/quality.py"
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
           {
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop.py"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 120,
+            "command": "test ! -f \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/quality.py || python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/quality.py"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 120,
+            "command": "test ! -f \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/quality.py || python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/quality.py"
           }
         ]
       }

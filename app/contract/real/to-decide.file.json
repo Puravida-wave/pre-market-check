@@ -1,0 +1,56 @@
+{
+ "method": "GET",
+ "path": "/api/days/practice/file?path=borrow_check.csv",
+ "status": 200,
+ "answer": {
+  "path": "borrow_check.csv",
+  "kind": "csv",
+  "header": [
+   "PrimeBrokerBankName",
+   "BorrowUtilisationStats.RequestedBorrowDollars",
+   "BorrowUtilisationStats.ApprovedBorrowDollars"
+  ],
+  "rows": [
+   {
+    "line": 2,
+    "cells": [
+     "Goldman Sachs",
+     "125000000",
+     "118500000"
+    ]
+   },
+   {
+    "line": 3,
+    "cells": [
+     "Morgan Stanley",
+     "98000000",
+     "98000000"
+    ]
+   },
+   {
+    "line": 4,
+    "cells": [
+     "J.P. Morgan",
+     "76500000",
+     "61200000"
+    ]
+   },
+   {
+    "line": 5,
+    "cells": [
+     "UBS",
+     "42000000",
+     ""
+    ]
+   },
+   {
+    "line": 6,
+    "cells": [
+     "Barclays",
+     "15000000",
+     "15000000"
+    ]
+   }
+  ]
+ }
+}

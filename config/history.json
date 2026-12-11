@@ -1,0 +1,4 @@
+{
+  "_about": "Where the history database lives: the folder that holds history.db and, inside it, the sealed files. A relative folder is taken from the repo's root. Keep the live database on the app server's own disk, backed up by IT. Copy the sealed files to write-once storage and keep them as long as compliance asks. People own this file; the agent may read it and must never change it.",
+  "folder": "history"
+}

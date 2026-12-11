@@ -1,0 +1,14 @@
+{
+ "method": "POST",
+ "path": "/api/sandbox/reset",
+ "status": 403,
+ "sent": {
+  "by": "Ana Ruiz"
+ },
+ "answer": {
+  "error": {
+   "code": "sandbox_only",
+   "message": "This tool works on the sandbox's copy, and the dashboard is showing the real record. Nothing was changed."
+  }
+ }
+}

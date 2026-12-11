@@ -1,0 +1,16 @@
+/* A market in the panel on the right: its status line, what stops it, and the checks behind it. Tokens only. */
+.dx-market-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; color: var(--fg-body); font-size: var(--text-base); line-height: var(--lh-base); }
+.dx-market-stops { display: flex; flex-direction: column; gap: var(--space-2); }
+.dx-market-stops h3 { margin: 0; color: var(--fg); font: var(--weight-semibold) var(--text-lg)/var(--lh-lg) var(--font-sans); }
+.dx-market-stops ul { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.dx-market-stops li p { margin: 0 0 var(--space-1); }
+.dx-region-checks { display: flex; flex-direction: column; gap: var(--space-3); }
+.dx-region-checks h3, .dx-outcome-group h4 { margin: 0; color: var(--fg); font: var(--weight-semibold) var(--text-lg)/var(--lh-lg) var(--font-sans); }
+.dx-outcome-group { display: flex; flex-direction: column; gap: var(--space-2); }
+.dx-outcome-group ul { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.dx-region-check { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 10px 14px; border: none; border-radius: var(--radius); background: var(--lane); color: var(--fg); font: var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-sans); text-align: left; cursor: pointer; }
+.dx-region-check:hover { background: var(--row-alt); }
+.dx-region-check .dx-check-name { font-weight: var(--weight-semibold); }
+
+/* The latest hold or trade, under a market's status: plain words in the muted grey, one line. */
+.dx-decided { display: block; color: var(--muted); font: var(--weight-regular) var(--text-sm)/var(--lh-sm) var(--font-sans); }

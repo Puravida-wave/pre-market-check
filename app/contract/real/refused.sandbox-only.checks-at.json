@@ -1,0 +1,16 @@
+{
+ "method": "POST",
+ "path": "/api/checks",
+ "status": 403,
+ "sent": {
+  "day": "practice",
+  "by": "Ana Ruiz",
+  "at": "14:15"
+ },
+ "answer": {
+  "error": {
+   "code": "sandbox_only",
+   "message": "A time of day to judge the markets at is for the sandbox's copy alone: on the real record the checks run at the day's own clock. Nothing was run."
+  }
+ }
+}

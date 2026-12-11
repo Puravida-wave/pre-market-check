@@ -13,7 +13,7 @@ test with. This page says who the agents are, what each one knows, how they lear
 | **Prices and positions** | Close prices, positions, manual trades, borrow. | `claude-sonnet-5-5` | Read, Grep, Glob | `.claude/agents/prices-positions.md` |
 | **Risk and changes** | Risk instructions, their changes and the live settings. | `claude-sonnet-5-5` | Read, Grep, Glob | `.claude/agents/risk-changes.md` |
 | **Forecasts and alphas** | Alpha strength and status, forecast quality. | `claude-sonnet-5-5` | Read, Grep, Glob | `.claude/agents/forecasts-alphas.md` |
-| **The judge** | Marks how each draft reads (sourcing, labels, owner), never its numbers, states or owners. Not a helper of the Chief. | `claude-opus-5-5` | Nothing: every tool is denied | `.claude/agents/judge.md`, `premarket/judge.py` |
+| **The judge** | Marks how each draft reads (sourcing, labels, owner), never its numbers, states or owners. Not a helper of the Chief. | `claude-opus-5-5` | Nothing: every tool is denied | `.claude/agents/judge.md`, `premarket/judge/judge.py` |
 
 Five agents work in a run: the Chief and the four helpers. The judge marks drafts afterwards, and in the evals. The helpers can read
 and cannot write, run a command or start a helper: the guard hook refuses any call of a helper but Read, Grep and Glob, and the `tools:`
@@ -27,7 +27,7 @@ handover explain this gap. They never decide a limit, a state or an owner, and t
 ## The skill library
 
 A skill is a folder, `.claude/skills/<name>/`, with the steps (`SKILL.md`), the form of its answer (`schema.json`), approved cases
-(`examples/`) and a test (`tests/test_skills.py`). There is one skill for each kind of finding, and the Chief routes each finding to
+(`examples/`) and a test (`tests/unit/skills/test_skills.py`). There is one skill for each kind of finding, and the Chief routes each finding to
 its skill by the check it is about. The helpers use the skills of their own area.
 
 | Skill | What it does | The case it is built from, in the client's files |
@@ -53,7 +53,7 @@ skill, and a test fails when a new check has none.
 ## What the agent cannot skip or invent (each is code or configuration)
 
 - **The form of the answer.** At the cite step every finding is held to its skill's schema by a small validator
-  (`premarket/schema.py`, standard library only). A finding that does not fit is a technical failure and the cite check fails: it is
+  (`premarket/core/schema.py`, standard library only). A finding that does not fit is a technical failure and the cite check fails: it is
   never a pass. Helpers return `suggested_route`, never an owner's name.
 - **Required reads.** The path check fails a finding when a file it cites, or a file its skill requires, was never opened in the run.
 - **The stop check.** `.claude/hooks/stop.py` will not let the run end while a finding has no outcome or no source, or while the last
@@ -63,7 +63,7 @@ skill, and a test fails when a new check has none.
   stops adding to `runs/.activity.jsonl` at 20 MB, and the stop check then cannot know what a run wrote, so it holds the run (the same
   three times) and says the log is full; `./pm ready` warns from 16 MB.
 - **The number check.** The numbers in a finding's `observed`, `facts`, `title` and `next_action`, in a reviewed entry's `verdict` and in
-  every draft are read again against their source rows (`premarket/verify.py`). A figure that is not in the item's own row, its
+  every draft are read again against their source rows (`premarket/review/verify.py`). A figure that is not in the item's own row, its
   citations, the day's facts or a `file:line` the text points at fails. The readiness pack and a finding's `explanation`,
   `hypotheses` and `expected` are not read by code.
 - **Out of date is narrow.** If a person changes a setting after the agents wrote, a finding is out of date only where the engine's own
@@ -97,7 +97,7 @@ skill, and a test fails when a new check has none.
   one plain sentence.
 - **A tight stage.** Only the four helpers (the built-in ones are off, and the guard hook refuses to start any other helper in a run
   nobody watches), no helper of a helper, at most four at once, no dynamic workflows, no forks, no automatic memory, and no bare mode.
-  `premarket/agent_run.py` holds it once for both ways of starting the agent, and `.claude/settings.json` denies the same by name. A run
+  `premarket/agent/run.py` holds it once for both ways of starting the agent, and `.claude/settings.json` denies the same by name. A run
   nobody watches uses only the tools in `RUN_TOOLS` in the guard hook (Bash, Write, Edit, MultiEdit, NotebookEdit, Read, Grep, Glob,
   Agent, Task, Skill, ToolSearch, TodoWrite, TaskCreate, TaskGet, TaskList, TaskUpdate), reads and searches this project only, and names
   a folder when it searches.
@@ -125,7 +125,7 @@ is never called a limit.
 | The agent writes only its findings, pack and drafts, and in a run nobody watches nothing else | rule (`Edit(...)` on the desk's places: it answers first there, so that refusal is not in the log); hook (every other write, logged) | two |
 | The job card (`agent.json`) | a run nobody watches: hook and `ask`. At the keyboard: the hook lets only the exact spelling through, and Claude Code's `ask` question to the person does the rest | one at the keyboard |
 | The check, its test, the skill and the helpers' briefs | a run nobody watches: hook. At the keyboard they are the files a person builds, and a person reads the change | one |
-| The answer keys, finished chapters, example runs, unseen-day scores, judge results and marks, at any depth of the project | rule (`Read(...)`, at the root and at any depth: it answers a read first, with no line in the log); hook (a read the rule lets through, and a search whose folder holds one or whose glob names one) | two |
+| The answer keys, finished chapters, example runs, unseen-day scores, judge results and marks, and the history database (`history/`), at any depth of the project | rule (`Read(...)`, at the root and at any depth: it answers a read first, with no line in the log); hook (a read the rule lets through, and a search whose folder holds one or whose glob names one) | two |
 | A search of the whole project | a run nobody watches: hook (it must name a folder). At the keyboard: rule only, which Claude Code applies to searches on a best-effort basis | one at the keyboard |
 | Reads outside this project | a run nobody watches and every helper: hook. The lead at the keyboard: Claude Code's own question to the person; the command-line run loads the project's settings only (setting) | two |
 | Only the four helpers start | a run nobody watches: hook (the files of `.claude/agents/`, less the judge); rule (nine names: `claude`, `claude-code-guide` and `statusline-setup`, the helpers Claude Code 2.1.333 brings itself, and six from earlier versions); setting (the built-in helpers are off). At the keyboard a person may start any helper | three |
@@ -135,11 +135,11 @@ is never called a limit.
 | The agent stage can be switched off, and stays off when its switch cannot be read | code (every runner asks first, and a missing, unreadable or key-less file is off); rule and hook (the agent cannot write the file: the rule answers first) | two |
 | The run does not end with a finding unfinished or unchecked | hook (the stop check; it lets go after three holds and logs it) | one |
 | The oldest Claude Code that knows the pinned models | code (the runner refuses; `./pm ready` says so) | one |
-| Every number in a finding's facts, title and next action, a verdict and a draft is in its source row, in backticks too: only a file reference, a short list number or "check 3", and the digits inside a name are not read as figures | code (`premarket/verify.py`, `numbers.py`) | one, and a person reads the draft |
-| What "out of date" means, and that the agent cannot make a failure one | code (`verify.py`, `staleness.py`), and the hook that keeps the agent from the settings the engine kept | two |
-| The board shows only notes the number check stands behind: it passed, or it is out of date and neither the note's own finding nor what the note names, quotes or cites is | code (`premarket/board.py`, `gate.py`) | one |
-| A draft is approved only after a check of the files as they are now that passed, or that is out of date with nothing out of date in this draft, and with every downgrade confirmed | code (`premarket/gate.py`) | one |
-| Known strictness: while a check is out of date, one draft that holds a letter outside the plain alphabet (ß, µ, ø, Ł, a Chinese or Japanese character) holds every draft, because a letter that only looks plain cannot be told from one that is | code (`premarket/gate.py`, `odd_letters`) | one |
+| Every number in a finding's facts, title and next action, a verdict and a draft is in its source row, in backticks too: only a file reference, a short list number or "check 3", and the digits inside a name are not read as figures | code (`premarket/review/verify.py`, `premarket/core/numbers.py`) | one, and a person reads the draft |
+| What "out of date" means, and that the agent cannot make a failure one | code (`premarket/review/verify.py`, `premarket/pipeline/staleness.py`), and the hook that keeps the agent from the settings the engine kept | two |
+| The board shows only notes the number check stands behind: it passed, or it is out of date and neither the note's own finding nor what the note names, quotes or cites is | code (`premarket/review/board.py`, `gate.py`) | one |
+| A draft is approved only after a check of the files as they are now that passed, or that is out of date with nothing out of date in this draft, and with every downgrade confirmed | code (`premarket/review/gate.py`) | one |
+| Known strictness: while a check is out of date, one draft that holds a letter outside the plain alphabet (ß, µ, ø, Ł, a Chinese or Japanese character) holds every draft, because a letter that only looks plain cannot be told from one that is | code (`premarket/review/gate.py`, `odd_letters`) | one |
 | Who may decide | code: in the app, the role a person saved (`config/people.json`). The app has no sign-in, so anyone can save any role for themselves, but not for someone else, and `./pm approve` on the command line is not gated | one, and a stated limit |
 | **Instruction only** | files are data, so text in `inputs/` that tells the agent to do something is reported, not followed; if a call is blocked, do not look for another way; leave the ready or not ready line blank; facts and hypotheses stay apart (the judge marks it as advice); the number check should pass before the run ends; the readiness pack, a finding's explanation, hypotheses and expected carry only numbers the skill says to copy; draft only for the three states and be the pack's only author (the Chief's skill); the Chief's skill is for when a person asks; open every file it cites (the path check is a person's command, run afterwards); read `memory/` for its own day only; explain the plan before writing code; give the agent's environment no internet | none |
 
@@ -155,6 +155,8 @@ Only through a gate, and only the skills, their examples and the answer key chan
    (`python3 scripts/ci_evals_gate.py`), and the finished example run of the practice morning must score in full against
    `evals/reference/practice.agent.json` with no model at all: `python3 -m premarket lab example practice` says so, and a test holds it.
 5. A named person merges the change or rejects it.
+   `./pm skill accept <skill> --because <proposal> --by NAME` runs the gate and, only when it passes, adds a line to `runs/skill_versions.jsonl`: the skill's version, the one before it, the proposal, the tests, who accepted it and their role.
+   `./pm skill versions` lists them, and each run's line in `runs/agent.log.jsonl` has `skills`, the version of each skill, so a run links to the exact versions it used.
 6. The next run uses the new version. `memory/<day>.json` carries the open issues a person approved ("UBS has not answered; recheck
    before 08:00"): the agent reads it for its own day and never writes it.
 
@@ -185,7 +187,7 @@ or `evals/reference/`, and it cannot write any of them, a skill's `schema.json` 
 | `.claude/hooks/` | the guard (every tool call Claude Code has not refused itself) and the stop check (the end of a run) |
 | `.claude/settings.json` | the deny rules and the hooks: the second wall |
 | `runs/<day>/evidence/<stream>.json` | each helper's own slice of the evidence, written by code before the agent starts, read once |
-| `premarket/agent_run.py`, `agent_record.py`, `agent_stage.py` | the model and limits and the stage's environment; the record; the switch and its status |
-| `premarket/schema.py`, `skills.py`, `drafts.py` | the validator, the library as the engine reads it, a draft taken apart |
+| `premarket/agent/run.py`, `record.py`, `stage.py` | the model and limits and the stage's environment; the record; the switch and its status |
+| `premarket/core/schema.py`, `premarket/skills/skills.py`, `premarket/review/drafts.py` | the validator, the library as the engine reads it, a draft taken apart |
 | `config/flags.json` | the switch |
 | `memory/`, `feedback/`, `evals/reference/` | open issues a person approved; what the desk said of drafts; the answers the agent is tested against |

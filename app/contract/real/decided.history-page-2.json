@@ -1,0 +1,242 @@
+{
+ "method": "GET",
+ "path": "/api/history?day=practice&page=2",
+ "status": 200,
+ "answer": {
+  "where": "history",
+  "intact": true,
+  "sentence": "History intact: 243 rows.",
+  "rows": 243,
+  "tables": [
+   {
+    "table": "read_receipts",
+    "rows": 44
+   },
+   {
+    "table": "runs",
+    "rows": 2
+   },
+   {
+    "table": "flags",
+    "rows": 164
+   },
+   {
+    "table": "drafts",
+    "rows": 3
+   },
+   {
+    "table": "decisions",
+    "rows": 2
+   },
+   {
+    "table": "agent_runs",
+    "rows": 2
+   },
+   {
+    "table": "agent_steps",
+    "rows": 4
+   },
+   {
+    "table": "desk_log",
+    "rows": 21
+   },
+   {
+    "table": "open_issues",
+    "rows": 1
+   },
+   {
+    "table": "feedback_cases",
+    "rows": 0
+   },
+   {
+    "table": "skill_versions",
+    "rows": 0
+   },
+   {
+    "table": "limit_changes",
+    "rows": 0
+   }
+  ],
+  "latest": [
+   {
+    "seq": 218,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 16 T0 desired trades: an item in state not yet due, owner Senior Execution"
+   },
+   {
+    "seq": 217,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 14 Post-open optimiser: an item in state missing evidence, owner Execution desk"
+   },
+   {
+    "seq": 216,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 14 Post-open optimiser: an item in state not yet due, owner Execution desk"
+   },
+   {
+    "seq": 215,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 14 Post-open optimiser: an item in state not yet due, owner Execution desk"
+   },
+   {
+    "seq": 214,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 14 Post-open optimiser: an item in state not yet due, owner Execution desk"
+   },
+   {
+    "seq": 213,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 13 Alpha status: an item in state missing evidence, owner Forecasting support"
+   },
+   {
+    "seq": 212,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 13 Alpha status: an item in state completed, owner Forecasting support"
+   },
+   {
+    "seq": 211,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 13 Alpha status: an item in state discrepancy, owner Forecasting support"
+   },
+   {
+    "seq": 210,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 13 Alpha status: an item in state completed, owner Forecasting support"
+   },
+   {
+    "seq": 209,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 12 Desires and forecasts: an item in state discrepancy, owner Forecasting support"
+   },
+   {
+    "seq": 208,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 12 Desires and forecasts: an item in state completed, owner Forecasting support"
+   },
+   {
+    "seq": 207,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 12 Desires and forecasts: an item in state completed, owner Forecasting support"
+   },
+   {
+    "seq": 206,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 11 Feed health: an item in state missing evidence, owner Platform Support"
+   },
+   {
+    "seq": 205,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 11 Feed health: an item in state discrepancy, owner Platform Support"
+   },
+   {
+    "seq": 204,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 11 Feed health: an item in state completed, owner Platform Support"
+   },
+   {
+    "seq": 203,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 11 Feed health: an item in state completed, owner Platform Support"
+   },
+   {
+    "seq": 202,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 11 Feed health: an item in state completed, owner Platform Support"
+   },
+   {
+    "seq": 201,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 10 Iota and market access: an item in state completed, owner ATI"
+   },
+   {
+    "seq": 200,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 10 Iota and market access: an item in state not yet due, owner ATI"
+   },
+   {
+    "seq": 199,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 10 Iota and market access: an item in state completed, owner ATI"
+   },
+   {
+    "seq": 198,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 10 Iota and market access: an item in state completed, owner ATI"
+   },
+   {
+    "seq": 197,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 9 Alpha strength: an item in state missing evidence, owner Forecasting support"
+   },
+   {
+    "seq": 196,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 9 Alpha strength: an item in state missing evidence, owner Forecasting support"
+   },
+   {
+    "seq": 195,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 9 Alpha strength: an item in state completed, owner Forecasting support"
+   },
+   {
+    "seq": 194,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 9 Alpha strength: an item in state completed, owner Forecasting support"
+   }
+  ],
+  "page": 2,
+  "pages": 10,
+  "sealed": null,
+  "problems": []
+ }
+}

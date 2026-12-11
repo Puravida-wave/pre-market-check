@@ -1,0 +1,14 @@
+{
+ "method": "POST",
+ "path": "/api/sandbox/saved-run",
+ "status": 403,
+ "sent": {
+  "day": "practice"
+ },
+ "answer": {
+  "error": {
+   "code": "sandbox_only",
+   "message": "This tool works on the sandbox's copy, and the dashboard is showing the real record. Nothing was changed."
+  }
+ }
+}

@@ -1,0 +1,71 @@
+/* Run, the fleet: the diagram (stages in order, nodes for agents, gates for hooks, arrows between), and the team as one table that keeps every word whole,
+   with what the agents are doing now under it. Tokens only; no border, no outline (the keyboard focus ring comes from the base sheet), no animation (the
+   running mark is the shared spinner, which holds still for a person who asked for less motion). */
+
+/* ---- the flow: one stage under another, an arrow between ---- */
+.dx-fleet { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.dx-fleet-stage { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.dx-fleet-stage p, .dx-fleet-stage ol, .dx-fleet-stage ul, .dx-fleet-stage dl, .dx-fleet-stage dd { margin: 0; }
+.dx-fleet-arrow { align-self: center; flex: none; color: var(--dim); }
+
+/* ---- an agent, a stage of code or of a person, a hook: each one shade on the card ---- */
+.dx-fleet-node, .dx-fleet-box, .dx-fleet-gate { position: relative; display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--row-alt); }
+.dx-fleet-node { background: var(--lane); }
+.dx-fleet-node[data-role="judge"] { background: var(--accent-soft); }
+.dx-fleet-gate { background: var(--inset); }
+.dx-fleet-node header, .dx-fleet-box header, .dx-fleet-gate header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.dx-fleet-node h3, .dx-fleet-box h3, .dx-fleet-gate h3 { margin: 0; color: var(--fg); font: var(--weight-semibold) var(--text-lg)/var(--lh-lg) var(--font-sans); overflow-wrap: normal; }
+.dx-fleet-kind { color: var(--muted); font: var(--weight-semibold) var(--text-sm)/var(--lh-sm) var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; }
+.dx-fleet-note, .dx-fleet-when { color: var(--fg-body); font: var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-sans); }
+
+/* An agent or a hook is one button over the whole node: the pointer and the keyboard both press it. The keyboard ring is the base sheet's, round the name;
+   the node as a whole takes the accent shade while it is pointed at or holds the keyboard. */
+.dx-fleet-open { padding: 0; border: none; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.dx-fleet-stretch::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-md); }
+.dx-fleet-open:hover { text-decoration: underline; }
+.dx-fleet-node:hover, .dx-fleet-gate:hover, .dx-fleet-node:has(:focus-visible), .dx-fleet-gate:has(:focus-visible) { background: var(--accent-soft); }
+.dx-fleet-box a { position: relative; z-index: 1; }
+
+/* ---- the helpers side by side as the room allows, the hooks beside each other ---- */
+.dx-fleet-agents, .dx-fleet-gates { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-3); }
+.dx-fleet-gates { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+/* ---- where an agent stands: a dot or the running mark, and the word ---- */
+.dx-fleet-state { display: flex; align-items: center; gap: var(--space-2); color: var(--muted); font: var(--weight-semibold) var(--text-md)/var(--lh-md) var(--font-sans); }
+.dx-fleet-dot { flex: none; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--dim); }
+.dx-fleet-state[data-state="working"] { color: var(--run); }
+.dx-fleet-state[data-state="done"] { color: var(--done); }
+.dx-fleet-state[data-state="done"] .dx-fleet-dot { background: var(--done); }
+.dx-fleet-state[data-state="stopped"], .dx-fleet-state[data-state="waiting"] { color: var(--wait); }
+.dx-fleet-state[data-state="stopped"] .dx-fleet-dot, .dx-fleet-state[data-state="waiting"] .dx-fleet-dot { background: var(--wait); }
+
+/* ---- what a node says of itself: a label small above its words; a model, a state and a count never break ---- */
+.dx-fleet-facts { display: flex; flex-direction: column; gap: var(--space-2); }
+.dx-fleet-facts dt { color: var(--muted); font: var(--weight-semibold) var(--text-sm)/var(--lh-sm) var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; }
+.dx-fleet-facts dd { color: var(--fg); font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-sans); overflow-wrap: normal; }
+.dx-fleet-list { margin: 0; padding-left: var(--space-4); }
+.dx-nobreak { white-space: nowrap; }
+
+/* ---- the steps of a stage, as the pipeline gives them ---- */
+.dx-fleet-steps { display: flex; flex-direction: column; gap: var(--space-2); padding: 0; list-style: none; }
+.dx-fleet-step { display: flex; align-items: flex-start; gap: var(--space-3); }
+.dx-fleet-step-body { display: flex; flex-direction: column; min-width: 0; }
+.dx-fleet-step-body a { color: var(--fg); font: var(--weight-semibold) var(--text-base)/var(--lh-base) var(--font-sans); text-decoration: none; }
+.dx-fleet-step-body a:hover { text-decoration: underline; }
+.dx-fleet-status { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--muted); font: var(--weight-semibold) var(--text-sm)/var(--lh-sm) var(--font-sans); }
+.dx-fleet-step[data-status="done"] .dx-fleet-status { color: var(--done); }
+.dx-fleet-step[data-status="active"] .dx-fleet-status { color: var(--run); }
+.dx-fleet-step[data-status="waiting"] .dx-fleet-status, .dx-fleet-step[data-status="out_of_date"] .dx-fleet-status { color: var(--wait); }
+.dx-fleet-step[data-status="failed"] .dx-fleet-status { color: var(--fail); }
+.dx-fleet-found { color: var(--fg-body); font: var(--weight-regular) var(--text-md)/var(--lh-md) var(--font-sans); }
+
+/* ---- the team table: ten columns that keep every word whole; where the window is too narrow for them it scrolls sideways inside its card ---- */
+.dx-agents-table { overflow-x: auto; }
+.dx-agents-table .dx-table thead th { white-space: nowrap; }
+.dx-agents-table .dx-table tbody th, .dx-agents-table .dx-table td { overflow-wrap: normal; word-break: normal; }
+.dx-agents-table .dx-nobreak { white-space: nowrap; }
+
+/* ---- what the agents are doing now: a part inside the team's card, under its table ---- */
+.dx-fleet-sub { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; padding-top: var(--space-3); }
+.dx-fleet-sub h3 { margin: 0; color: var(--fg-strong); font: var(--weight-semibold) var(--text-lg)/var(--lh-lg) var(--font-sans); }
+.dx-fleet-sub p { margin: 0; }

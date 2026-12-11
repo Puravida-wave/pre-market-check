@@ -68,10 +68,10 @@ else.
   the job card (`agent.json`, the `run` block). The agent cannot change the card: a person's yes is asked first, and a run
   nobody watches is refused. The runner and `claude -p` read the same block, so the command line and the SDK stop at the
   same limits, and both run the model the card names.
-- **The stage is tight the same way for both.** `premarket/agent_run.py` holds it once: only the four named helpers (the
+- **The stage is tight the same way for both.** `premarket/agent/run.py` holds it once: only the four named helpers (the
   built-in helpers are off), a helper cannot start a helper (depth 1), at most four helpers at once, no dynamic workflows, no
   forks, no automatic memory. The SDK gets it as `ClaudeAgentOptions.env` and `disallowed_tools`; `claude -p` gets it in its
-  environment (`premarket/headless.py`). The permissions are the same too: `agent_run.ALLOWED_TOOLS` is what the SDK passes as
+  environment (`premarket/launch/headless.py`). The permissions are the same too: `agent_run.ALLOWED_TOOLS` is what the SDK passes as
   `allowed_tools` and `claude -p` as `--allowedTools`, both run in `dontAsk` mode, and both load the project's settings only
   (`setting_sources=["project"]`, `--setting-sources project`), so neither depends on what is in `~/.claude`. Variables in the project's `.claude/settings.json` wait until a person trusts the
   folder, so they are not relied on; the deny rules are in the settings too. Neither way is ever started in bare mode: it skips
@@ -155,8 +155,8 @@ path. The agent cannot run the export or import this module, because the score i
 
 ## For developers
 
-- **Files.** `premarket/agent_sdk.py` is the runner (`python3 -m premarket.agent_sdk <day> [--recheck]`).
-  `premarket/agent_run.py`, `premarket/agent_record.py` and `premarket/agent_stage.py` are shared with the command line: the
+- **Files.** `premarket/launch/agent_sdk.py` is the runner (`python3 -m premarket.launch.agent_sdk <day> [--recheck]`).
+  `premarket/agent/run.py`, `premarket/agent/record.py` and `premarket/agent/stage.py` are shared with the command line: the
   limits and the stage, the record, and the switch with its status. `premarket/sdk.py` is the data SDK and the `export` command.
   The optional dependency is declared in `pyproject.toml`: `pip install -e ".[sdk]"` (for Python 3.10 and later only).
   `claude_agent_sdk` is imported in one function, so the engine still needs nothing, and the runner itself works on Python 3.9: it
@@ -173,8 +173,8 @@ path. The agent cannot run the export or import this module, because the score i
   in 30 seconds refuses the call. Only the settings hook writes `runs/.activity.jsonl`, so a call is logged once.
 - **Exit codes.** 0 finished, 1 the agent stopped with an error, 2 it could not start (a bad day, a missing skill or
   guard, a bad settings file), 127 the package is missing, 130 stopped by a person.
-- **Reuse.** The data SDK builds on `premarket/reading.py` (`market_rows`, `check_rows`, `read_evidence`, `score_lines`, and
-  the filters for what waits for a person), `premarket/schedule.py` (`next_to_run`), and `look` and `waiting_text` in the same reading file. The app
+- **Reuse.** The data SDK builds on `premarket/days/reading.py` (`market_rows`, `check_rows`, `read_evidence`, `score_lines`, and
+  the filters for what waits for a person), `premarket/schedule/schedule.py` (`next_to_run`), and `look` and `waiting_text` in the same reading file. The app
   and the SDK count the same way because they run the same code, and the SDK loads none of the app's HTTP server.
-- **Tests.** `tests/test_agent_sdk.py` injects a fake `claude_agent_sdk` module and never installs the package, starts
-  Claude Code or reads a key. `tests/test_sdk.py` reads a temp copy of `docs/example-runs/practice`.
+- **Tests.** `tests/unit/launch/test_agent_sdk.py` injects a fake `claude_agent_sdk` module and never installs the package, starts
+  Claude Code or reads a key. `tests/unit/test_sdk.py` reads a temp copy of `docs/example-runs/practice`.

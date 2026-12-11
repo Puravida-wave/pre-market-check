@@ -1,0 +1,16 @@
+{
+ "method": "PUT",
+ "path": "/api/settings",
+ "status": 400,
+ "sent": {
+  "key": "borrow.min_approval_ratio",
+  "value": "5",
+  "by": "Ana Ruiz"
+ },
+ "answer": {
+  "error": {
+   "code": "bad_setting",
+   "message": "The lowest share of a borrow request you accept must be a number above 0 and up to 1, like 0.85. Use none to leave it unset. Nothing was changed."
+  }
+ }
+}

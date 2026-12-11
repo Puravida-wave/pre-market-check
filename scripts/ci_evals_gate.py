@@ -14,7 +14,7 @@ results. `score` always exits 0 (its scorecard is the result), so this script re
   - the scorecard is missing the engine lines.
 
 When the practice morning is among the days, the gate also scores its saved run, docs/example-runs/practice, against the day's
-reference answer (evals/reference/practice.agent.json) with premarket/score.py: the saved run must keep scoring in full. That is the
+reference answer (evals/reference/practice.agent.json) with premarket/days/score.py: the saved run must keep scoring in full. That is the
 agent's side of the answer, checked with no model: the findings are a file, and the reference answer is a file.
 
 Each key says the settings it is scored with (the borrow limit, for one), and `score` puts them in a temporary copy of
@@ -40,7 +40,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
-from premarket import score  # noqa: E402
+from premarket.days import score  # noqa: E402
 PRACTICE = "practice"          # the workshop's morning: it goes first
 GOLDEN = REPO_ROOT / "evals" / "golden"
 CHECK_LINE = re.compile(r"^Engine check states\s+(\d+)/(\d+)\s*$", re.MULTILINE)

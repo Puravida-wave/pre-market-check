@@ -1,0 +1,242 @@
+{
+ "method": "GET",
+ "path": "/api/history?day=practice&page=2",
+ "status": 200,
+ "answer": {
+  "where": "history",
+  "intact": true,
+  "sentence": "History intact: 221 rows.",
+  "rows": 221,
+  "tables": [
+   {
+    "table": "read_receipts",
+    "rows": 44
+   },
+   {
+    "table": "runs",
+    "rows": 2
+   },
+   {
+    "table": "flags",
+    "rows": 164
+   },
+   {
+    "table": "drafts",
+    "rows": 0
+   },
+   {
+    "table": "decisions",
+    "rows": 0
+   },
+   {
+    "table": "agent_runs",
+    "rows": 0
+   },
+   {
+    "table": "agent_steps",
+    "rows": 0
+   },
+   {
+    "table": "desk_log",
+    "rows": 10
+   },
+   {
+    "table": "open_issues",
+    "rows": 1
+   },
+   {
+    "table": "feedback_cases",
+    "rows": 0
+   },
+   {
+    "table": "skill_versions",
+    "rows": 0
+   },
+   {
+    "table": "limit_changes",
+    "rows": 0
+   }
+  ],
+  "latest": [
+   {
+    "seq": 196,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 9 Alpha strength: an item in state missing evidence, owner Forecasting support"
+   },
+   {
+    "seq": 195,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 9 Alpha strength: an item in state completed, owner Forecasting support"
+   },
+   {
+    "seq": 194,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 9 Alpha strength: an item in state completed, owner Forecasting support"
+   },
+   {
+    "seq": 193,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 9 Alpha strength: an item in state discrepancy, owner Forecasting support"
+   },
+   {
+    "seq": 192,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 9 Alpha strength: an item in state completed, owner Forecasting support"
+   },
+   {
+    "seq": 191,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 9 Alpha strength: an item in state completed, owner Forecasting support"
+   },
+   {
+    "seq": 190,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 8 Tyburn signals and features: an item in state completed, owner Execution desk"
+   },
+   {
+    "seq": 189,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 8 Tyburn signals and features: an item in state completed, owner Execution desk"
+   },
+   {
+    "seq": 188,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 8 Tyburn signals and features: an item in state completed, owner Execution desk"
+   },
+   {
+    "seq": 187,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 8 Tyburn signals and features: an item in state completed, owner Execution desk"
+   },
+   {
+    "seq": 186,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 7 Tyburn health: an item in state completed, owner Platform Support"
+   },
+   {
+    "seq": 185,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 7 Tyburn health: an item in state completed, owner Platform Support"
+   },
+   {
+    "seq": 184,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 7 Tyburn health: an item in state completed, owner Platform Support"
+   },
+   {
+    "seq": 183,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 7 Tyburn health: an item in state completed, owner Platform Support"
+   },
+   {
+    "seq": 182,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 6b Risk instructions: an item in state known explanation, owner Execution desk"
+   },
+   {
+    "seq": 181,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 6b Risk instructions: an item in state discrepancy, owner Execution desk"
+   },
+   {
+    "seq": 180,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 6b Risk instructions: an item in state completed, owner Execution desk"
+   },
+   {
+    "seq": 179,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 6 Risk settings: an item in state completed, owner Execution desk"
+   },
+   {
+    "seq": 178,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 6 Risk settings: an item in state completed, owner Execution desk"
+   },
+   {
+    "seq": 177,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 6 Risk settings: an item in state completed, owner Execution desk"
+   },
+   {
+    "seq": 176,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 6 Risk settings: an item in state completed, owner Execution desk"
+   },
+   {
+    "seq": 175,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 5 Admiral alerts: an item in state not yet due, owner ATI"
+   },
+   {
+    "seq": 174,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 5 Admiral alerts: an item in state completed, owner Execution desk"
+   },
+   {
+    "seq": 173,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 5 Admiral alerts: an item in state completed, owner Execution desk"
+   },
+   {
+    "seq": 172,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 5 Admiral alerts: an item in state completed, owner Execution desk"
+   }
+  ],
+  "page": 2,
+  "pages": 9,
+  "sealed": null,
+  "problems": []
+ }
+}

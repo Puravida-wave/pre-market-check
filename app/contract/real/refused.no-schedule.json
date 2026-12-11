@@ -1,0 +1,14 @@
+{
+ "method": "POST",
+ "path": "/api/scheduler/start",
+ "status": 409,
+ "sent": {
+  "by": "Ana Ruiz"
+ },
+ "answer": {
+  "error": {
+   "code": "no_schedule",
+   "message": "There is no config/schedule.json, so the desk has no schedule of its own: the jobs shown are the example's (config/schedule.example.json). Copy the example to config/schedule.json and change the copy, then start the scheduler. Nothing was started."
+  }
+ }
+}

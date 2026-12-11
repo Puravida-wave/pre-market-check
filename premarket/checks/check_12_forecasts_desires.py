@@ -1,8 +1,8 @@
 """Check 12: desires and forecasts. The limits come from the data file itself."""
 from __future__ import annotations
 
-from premarket.items import key_of, make_item, scope
-from premarket.states import Facts
+from premarket.core.items import key_of, make_item, scope
+from premarket.core.states import Facts
 
 CHECK_ID = "12"
 NAME = "Desires and forecasts"

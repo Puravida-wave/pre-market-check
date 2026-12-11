@@ -1,0 +1,15 @@
+/* A process's state in a word, and its steps: the theme's status colours (running blue, done green, failed red, stopped and waiting amber). Tokens only. */
+.dx-proc-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; }
+.dx-proc-top b { font-size: var(--text-lg); font-weight: var(--weight-semibold); color: var(--fg-strong); }
+.dx-proc-state { font-size: var(--text-sm); font-weight: var(--weight-semibold); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.dx-proc-state[data-state="running"] { color: var(--run); }
+.dx-proc-state[data-state="done"] { color: var(--done); }
+.dx-proc-state[data-state="failed"] { color: var(--fail); }
+.dx-proc-state[data-state="stopped"], .dx-proc-state[data-state="waiting"] { color: var(--wait); }
+.dx-proc-steps { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.dx-proc-steps li { display: flex; gap: var(--space-3); align-items: flex-start; }
+.dx-proc-n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: var(--radius-full); background: var(--inset); color: var(--muted); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.dx-proc-steps li[data-state="done"] .dx-proc-n { background: var(--ok-bg); color: var(--done); }
+.dx-proc-steps li[data-state="running"] .dx-proc-n { background: var(--info-bg); color: var(--run); }
+.dx-proc-steps li[data-state="failed"] .dx-proc-n { background: var(--danger-bg); color: var(--fail); }
+.dx-proc-step { display: flex; flex-direction: column; gap: var(--space-0); min-width: 0; font-size: var(--text-base); line-height: var(--lh-base); }

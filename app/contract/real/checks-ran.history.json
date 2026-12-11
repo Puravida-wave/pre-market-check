@@ -1,0 +1,242 @@
+{
+ "method": "GET",
+ "path": "/api/history?day=practice&page=1",
+ "status": 200,
+ "answer": {
+  "where": "history",
+  "intact": true,
+  "sentence": "History intact: 116 rows.",
+  "rows": 116,
+  "tables": [
+   {
+    "table": "read_receipts",
+    "rows": 22
+   },
+   {
+    "table": "runs",
+    "rows": 1
+   },
+   {
+    "table": "flags",
+    "rows": 82
+   },
+   {
+    "table": "drafts",
+    "rows": 0
+   },
+   {
+    "table": "decisions",
+    "rows": 0
+   },
+   {
+    "table": "agent_runs",
+    "rows": 0
+   },
+   {
+    "table": "agent_steps",
+    "rows": 0
+   },
+   {
+    "table": "desk_log",
+    "rows": 10
+   },
+   {
+    "table": "open_issues",
+    "rows": 1
+   },
+   {
+    "table": "feedback_cases",
+    "rows": 0
+   },
+   {
+    "table": "skill_versions",
+    "rows": 0
+   },
+   {
+    "table": "limit_changes",
+    "rows": 0
+   }
+  ],
+  "latest": [
+   {
+    "seq": 116,
+    "table": "open_issues",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "memory/practice.json#M-1",
+    "what": "open issue M-1 for practice, approved by Example only: a named person signs here, to recheck before 08:00"
+   },
+   {
+    "seq": 115,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:10",
+    "what": "desk log: Ana Ruiz, command, for practice"
+   },
+   {
+    "seq": 114,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:9",
+    "what": "desk log: Ana Ruiz, blocked, for practice, refused"
+   },
+   {
+    "seq": 113,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:8",
+    "what": "desk log: Tom Baker, blocked, refused"
+   },
+   {
+    "seq": 112,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:7",
+    "what": "desk log: Ana Ruiz, blocked, refused"
+   },
+   {
+    "seq": 111,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:6",
+    "what": "desk log: Tom Baker, decision"
+   },
+   {
+    "seq": 110,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:5",
+    "what": "desk log: Ana Ruiz, blocked, refused"
+   },
+   {
+    "seq": 109,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:4",
+    "what": "desk log: Ana Ruiz, blocked, for practice, refused"
+   },
+   {
+    "seq": 108,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:3",
+    "what": "desk log: Ana Ruiz, blocked, refused"
+   },
+   {
+    "seq": 107,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:2",
+    "what": "desk log: Ana Ruiz, blocked, for practice, refused"
+   },
+   {
+    "seq": 106,
+    "table": "desk_log",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/desk.log.jsonl:1",
+    "what": "desk log: someone, blocked, for practice, refused"
+   },
+   {
+    "seq": 105,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 16 T0 desired trades: an item in state missing evidence, owner Senior Execution"
+   },
+   {
+    "seq": 104,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 16 T0 desired trades: an item in state not yet due, owner Senior Execution"
+   },
+   {
+    "seq": 103,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 16 T0 desired trades: an item in state not yet due, owner Senior Execution"
+   },
+   {
+    "seq": 102,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 16 T0 desired trades: an item in state not yet due, owner Senior Execution"
+   },
+   {
+    "seq": 101,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 14 Post-open optimiser: an item in state missing evidence, owner Execution desk"
+   },
+   {
+    "seq": 100,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 14 Post-open optimiser: an item in state not yet due, owner Execution desk"
+   },
+   {
+    "seq": 99,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 14 Post-open optimiser: an item in state not yet due, owner Execution desk"
+   },
+   {
+    "seq": 98,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 14 Post-open optimiser: an item in state not yet due, owner Execution desk"
+   },
+   {
+    "seq": 97,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 13 Alpha status: an item in state missing evidence, owner Forecasting support"
+   },
+   {
+    "seq": 96,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 13 Alpha status: an item in state completed, owner Forecasting support"
+   },
+   {
+    "seq": 95,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 13 Alpha status: an item in state discrepancy, owner Forecasting support"
+   },
+   {
+    "seq": 94,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 13 Alpha status: an item in state completed, owner Forecasting support"
+   },
+   {
+    "seq": 93,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 12 Desires and forecasts: an item in state discrepancy, owner Forecasting support"
+   },
+   {
+    "seq": 92,
+    "table": "flags",
+    "at": "2026-11-04T07:50:00Z",
+    "source": "runs/practice/evidence.json",
+    "what": "check 12 Desires and forecasts: an item in state completed, owner Forecasting support"
+   }
+  ],
+  "page": 1,
+  "pages": 5,
+  "sealed": null,
+  "problems": []
+ }
+}

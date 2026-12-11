@@ -1,0 +1,162 @@
+{
+ "method": "GET",
+ "path": "/api/board?day=practice",
+ "status": 200,
+ "answer": {
+  "at": "07:55",
+  "answer": "London is not ready; Xetra is ready with exceptions; New York is not due yet; Tokyo is closed; the first open is London and Xetra at 08:00 UTC.",
+  "markets": [
+   {
+    "mic": "XLON",
+    "name": "London",
+    "status": "not_ready",
+    "decidable": true,
+    "digest": "9dd40ccf9f84d035738db1da57ae61ccb845b6ac657ecc44cc3af5771fea38dd",
+    "blockers": [
+     {
+      "item": "5:XLON_MD_Primary",
+      "text": "Critical alert (Feed), not acknowledged, raised 2026-11-04T07:42:18Z",
+      "file": "alerts_check.csv",
+      "line": 2,
+      "owner": "Platform Support",
+      "next_step": "Platform Support looks into it and checks again in 15 minutes.",
+      "agent_note": null,
+      "note_checked": false,
+      "note_held": null,
+      "looked_into": false,
+      "blocks": true
+     }
+    ]
+   },
+   {
+    "mic": "XETR",
+    "name": "Xetra",
+    "status": "ready_with_exceptions",
+    "decidable": true,
+    "digest": "2f106346e426f702c9aad91177b1b306d6efeba73bc4863bfe0b62ebbbbcc241",
+    "blockers": []
+   },
+   {
+    "mic": "XNAS",
+    "name": "New York",
+    "status": "not_due_yet",
+    "decidable": false,
+    "digest": "fcc68032b5c804640c6498099788a01316f84cc592740ae160a26877c7a792cf",
+    "blockers": [
+     {
+      "item": "5:ENG-003",
+      "text": "Critical alert (Engine), not acknowledged, raised 2026-11-04T07:28:11Z",
+      "file": "alerts_check.csv",
+      "line": 6,
+      "owner": "ATI",
+      "next_step": "XNAS opens at 14:30Z and its connections are due from 13:30Z. Check again before it opens.",
+      "agent_note": null,
+      "note_checked": false,
+      "note_held": null,
+      "looked_into": false,
+      "blocks": true
+     },
+     {
+      "item": "6b:RI-000782",
+      "text": "instruction RI-000782 (Open, ticket RISK-1043): \"Add AAPL.OQ to restricted list pending compliance review\"; CHG-20261104-0002 is not approved (no approving user); CHG-20261104-0002 is not in risk_settings_check (not entered)",
+      "file": "risk_instructions.csv",
+      "line": 3,
+      "owner": "Execution desk",
+      "next_step": "Execution desk looks into it and checks again in 15 minutes.",
+      "agent_note": null,
+      "note_checked": false,
+      "note_held": null,
+      "looked_into": false,
+      "blocks": true
+     },
+     {
+      "item": "10:ENG-003",
+      "text": "live, not running: order-router; exchanges: XNAS pre_open, 405 min to open; XNYS unknown",
+      "file": "iota_engines.csv",
+      "line": 4,
+      "owner": "ATI",
+      "next_step": "XNAS opens at 14:30Z and its connections are due from 13:30Z. Check again before it opens.",
+      "agent_note": null,
+      "note_checked": false,
+      "note_held": null,
+      "looked_into": false,
+      "blocks": true
+     },
+     {
+      "item": "1:AAPL.OQ",
+      "text": "qtg 231.87, bbg 231.87 (0.0 bps), reu missing (empty), date 2026-11-03 (expected 2026-11-03)",
+      "file": "close_price_check.csv",
+      "line": 5,
+      "owner": "Execution desk",
+      "next_step": "Execution desk looks into it and checks again in 15 minutes.",
+      "agent_note": null,
+      "note_checked": false,
+      "note_held": null,
+      "looked_into": false,
+      "blocks": false
+     },
+     {
+      "item": "2:AAPL.OQ",
+      "text": "bookings - epsilon = +1000 shares, extractor - epsilon = +1000 shares, break notional USD 231,870",
+      "file": "position_extractor.csv",
+      "line": 5,
+      "owner": "Execution desk",
+      "next_step": "Execution desk looks into it and checks again in 15 minutes.",
+      "agent_note": null,
+      "note_checked": false,
+      "note_held": null,
+      "looked_into": false,
+      "blocks": false
+     },
+     {
+      "item": "2b:MT-0004514",
+      "text": "AAPL.OQ Buy 5000 (signed +5000), no CA reference",
+      "file": "manual_trades_check.csv",
+      "line": 4,
+      "owner": "Execution desk",
+      "next_step": "Execution desk looks into it and checks again in 15 minutes.",
+      "agent_note": null,
+      "note_checked": false,
+      "note_held": null,
+      "looked_into": false,
+      "blocks": false
+     }
+    ]
+   },
+   {
+    "mic": "XTKS",
+    "name": "Tokyo",
+    "status": "closed",
+    "decidable": false,
+    "digest": "45bbcb51ca633222e2cafc564be4b8b6f6f6c47ddba1acabf8a6b4a27f8e3977",
+    "blockers": []
+   }
+  ],
+  "borrow": [
+   {
+    "bank": "Goldman Sachs",
+    "state": "missing_evidence",
+    "text": "approved 118500000 of requested 125000000 (ratio 0.948). No limit set, no verdict.",
+    "item_id": "3:Goldman Sachs"
+   },
+   {
+    "bank": "J.P. Morgan",
+    "state": "missing_evidence",
+    "text": "approved 61200000 of requested 76500000 (ratio 0.800). No limit set, no verdict.",
+    "item_id": "3:J.P. Morgan"
+   },
+   {
+    "bank": "UBS",
+    "state": "missing_evidence",
+    "text": "requested 42000000, approved is empty (no response)",
+    "item_id": "3:UBS"
+   }
+  ],
+  "decisions": [],
+  "agent": {
+   "state": "not_started",
+   "reason": "The agents have not started, so these are the findings of code alone."
+  },
+  "problems": []
+ }
+}

@@ -1,0 +1,336 @@
+{
+ "app": {
+  "name": "Pre-market agent",
+  "version": "0.2.0",
+  "folder": "premarket-fixtures-OsNP0F"
+ },
+ "workflow": {
+  "title": "Pre-market checks agent",
+  "one_line": "Code computes. The agent investigates. A person approves.",
+  "blocks": [
+   {
+    "id": 1,
+    "name": "Code finds what is wrong",
+    "steps": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "message": "No AI in this phase. By the end of step 6 every check has a state chosen by code and evidence a person can open. Nothing the AI says can change that state.",
+    "n": 1
+   },
+   {
+    "id": 2,
+    "name": "The AI explains, code checks the AI",
+    "steps": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "message": "The AI takes only what code flagged, and investigates with read-only tools. Code finds every number in what it wrote in its source again, and the judges mark how the drafts read. If the AI is down, phase 1 still runs and the board still fills, and the items are marked not looked into yet.",
+    "n": 2
+   },
+   {
+    "id": 3,
+    "name": "People decide, code remembers",
+    "steps": [
+     13,
+     14,
+     15,
+     16
+    ],
+    "message": "A person approves the words and a person decides hold or trade, each by name. Late news reruns the checks. Each decision is kept, and the AI never reads what the desk said about it.",
+    "n": 3
+   }
+  ],
+  "steps": [
+   {
+    "n": 1,
+    "key": "trigger",
+    "block": 1,
+    "name": "Start",
+    "who": "code",
+    "plain": "The scheduler starts the run before each open, or a named person does.",
+    "command": "python3 -m premarket run <scenario>",
+    "writes": "runs/<scenario>/run.json",
+    "dies_without": "It runs only when someone remembers to open it. After a week nobody does.",
+    "production": "A scheduler entry per market, about 60 minutes before each open, and one after it."
+   },
+   {
+    "n": 2,
+    "key": "context",
+    "block": 1,
+    "name": "Market clocks",
+    "who": "code",
+    "plain": "Works out each market's phase on its own calendar.",
+    "command": "python3 -m premarket run <scenario> --until 2",
+    "writes": "runs/<scenario>/run.json",
+    "dies_without": "It raises alarms about markets that are shut or not yet due, and people stop reading it.",
+    "production": "Exchange calendars and session times from the calendar service, not from a file."
+   },
+   {
+    "n": 3,
+    "key": "load",
+    "block": 1,
+    "name": "Read the data",
+    "who": "code",
+    "plain": "Reads your tables as of 07:45 and keeps a receipt, not a copy: the file, its row count and its sha256.",
+    "command": "python3 -m premarket run <scenario> --until 3",
+    "writes": "runs/<scenario>/run.json",
+    "dies_without": "One wrong identifier or one blank read as zero, and its numbers cannot be trusted.",
+    "production": "The 22 live extracts in place of CSV files, each with a named owner and an arrival time."
+   },
+   {
+    "n": 4,
+    "key": "checks",
+    "block": 1,
+    "name": "Run the checks",
+    "who": "code",
+    "plain": "Counts, compares and sums.",
+    "command": "python3 -m premarket run <scenario> --until 4",
+    "writes": "runs/<scenario>/evidence.json",
+    "dies_without": "The model does the arithmetic, gets it nearly right, and nobody can say when it is wrong.",
+    "production": "Desk-approved thresholds with their sources, and the checks reviewed against the desk's notebook."
+   },
+   {
+    "n": 5,
+    "key": "classify",
+    "block": 1,
+    "name": "Give each item an outcome",
+    "who": "code",
+    "plain": "Blocker, discrepancy, missing evidence, not yet due.",
+    "command": "python3 -m premarket run <scenario> --until 5",
+    "writes": "runs/<scenario>/evidence.json",
+    "dies_without": "Everything is green or red. Not checked yet and could not check hide inside green.",
+    "production": "The desk's agreement on what each of the seven states means for each check."
+   },
+   {
+    "n": 6,
+    "key": "findings",
+    "block": 1,
+    "name": "Set each status",
+    "who": "code",
+    "plain": "From the desk's blocking list. The AI never sets it. Code also joins items on shared IDs here, the candidate threads.",
+    "command": "python3 -m premarket run <scenario>",
+    "writes": "runs/<scenario>/evidence.md",
+    "dies_without": "Nobody can verify what it says, so they redo the work by hand.",
+    "production": "A place to keep each run's evidence that the desk can open and audit."
+   },
+   {
+    "n": 7,
+    "key": "chief",
+    "block": 2,
+    "name": "Lead agent",
+    "who": "agent",
+    "plain": "Takes only what code flagged, and picks a skill for each.",
+    "command": "/premarket-run <scenario>",
+    "writes": "",
+    "dies_without": "It is a prompt in someone's chat window. It behaves differently for every person who tries it.",
+    "production": "Claude Code access for the desk in the production environment, with the same rules and permissions."
+   },
+   {
+    "n": 8,
+    "key": "investigate",
+    "block": 2,
+    "name": "Helpers investigate",
+    "who": "agent",
+    "plain": "Read-only. Every fact with its row, guesses labelled.",
+    "command": "/premarket-run <scenario>",
+    "writes": "",
+    "dies_without": "It reports numbers and leaves the looking-into to you, which was the slow part.",
+    "production": "Read access for the specialists to the handover notes, release list and tickets."
+   },
+   {
+    "n": 9,
+    "key": "correlate",
+    "block": 2,
+    "name": "Link the findings",
+    "who": "agent",
+    "plain": "Flags that share one cause become one thread, on the links code made at step 6.",
+    "command": "/premarket-run <scenario>",
+    "writes": "runs/<scenario>/findings.json",
+    "dies_without": "Five alerts for one outage. The desk mutes it.",
+    "production": "The desk's own dependency map in place of the placeholder one."
+   },
+   {
+    "n": 10,
+    "key": "drafts",
+    "block": 2,
+    "name": "Draft the message",
+    "who": "agent",
+    "plain": "Writes to the owner the routing table names.",
+    "command": "/premarket-run <scenario>",
+    "writes": "runs/<scenario>/drafts/",
+    "dies_without": "The right finding goes to the wrong person, or to nobody.",
+    "production": "The real escalation routes and contacts in the routing table."
+   },
+   {
+    "n": 11,
+    "key": "cite",
+    "block": 2,
+    "name": "Number check",
+    "who": "code",
+    "plain": "Finds every number in the draft again in its source.",
+    "command": "python3 -m premarket cite <scenario>",
+    "writes": "runs/<scenario>/citation_check.json",
+    "dies_without": "It invents one citation, someone notices, and trust is gone for good.",
+    "production": "Nothing new. The number check runs as it is."
+   },
+   {
+    "n": 12,
+    "key": "judge",
+    "block": 2,
+    "name": "Judges",
+    "who": "agent",
+    "plain": "Each judge asks one thing of a draft: sourced, labelled, right person, clear. The marks are advice: the judge never grades numbers, states or owners.",
+    "command": "python3 -m premarket judge <scenario>",
+    "writes": "runs/<scenario>/judge.json",
+    "dies_without": "A guess written as a fact, or a vague ask, reaches a person with nothing to warn them. The number check cannot see that.",
+    "production": "A judge step after the number check in each morning job, a rubric the desk owns, and a calibration against the desk's own labels before the marks are trusted."
+   },
+   {
+    "n": 13,
+    "key": "approval",
+    "block": 3,
+    "name": "Approve the words",
+    "who": "person",
+    "plain": "AOMC approves or rejects, by name.",
+    "command": "python3 -m premarket approve <scenario> <draft> --by <name>",
+    "writes": "runs/<scenario>/approvals.json",
+    "dies_without": "Nobody will let it near anything outward, so it never leaves the sandbox.",
+    "production": "The desk's approval step in the tool they already use, with the record kept."
+   },
+   {
+    "n": 14,
+    "key": "hold_or_trade",
+    "block": 3,
+    "name": "Hold or trade",
+    "who": "person",
+    "plain": "The execution lead decides hold or trade for each due market, by name.",
+    "command": "the 07:55 board in the app: Hold or Trade for each due market",
+    "writes": "runs/<scenario>/board_decisions.json",
+    "dies_without": "The board says which market is ready and nobody owns the call, so it is made in a chat and leaves no record.",
+    "production": "The execution desk's own tool for the decision, with the name and the time kept on record."
+   },
+   {
+    "n": 15,
+    "key": "recheck",
+    "block": 3,
+    "name": "Recheck",
+    "who": "code",
+    "plain": "Late news reruns the checks. Only what changed goes on.",
+    "command": "python3 -m premarket recheck <scenario>",
+    "writes": "runs/<scenario>/changes.md",
+    "dies_without": "Its answer is stale by the time the market opens, so it gets ignored.",
+    "production": "A rerun whenever a late file or a new alert arrives, and the previous run kept."
+   },
+   {
+    "n": 16,
+    "key": "remember",
+    "block": 3,
+    "name": "Remember",
+    "who": "code",
+    "plain": "Each decision is kept as a labelled case, which the AI never reads. An open issue a person approves goes to memory, which the AI reads tomorrow and never writes.",
+    "command": "no command yet: a person files each case, and /extend-agent lesson helps",
+    "writes": "feedback/<scenario>/ and memory/<scenario>.json",
+    "dies_without": "It makes the same mistake every morning, because what the desk said about yesterday's drafts goes nowhere.",
+    "production": "A place the desk owns for its cases and approved open issues, where the AI may read memory and nothing else."
+   }
+  ]
+ },
+ "scenarios": [
+  {
+   "name": "best_case",
+   "csv_files": 22,
+   "trading_date": "2026-11-04",
+   "about": "A clean morning. The agent has almost nothing to do"
+  },
+  {
+   "name": "held_out",
+   "csv_files": 22,
+   "trading_date": "2026-11-04",
+   "about": "A day nobody has tuned against, for scoring"
+  },
+  {
+   "name": "practice",
+   "csv_files": 22,
+   "trading_date": "2026-11-04",
+   "about": "The practice morning: the 22 sample files as they arrived, every market judged at one time"
+  },
+  {
+   "name": "sample_day",
+   "csv_files": 22,
+   "trading_date": "2026-11-04",
+   "about": "The 22 sample files exactly as received"
+  },
+  {
+   "name": "worst_case",
+   "csv_files": 22,
+   "trading_date": "2026-11-04",
+   "about": "The same morning gone wrong: every check has something"
+  },
+  {
+   "name": "worst_case_t2",
+   "csv_files": 22,
+   "trading_date": "2026-11-04",
+   "about": "The worst case one capture later, for the recheck"
+  }
+ ],
+ "claude": {
+  "available": true
+ },
+ "card": {
+  "name": "premarket-checks-agent",
+  "purpose": "Gather the evidence, run the pre-market checks, look into what they flag and draft escalations for the Execution desk.",
+  "job": {
+   "replaces": "",
+   "done_by_today": "",
+   "minutes_today": 0,
+   "target_minutes_after": null,
+   "runs_when": "60 minutes before each open, and again after it",
+   "ready_by": "",
+   "if_late": "",
+   "reader": "",
+   "delivered_to": "The pre-market app, under Today; in production, the desk's own tool",
+   "decision_it_feeds": ""
+  },
+  "owner": "",
+  "deputy_owner": "",
+  "built_by": "",
+  "used_means": "A run on every trading day, and every draft decided by a person.",
+  "dormant_after_trading_days": 5,
+  "run": {
+   "model": "claude-opus-5-5",
+   "max_turns": 100,
+   "max_minutes": 30,
+   "max_budget_usd": 10
+  },
+  "next_actions": [],
+  "history": []
+ },
+ "practice_day": "practice",
+ "clock_utc": "07:45",
+ "owners": [
+  "Broker",
+  "ATI",
+  "Platform Support",
+  "Forecasting support",
+  "Senior Execution",
+  "Execution desk"
+ ],
+ "states": [
+  "completed",
+  "discrepancy",
+  "known_explanation",
+  "not_yet_due",
+  "not_applicable",
+  "missing_evidence",
+  "technical_failure"
+ ]
+}

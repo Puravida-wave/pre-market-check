@@ -1,0 +1,23 @@
+/* A panel on the right edge, 540 wide, over the whole window (the top bar too): the Run steps, the Processes and the detail of a row of a table.
+   The look is the owner's Figma frame 24:91. Tokens only. The panel is the shared dialog, so it holds the keyboard, closes with Escape and gives the
+   keyboard back to the control that opened it. */
+dialog.dialog.side:has(.dx-drawer) { width: min(540px, 100vw); border-radius: 0; box-shadow: -8px 0 24px color-mix(in srgb, var(--scrim) 56%, transparent); }
+dialog.dialog.side:has(.dx-drawer) .dialog-h { align-items: center; padding: 20px var(--space-5) 0 var(--space-5); }
+dialog.dialog.side:has(.dx-drawer) .dialog-h h2 { margin: 0; color: var(--fg); font: var(--weight-semibold) var(--text-2xl)/var(--lh-2xl) var(--font-sans); }
+dialog.dialog.side:has(.dx-drawer) .dialog-h .btn { width: 44px; height: 44px; border-radius: var(--radius-md); font-size: var(--text-2xl); }
+dialog.dialog.side:has(.dx-drawer) .dialog-b { padding: 18px var(--space-5) var(--space-5); }
+
+.dx-drawer { display: flex; flex-direction: column; gap: 18px; }
+.dx-drawer p, .dx-drawer dl, .dx-drawer dd, .dx-drawer ol, .dx-drawer ul { margin: 0; }
+.dx-drawer-link { align-self: flex-start; color: var(--accent); font: var(--weight-semibold) var(--text-base)/var(--lh-base) var(--font-sans); text-decoration: none; }
+.dx-drawer-link:hover { text-decoration: underline; }
+
+/* ---- what a row says, as a list of its fields: the label small above, the server's words below ---- */
+.dx-fields { border-radius: 10px; background: var(--lane); }
+.dx-field { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; }
+.dx-field:nth-child(even) { background: var(--row-alt); }
+.dx-field:first-child { border-radius: 10px 10px 0 0; }
+.dx-field:last-child { border-radius: 0 0 10px 10px; }
+.dx-field:only-child { border-radius: 10px; }
+.dx-field dt { color: var(--muted); font: var(--weight-semibold) var(--text-sm)/var(--lh-sm) var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; }
+.dx-field dd { color: var(--fg); font: var(--weight-regular) var(--text-base)/var(--lh-base) var(--font-sans); overflow-wrap: anywhere; }

@@ -1,0 +1,34 @@
+{
+ "method": "GET",
+ "path": "/api/history?day=practice&page=1",
+ "status": 200,
+ "answer": {
+  "where": "history",
+  "intact": null,
+  "sentence": null,
+  "rows": null,
+  "tables": null,
+  "latest": null,
+  "page": 1,
+  "pages": 1,
+  "sealed": null,
+  "problems": [
+   {
+    "part": "intact",
+    "sentence": "There is no history in the sandbox's copy yet. It starts when the checks run or something is recorded here."
+   },
+   {
+    "part": "rows",
+    "sentence": "There is no history in the sandbox's copy yet. It starts when the checks run or something is recorded here."
+   },
+   {
+    "part": "tables",
+    "sentence": "There is no history in the sandbox's copy yet. It starts when the checks run or something is recorded here."
+   },
+   {
+    "part": "latest",
+    "sentence": "There is no history in the sandbox's copy yet. It starts when the checks run or something is recorded here."
+   }
+  ]
+ }
+}

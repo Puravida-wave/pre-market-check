@@ -1,0 +1,20 @@
+{
+ "method": "POST",
+ "path": "/api/notes",
+ "status": 400,
+ "sent": {
+  "day": "practice",
+  "about": {
+   "kind": "market",
+   "id": "XLON"
+  },
+  "text": "",
+  "by": "Ana Ruiz"
+ },
+ "answer": {
+  "error": {
+   "code": "bad_note",
+   "message": "A note is 1 to 500 characters about a market, an item or a draft of the run. Nothing was recorded."
+  }
+ }
+}

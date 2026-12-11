@@ -1,0 +1,62 @@
+{
+ "method": "GET",
+ "path": "/api/feedback?day=practice",
+ "status": 200,
+ "answer": {
+  "day": "practice",
+  "drafts": [],
+  "explanations": [],
+  "hold_or_trade": [],
+  "notes": [],
+  "folder": {
+   "files": [
+    {
+     "path": "how_the_desk_writes.md",
+     "kind": "other",
+     "format": "text",
+     "bytes": 48,
+     "modified_at": "2026-11-04T07:50:00Z",
+     "day": null,
+     "too_big": false,
+     "problem": null
+    },
+    {
+     "path": "practice/broker_draft.json",
+     "kind": "case",
+     "format": "json",
+     "bytes": 75,
+     "modified_at": "2026-11-04T07:50:00Z",
+     "day": "practice",
+     "too_big": false,
+     "problem": null
+    }
+   ],
+   "left_out": 0
+  },
+  "problems": [],
+  "memory": {
+   "example": true,
+   "issues": [
+    {
+     "issue_id": "M-1",
+     "item_ids": [
+      "3:UBS"
+     ],
+     "text": "UBS has not answered the borrow request; recheck before 08:00.",
+     "source": {
+      "file": "context/handover.md",
+      "line": 20
+     },
+     "opened_on": "2026-11-04",
+     "recheck_before": "08:00",
+     "approved_by": "Example only: a named person signs here",
+     "approved_at": "Example only"
+    }
+   ]
+  },
+  "learning": {
+   "cases": 1,
+   "proposals": []
+  }
+ }
+}

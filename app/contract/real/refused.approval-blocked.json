@@ -1,0 +1,18 @@
+{
+ "method": "POST",
+ "path": "/api/drafts/decision",
+ "status": 409,
+ "sent": {
+  "day": "practice",
+  "draft": "Broker.md",
+  "decision": "approved",
+  "by": "Ana Ruiz",
+  "sha256": "72ea59ee0b0af2e67b5027f8ecd0aaf1d47a2d93d1594b0df85fe6c23440defd"
+ },
+ "answer": {
+  "error": {
+   "code": "approval_blocked",
+   "message": "Not approved yet. The agent explained away 0:XHKG. A person confirms it first. You can still reject it. Nothing was recorded."
+  }
+ }
+}

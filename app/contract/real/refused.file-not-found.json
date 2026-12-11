@@ -1,0 +1,11 @@
+{
+ "method": "GET",
+ "path": "/api/feedback/file?path=nowhere/nothing.json",
+ "status": 404,
+ "answer": {
+  "error": {
+   "code": "file_not_found",
+   "message": "There is no such file in the feedback folder. Open one of the files the list shows."
+  }
+ }
+}
